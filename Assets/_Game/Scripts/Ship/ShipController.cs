@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using KngChak.Data;
 
 namespace KngChak.Ship
@@ -53,6 +54,10 @@ namespace KngChak.Ship
 
         private float _boostTimeLeft;   // counts down while boosting; ≤ 0 = not boosting
 
+        private bool _touchMode;        // true once a finger touched the screen, until the mouse is clicked again
+        private int _stickTouchId = -1; // the finger holding the stick; -1 = none
+        private Vector2 _stickOrigin;   // where that finger landed, in screen pixels
+
         /// <summary>
         /// Fuel as 0–1 (0 = empty, 1 = full), for bars and arcs.
         /// </summary>
@@ -72,8 +77,13 @@ namespace KngChak.Ship
         private void Update()
         {
             float dt = Time.deltaTime;
-            bool hasWant = TryReadCursor(out Vector2 want, out float wantThrottle);
-            ReadButtons(out bool boostPressed, out bool braking);
+            // touch controls when a finger was the last input, otherwise the PC mouse controls
+            if (!TryReadTouch(out bool hasWant, out Vector2 want, out float wantThrottle,
+                    out bool boostPressed, out bool braking))
+            {
+                hasWant = TryReadCursor(out want, out wantThrottle);
+                ReadButtons(out boostPressed, out braking);
+            }
 
             // turn the nose toward the cursor
             if (hasWant)
@@ -177,6 +187,65 @@ namespace KngChak.Ship
 
             want = toCursor / dist; // length 1: direction only
             throttle = Mathf.Clamp01((dist - _config.CursorDeadzone) / _config.CursorFullRange);
+            return true;
+        }
+
+        // Touch (landscape): a floating stick on the left half of the screen, measured from where the finger lands;
+        // a tap on the right half boosts; no finger on the stick brakes.
+        // Returns false when the mouse should be used instead (no touchscreen, or the mouse was clicked last).
+        private bool TryReadTouch(out bool hasWant, out Vector2 want, out float throttle,
+            out bool boostPressed, out bool braking)
+        {
+            hasWant = false;
+            want = default;
+            throttle = 0f;
+            boostPressed = false;
+            braking = false;
+
+            var screen = Touchscreen.current;
+            if (screen == null) return false;
+
+            var mouse = Mouse.current;
+            if (screen.press.wasPressedThisFrame)
+                _touchMode = true;
+            else if (mouse != null && !screen.press.isPressed
+                && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame))
+                _touchMode = false;
+            if (!_touchMode) return false;
+
+            bool stickHeld = false;
+            foreach (TouchControl touch in screen.touches)
+            {
+                int id = touch.touchId.ReadValue();
+                Vector2 pos = touch.position.ReadValue();
+
+                if (touch.press.wasPressedThisFrame)
+                {
+                    if (pos.x >= Screen.width * 0.5f)
+                        boostPressed = true;           // right half: boost
+                    else if (_stickTouchId < 0)
+                    {
+                        _stickTouchId = id;            // left half: this finger becomes the stick
+                        _stickOrigin = pos;
+                    }
+                }
+
+                if (id != _stickTouchId || !touch.press.isPressed) continue;
+                stickHeld = true;
+
+                // screen and world share axes (the camera never rotates), so the drag is the direction
+                Vector2 drag = (pos - _stickOrigin) / Screen.height;
+                float dist = drag.magnitude;
+                if (dist < _config.StickDeadzone) continue;
+
+                hasWant = true;
+                want = drag / dist;
+                float range = Mathf.Max(0.0001f, _config.StickRadius - _config.StickDeadzone);
+                throttle = Mathf.Clamp01((dist - _config.StickDeadzone) / range);
+            }
+
+            if (!stickHeld) _stickTouchId = -1;   // stick finger lifted: the next left-half touch takes over
+            braking = !stickHeld;
             return true;
         }
 
