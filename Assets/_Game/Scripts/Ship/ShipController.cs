@@ -5,6 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
 using KngChak.Data;
+using KngChak.Flow;
 using ETouch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 namespace KngChak.Ship
@@ -64,6 +65,9 @@ namespace KngChak.Ship
         private PointerEventData _uiPointer;                          // reused for UI checks, so no garbage each tap
         private readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
 
+        private Vector3 _startPosition; // where a new run puts the ship back
+        private Quaternion _startRotation;
+
         /// <summary>
         /// Fuel as 0–1 (0 = empty, 1 = full), for bars and arcs.
         /// </summary>
@@ -78,16 +82,30 @@ namespace KngChak.Ship
         {
             _cam = Camera.main;
             Fuel = _config.FuelMax;
+            _startPosition = transform.position;
+            _startRotation = transform.rotation;
         }
 
         // EnhancedTouch reports a touch's Began phase even when it goes down and up within one frame
-        private void OnEnable() => EnhancedTouchSupport.Enable();
+        private void OnEnable()
+        {
+            EnhancedTouchSupport.Enable();
+            GameEvents.OnRunStarted += ResetForRun;
+        }
 
-        private void OnDisable() => EnhancedTouchSupport.Disable();
+        private void OnDisable()
+        {
+            EnhancedTouchSupport.Disable();
+            GameEvents.OnRunStarted -= ResetForRun;
+        }
 
         private void Update()
         {
             float dt = Time.deltaTime;
+            // Time is frozen on the start, game over and pause screens: ignore input there,
+            // so a click on those screens doesn't turn the ship or spend fuel on a boost
+            if (dt <= 0f) return;
+
             // touch controls when a finger was the last input, otherwise the PC mouse controls
             if (!TryReadTouch(out bool hasWant, out Vector2 want, out float wantThrottle,
                     out bool boostPressed, out bool braking))
@@ -179,6 +197,17 @@ namespace KngChak.Ship
             IsBoosting = false;
             Velocity += impulse;
             Bumped?.Invoke(impulse);
+        }
+
+        // A new run: back to the start spot, full tank, standing still. Called on GameEvents.RunStarted.
+        private void ResetForRun()
+        {
+            transform.SetPositionAndRotation(_startPosition, _startRotation);
+            Velocity = Vector2.zero;
+            Throttle = 0f;
+            Fuel = _config.FuelMax;
+            _boostTimeLeft = 0f;
+            IsBoosting = false;
         }
 
         // Where the cursor wants the ship to go, and how hard (0–1).

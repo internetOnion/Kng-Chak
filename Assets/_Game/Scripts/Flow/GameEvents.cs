@@ -26,6 +26,24 @@ namespace KngChak.Flow
         public static void RockPrimed() => OnRockPrimed?.Invoke();
 
         /// <summary>
+        /// Fired when a rock reaches the planet and is removed (not broken by the player).
+        /// A wave is cleared once every rock is either broken or landed.
+        /// Producers: Rock
+        /// Consumers: WaveManager
+        /// </summary>
+        public static event Action OnRockLanded;
+        public static void RockLanded() => OnRockLanded?.Invoke();
+
+        /// <summary>
+        /// Fired when the player earns score.
+        /// Parameter: points added.
+        /// Producers: ShipRam
+        /// Consumers: HUD (score), Audio
+        /// </summary>
+        public static event Action<int> OnScoreAdded;
+        public static void ScoreAdded(int points) => OnScoreAdded?.Invoke(points);
+
+        /// <summary>
         /// Fired when a rock collides with and damages the planet.
         /// Parameter: damage dealt, in HP percent.
         /// Producers: PlanetHealth
@@ -57,5 +75,14 @@ namespace KngChak.Flow
         /// </summary>
         public static event Action OnGameOver;
         public static void GameOver() => OnGameOver?.Invoke();
+
+        /// <summary>
+        /// Fired when a run begins: the first tap on the start screen, or a tap to restart after game over.
+        /// Every system resets itself here, ready for wave 1.
+        /// Producers: GameFlow
+        /// Consumers: PlanetHealth (full HP), ShipController (fuel, speed, position), RockSpawner (#16, clears rocks), WaveManager (#17, start wave 1)
+        /// </summary>
+        public static event Action OnRunStarted;
+        public static void RunStarted() => OnRunStarted?.Invoke();
     }
 }
