@@ -49,7 +49,8 @@ namespace KngChak.Rocks
             IsBroken = true;
             Broken?.Invoke();
             GameEvents.RockBroken();
-            Destroy(gameObject);
+            gameObject.SetActive(false); // gone from play this frame
+            if (Application.isPlaying) Destroy(gameObject); // edit-mode tests can't Destroy
         }
 
         void Awake()
@@ -108,6 +109,9 @@ namespace KngChak.Rocks
             // Size is a radius: scale the sprite so its width = 2 × Size, whatever the sprite's own size
             float spriteWidth = _sr.sprite != null ? _sr.sprite.bounds.size.x : 1f;
             transform.localScale = Vector3.one * (2f * _rockType.Size / spriteWidth);
+
+            // the hit circle matches the sprite, so its world radius is Size too
+            if (TryGetComponent(out CircleCollider2D hitCircle)) hitCircle.radius = spriteWidth / 2f;
         }
     }
 }
