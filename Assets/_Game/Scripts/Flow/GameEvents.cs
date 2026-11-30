@@ -26,6 +26,15 @@ namespace KngChak.Flow
         public static void RockPrimed() => OnRockPrimed?.Invoke();
 
         /// <summary>
+        /// Fired when a rock reaches the planet and is removed (not broken by the player).
+        /// A wave is cleared once every rock is either broken or landed.
+        /// Producers: Rock
+        /// Consumers: WaveManager
+        /// </summary>
+        public static event Action OnRockLanded;
+        public static void RockLanded() => OnRockLanded?.Invoke();
+
+        /// <summary>
         /// Fired when a rock collides with and damages the planet.
         /// Parameter: damage dealt, in HP percent.
         /// Producers: PlanetHealth
