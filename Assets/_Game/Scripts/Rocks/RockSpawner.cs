@@ -53,6 +53,13 @@ namespace KngChak.Rocks
         private void StopSpawning()
         {
             enabled = false;
+
+            // Clear rocks still falling so they don't land on the dead planet behind the game-over screen.
+            foreach (Rock rock in _rockInFlight)
+            {
+                if (rock != null) Destroy(rock.gameObject);
+            }
+            _rockInFlight.Clear();
         }
 
         // Update is called once per frame
@@ -87,7 +94,8 @@ namespace KngChak.Rocks
         private void OnDrawGizmosSelected()
         {
             if(_arena == null) return ;
-            if (_planet == null) _planet = FindAnyObjectByType<PlanetHealth>();
+            // In Play mode Start already looked the planet up; only search the scene while editing.
+            if (_planet == null && !Application.isPlaying) _planet = FindAnyObjectByType<PlanetHealth>();
             Gizmos.DrawWireSphere(Center, SpawnRadius);
         }
     };
