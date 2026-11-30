@@ -15,11 +15,13 @@ namespace KngChak.UI
         [SerializeField] private TMP_Text _waveText;
         [SerializeField] private TMP_Text _scoreText;
 
+        private int _score;   // this run's total, added up from GameEvents.ScoreAdded
+
         void OnEnable()
         {
             GameEvents.OnPlanetHPChanged += ShowHP;
             GameEvents.OnWaveStarted += ShowWave;
-            GameEvents.OnScoreChanged += ShowScore;
+            GameEvents.OnScoreAdded += AddScore;
             GameEvents.OnRunStarted += HandleRunStarted;
         }
 
@@ -27,7 +29,7 @@ namespace KngChak.UI
         {
             GameEvents.OnPlanetHPChanged -= ShowHP;
             GameEvents.OnWaveStarted -= ShowWave;
-            GameEvents.OnScoreChanged -= ShowScore;
+            GameEvents.OnScoreAdded -= AddScore;
             GameEvents.OnRunStarted -= HandleRunStarted;
         }
 
@@ -41,15 +43,22 @@ namespace KngChak.UI
             if (_waveText != null) _waveText.text = $"WAVE {waveNumber}";
         }
 
-        private void ShowScore(int total)
+        private void AddScore(int points)
         {
-            if (_scoreText != null) _scoreText.text = $"SCORE {total}";
+            _score += points;
+            ShowScore();
+        }
+
+        private void ShowScore()
+        {
+            if (_scoreText != null) _scoreText.text = $"SCORE {_score}";
         }
 
         // A new run starts from zero. HP and wave come back through their own events.
         private void HandleRunStarted()
         {
-            ShowScore(0);
+            _score = 0;
+            ShowScore();
         }
     }
 }

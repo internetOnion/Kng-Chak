@@ -1,4 +1,5 @@
 using UnityEngine;
+using KngChak.Combat;
 using KngChak.Data;
 using KngChak.Flow;
 using System.Collections.Generic;
@@ -22,17 +23,12 @@ namespace KngChak.Rocks
         private float _timer;
         private int _spawned;      // rocks spawned so far in this wave
         private bool _running;     // true from WaveStarted until WaveCleared or game over
+        private PlanetHealth _planet;
         private readonly List<Rock> _rockInFlight = new List<Rock>();
         private float SpawnRadius => _arena.ArenaRadius + _spawnMargin;
 
-
-
-
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
-        {
-
-        }
+        // Rocks spawn on a ring around the planet; falls back to the spawner's own position if there is no planet.
+        private Vector2 Center => _planet != null ? (Vector2)_planet.transform.position : (Vector2)transform.position;
 
         private void Awake()
         {
@@ -41,6 +37,12 @@ namespace KngChak.Rocks
                 Debug.LogError("RockSpawner: assign Rock Prefab, Arena Config and Wave", this);
                 enabled = false;
             }
+        }
+
+        private void Start()
+        {
+            _planet = FindAnyObjectByType<PlanetHealth>();
+            if (_planet == null) Debug.Log("RockSpawner: no planet in the scene, spawning around the spawner", this);
         }
 
         private void OnEnable()
@@ -60,6 +62,7 @@ namespace KngChak.Rocks
         {
             if (!_running) return;
 
+            // A rock stops counting once it hit the planet or broke (a broken rock is destroyed at the end of the frame).
             _rockInFlight.RemoveAll(rock => rock == null || rock.IsBroken);
             _timer -= Time.deltaTime;
 
@@ -97,20 +100,27 @@ namespace KngChak.Rocks
             GameEvents.WaveStarted(_wave.WaveNumber);
         }
 
+        // Game over: stop the wave and clear rocks still falling, so they don't sit behind the game-over screen.
+        // Doesn't disable the spawner: it has to stay subscribed to RunStarted for the restart.
         private void StopWave()
         {
             _running = false;
+            foreach (Rock rock in _rockInFlight)
+            {
+                if (rock != null) Destroy(rock.gameObject);
+            }
+            _rockInFlight.Clear();
         }
 
         private void spawnRock()
         {
             float angle = Random.Range(0f, Mathf.PI * 2f);
             Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
-            Vector2 position = direction * SpawnRadius;
+            Vector2 position = Center + direction * SpawnRadius;
 
 
             Rock rock = Instantiate(_rockPrefab, position, Quaternion.identity, transform);
-            rock.Init(_wave.PickRockType());
+            rock.Init(_wave.PickRockType());   // Rock.Break destroys the rock itself
 
             _rockInFlight.Add(rock);
             _spawned++;
@@ -119,7 +129,9 @@ namespace KngChak.Rocks
         private void OnDrawGizmosSelected()
         {
             if(_arena == null) return ;
-            Gizmos.DrawWireSphere(transform.position, SpawnRadius);
+            // In Play mode Start already looked the planet up; only search the scene while editing.
+            if (_planet == null && !Application.isPlaying) _planet = FindAnyObjectByType<PlanetHealth>();
+            Gizmos.DrawWireSphere(Center, SpawnRadius);
         }
     };
 }

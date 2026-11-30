@@ -32,6 +32,9 @@ namespace KngChak.Combat
         void OnEnable()
         {
             GameEvents.OnRunStarted += ResetHealth;
+            // If the planet was off when a run started, it missed RunStarted and would stay dead.
+            // Only reset a dead planet, so turning it off and on mid-run doesn't heal it.
+            if (IsDead) ResetHealth();
         }
 
         void OnDisable()

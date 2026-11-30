@@ -9,14 +9,17 @@ namespace KngChak.Rocks
     /// <summary>
     /// A falling rock. Reads its size and tint from a RockTypeDefinition,
     /// and can be primed and broken once each.
-    /// Also raises GameEvents.RockPrimed and GameEvents.RockBroken.
+    /// Also raises GameEvents.RockPrimed, GameEvents.RockBroken and GameEvents.RockLanded.
     /// </summary>
     public class Rock : MonoBehaviour
     {
         [SerializeField] private RockTypeDefinition _rockType;
         [SerializeField] private ArenaConfig _arena;
 
-        private PlanetHealth _planet;
+        // Shared by every rock, so the scene is searched once instead of once per rock
+        private static PlanetHealth s_planet;
+        private bool _warnedNoPlanet;
+        private bool _landed; // hit the planet this frame; Destroy only applies at the end of the frame
 
         private SpriteRenderer _sr;
 
@@ -53,42 +56,53 @@ namespace KngChak.Rocks
 
         public void Break()
         {
-            if (IsBroken) return;
+            if (IsBroken || _landed) return;
             IsBroken = true;
             Broken?.Invoke();
             GameEvents.RockBroken();
+            gameObject.SetActive(false); // gone from play this frame
+            if (Application.isPlaying) Destroy(gameObject); // edit-mode tests can't Destroy
         }
 
-
-
-        void Start()
-        {
-            _planet = FindAnyObjectByType<PlanetHealth>();
-            if (_planet == null) Debug.Log("Rock : No planet component in the scene", this);
-        }
         void Awake()
         {
             ApplyDefinition();
-
-
         }
+
         void Update()
         {
-            if (_planet == null || _arena == null || _rockType == null || IsBroken) return;
+            if (_arena == null || _rockType == null || IsBroken || _landed) return;
+            PlanetHealth planet = FindPlanet();
+            if (planet == null) return;
 
-            Vector2 planetPos = _planet.transform.position;
+            Vector2 planetPos = planet.transform.position;
             Vector2 newPos = Vector2.MoveTowards(
                 transform.position, planetPos, _rockType.FallSpeed * Time.deltaTime);
             transform.position = new Vector3(newPos.x, newPos.y, transform.position.z);
 
             float hitDistance = _arena.PlanetRadius + _rockType.Size;
             if (Vector2.Distance(newPos, planetPos) <= hitDistance)
-                HitPlanet();
+                HitPlanet(planet);
         }
 
-        void HitPlanet()
+        // Looks the planet up the first time a rock needs it, and again if it was destroyed,
+        // so a rock created before the planet still finds it
+        private PlanetHealth FindPlanet()
         {
-            _planet.TakeDamage(_rockType.DamagePercent);
+            if (s_planet == null) s_planet = FindAnyObjectByType<PlanetHealth>();
+            if (s_planet == null && !_warnedNoPlanet)
+            {
+                Debug.LogWarning("Rock: no PlanetHealth in the scene, so the rock can't fall", this);
+                _warnedNoPlanet = true;
+            }
+            return s_planet;
+        }
+
+        void HitPlanet(PlanetHealth planet)
+        {
+            _landed = true;
+            planet.TakeDamage(_rockType.DamagePercent);
+            GameEvents.RockLanded();
             Destroy(gameObject);
         }
         // Runs when a value is changed in the Inspector: preview the rock type's size and tint without pressing Play.
@@ -106,6 +120,9 @@ namespace KngChak.Rocks
             // Size is a radius: scale the sprite so its width = 2 × Size, whatever the sprite's own size
             float spriteWidth = _sr.sprite != null ? _sr.sprite.bounds.size.x : 1f;
             transform.localScale = Vector3.one * (2f * _rockType.Size / spriteWidth);
+
+            // the hit circle matches the sprite, so its world radius is Size too
+            if (TryGetComponent(out CircleCollider2D hitCircle)) hitCircle.radius = spriteWidth / 2f;
         }
     }
 }
