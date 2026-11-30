@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using KngChak.Data;
+using KngChak.Flow;
 
 namespace KngChak.Ship
 {
@@ -47,6 +48,10 @@ namespace KngChak.Ship
 
         [SerializeField] private ArenaConfig _arena;
 
+        private Vector3 _startPosition;     // where a new run puts the ship back
+        private Quaternion _startRotation;
+        private int _runStartFrame = -1;    // the frame a run began; its tap was for the start screen, not the ship
+
         private Camera _cam;
 
         private float _throttle;
@@ -67,10 +72,21 @@ namespace KngChak.Ship
         {
             _cam = Camera.main;
             Fuel = _config.FuelMax;
+            _startPosition = transform.position;
+            _startRotation = transform.rotation;
+            GameEvents.OnRunStarted += ResetForRun;
+        }
+
+        private void OnDestroy()
+        {
+            GameEvents.OnRunStarted -= ResetForRun;
         }
 
         private void Update()
         {
+            // time is frozen on the start and end screens, and the tap that starts a run is for the screen:
+            // read no input then, or that tap would spend fuel on a boost
+            if (Time.timeScale == 0f || Time.frameCount == _runStartFrame) return;
             float dt = Time.deltaTime;
             bool hasWant = TryReadCursor(out Vector2 want, out float wantThrottle);
             ReadButtons(out bool boostPressed, out bool braking);
@@ -147,6 +163,18 @@ namespace KngChak.Ship
         }
 
 
+
+        // A new run (GameEvents.RunStarted): back to the start spot, stopped, with a full tank.
+        private void ResetForRun()
+        {
+            transform.SetPositionAndRotation(_startPosition, _startRotation);
+            Velocity = Vector2.zero;
+            Throttle = 0f;
+            Fuel = _config.FuelMax;
+            _boostTimeLeft = 0f;
+            IsBoosting = false;
+            _runStartFrame = Time.frameCount;
+        }
 
         /// <summary>
         /// Bumps the ship away with an impulse (direction × strength),
