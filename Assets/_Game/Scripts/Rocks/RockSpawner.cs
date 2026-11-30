@@ -1,5 +1,7 @@
 using UnityEngine;
+using KngChak.Combat;
 using KngChak.Data;
+using KngChak.Flow;
 using System.Collections.Generic;
 
 namespace KngChak.Rocks
@@ -16,17 +18,12 @@ namespace KngChak.Rocks
         [SerializeField, Min(0f)] private float _spawnMargin = 3f;
 
         private float _timer;
+        private PlanetHealth _planet;
         private readonly List<Rock> _rockInFlight = new List<Rock>();
         private float SpawnRadius => _arena.ArenaRadius + _spawnMargin;
 
-
-
-
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
-        {
-
-        }
+        // Rocks spawn on a ring around the planet; falls back to the spawner's own position if there is no planet.
+        private Vector2 Center => _planet != null ? (Vector2)_planet.transform.position : (Vector2)transform.position;
 
         private void Awake()
         {
@@ -37,12 +34,32 @@ namespace KngChak.Rocks
             }
         }
 
-        
+        private void Start()
+        {
+            _planet = FindAnyObjectByType<PlanetHealth>();
+            if (_planet == null) Debug.Log("RockSpawner: no planet in the scene, spawning around the spawner", this);
+        }
+
+        private void OnEnable()
+        {
+            GameEvents.OnGameOver += StopSpawning;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.OnGameOver -= StopSpawning;
+        }
+
+        private void StopSpawning()
+        {
+            enabled = false;
+        }
 
         // Update is called once per frame
         private void Update()
         {
-            _rockInFlight.RemoveAll(rock => rock == null || rock.IsBroken);
+            // A rock stays counted until it is actually gone (hit the planet or destroyed on break).
+            _rockInFlight.RemoveAll(rock => rock == null);
             _timer -= Time.deltaTime;
 
             if (_timer <= 0f && _rockInFlight.Count < _maxInFlight)
@@ -58,10 +75,11 @@ namespace KngChak.Rocks
         {
             float angle = Random.Range(0f, Mathf.PI * 2f);
             Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
-            Vector2 position = direction * SpawnRadius;
+            Vector2 position = Center + direction * SpawnRadius;
 
 
             Rock rock = Instantiate(_rockPrefab, position, Quaternion.identity, transform);
+            rock.Broken += () => Destroy(rock.gameObject);
 
             _rockInFlight.Add(rock);
         }
@@ -69,7 +87,8 @@ namespace KngChak.Rocks
         private void OnDrawGizmosSelected()
         {
             if(_arena == null) return ;
-            Gizmos.DrawWireSphere(transform.position, SpawnRadius);
+            if (_planet == null) _planet = FindAnyObjectByType<PlanetHealth>();
+            Gizmos.DrawWireSphere(Center, SpawnRadius);
         }
     };
 }
