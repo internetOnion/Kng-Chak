@@ -1209,9 +1209,53 @@ MonoBehaviour:
   m_EditorClassIdentifier: KngChak.Runtime::KngChak.Rocks.RockSpawner
   _rockPrefab: {fileID: 3661968769928408587, guid: 23f3a7f2a961540d5bc1bff65b4add11, type: 3}
   _arena: {fileID: 11400000, guid: bc973ae15c32c4f9bbd88bf82e4ee35a, type: 2}
-  _maxInFlight: 4
-  _spawnInterval: 2
+  _wave: {fileID: 11400000, guid: bb9487bbcd3d487882525d34374a995d, type: 2}
   _spawnMargin: 3
+--- !u!1 &1460512390
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1460512391}
+  - component: {fileID: 1460512392}
+  m_Layer: 0
+  m_Name: GameFlow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1460512391
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1460512390}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1460512392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1460512390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8d667a2a18742dba26cf25043b3149, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.Flow.GameFlow
+  _tapDelay: 0.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1222,3 +1266,4 @@ SceneRoots:
   - {fileID: 727221067}
   - {fileID: 2052189285}
   - {fileID: 1460512371}
+  - {fileID: 1460512391}

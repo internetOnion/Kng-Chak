@@ -35,6 +35,17 @@ namespace KngChak.Rocks
         /// <summary>Raised once, when the rock is broken.</summary>
         public event Action Broken;
 
+        /// <summary>
+        /// Sets the rock type when a spawner creates the rock, and applies its size and tint.
+        /// Keeps the prefab's type when given null.
+        /// </summary>
+        public void Init(RockTypeDefinition rockType)
+        {
+            if (rockType == null) return;
+            _rockType = rockType;
+            ApplyDefinition();
+        }
+
         public void Prime()
         {
             if (IsPrimed || IsBroken) return;

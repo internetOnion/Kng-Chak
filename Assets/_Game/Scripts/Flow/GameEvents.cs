@@ -54,16 +54,17 @@ namespace KngChak.Flow
 
         /// <summary>
         /// Fired at the beginning of each wave.
-        /// Producers: WaveManager
+        /// Parameter: the wave number, starting at 1.
+        /// Producers: RockSpawner
         /// Consumers: HUD (wave number), Audio
         /// </summary>
-        public static event Action OnWaveStarted;
-        public static void WaveStarted() => OnWaveStarted?.Invoke();
+        public static event Action<int> OnWaveStarted;
+        public static void WaveStarted(int waveNumber) => OnWaveStarted?.Invoke(waveNumber);
 
         /// <summary>
-        /// Fired when all rocks in a wave are destroyed.
-        /// Producers: WaveManager
-        /// Consumers: HUD, Audio, WaveManager (to start next wave)
+        /// Fired when every rock in the wave has spawned and none is left in flight.
+        /// Producers: RockSpawner
+        /// Consumers: GameFlow (ends the run while only wave 1 exists), HUD, Audio
         /// </summary>
         public static event Action OnWaveCleared;
         public static void WaveCleared() => OnWaveCleared?.Invoke();
@@ -80,9 +81,18 @@ namespace KngChak.Flow
         /// Fired when a run begins: the first tap on the start screen, or a tap to restart after game over.
         /// Every system resets itself here, ready for wave 1.
         /// Producers: GameFlow
-        /// Consumers: PlanetHealth (full HP), ShipController (fuel, speed, position), RockSpawner (#16, clears rocks), WaveManager (#17, start wave 1)
+        /// Consumers: PlanetHealth (full HP), ShipController (fuel, speed, position), RockSpawner (clears rocks, starts wave 1), HUD (score back to 0)
         /// </summary>
         public static event Action OnRunStarted;
         public static void RunStarted() => OnRunStarted?.Invoke();
+
+        /// <summary>
+        /// Fired whenever planet HP changes: damage, heal or reset.
+        /// Parameter: the new HP, in percent (0–100).
+        /// Producers: PlanetHealth
+        /// Consumers: HUD
+        /// </summary>
+        public static event Action<int> OnPlanetHPChanged;
+        public static void PlanetHPChanged(int hp) => OnPlanetHPChanged?.Invoke(hp);
     }
 }

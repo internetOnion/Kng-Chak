@@ -6,18 +6,23 @@ using System.Collections.Generic;
 
 namespace KngChak.Rocks
 {
+    /// <summary>
+    /// Plays a WaveDefinition: spawns its rocks just outside the arena edge at random angles,
+    /// never more than MaxInFlight at once. Starts the wave on GameEvents.RunStarted,
+    /// raises GameEvents.WaveStarted, and GameEvents.WaveCleared once every rock is spawned and gone.
+    /// </summary>
     public class RockSpawner : MonoBehaviour
     {
 
         [SerializeField] private Rock _rockPrefab;
         [SerializeField] private ArenaConfig _arena;
+        [SerializeField] private WaveDefinition _wave;
 
-        [Header("Tuning (moves to WaveDefinition in #17)")]
-        [SerializeField, Min(1)] private int _maxInFlight = 4;
-        [SerializeField, Min(0.1f)] private float _spawnInterval = 2f;
         [SerializeField, Min(0f)] private float _spawnMargin = 3f;
 
         private float _timer;
+        private int _spawned;      // rocks spawned so far in this wave
+        private bool _running;     // true from WaveStarted until WaveCleared or game over
         private PlanetHealth _planet;
         private readonly List<Rock> _rockInFlight = new List<Rock>();
         private float SpawnRadius => _arena.ArenaRadius + _spawnMargin;
@@ -27,9 +32,9 @@ namespace KngChak.Rocks
 
         private void Awake()
         {
-            if (_rockPrefab == null || _arena == null)
+            if (_rockPrefab == null || _arena == null || _wave == null)
             {
-                Debug.LogError("RockSpawner: assign Rock Prefab and Arena Config", this);
+                Debug.LogError("RockSpawner: assign Rock Prefab, Arena Config and Wave", this);
                 enabled = false;
             }
         }
@@ -42,40 +47,69 @@ namespace KngChak.Rocks
 
         private void OnEnable()
         {
-            GameEvents.OnGameOver += StopSpawning;
+            GameEvents.OnRunStarted += StartWave;
+            GameEvents.OnGameOver += StopWave;
         }
 
         private void OnDisable()
         {
-            GameEvents.OnGameOver -= StopSpawning;
-        }
-
-        private void StopSpawning()
-        {
-            enabled = false;
-
-            // Clear rocks still falling so they don't land on the dead planet behind the game-over screen.
-            foreach (Rock rock in _rockInFlight)
-            {
-                if (rock != null) Destroy(rock.gameObject);
-            }
-            _rockInFlight.Clear();
+            GameEvents.OnRunStarted -= StartWave;
+            GameEvents.OnGameOver -= StopWave;
         }
 
         // Update is called once per frame
         private void Update()
         {
-            // A rock stays counted until it is actually gone (hit the planet or destroyed on break).
-            _rockInFlight.RemoveAll(rock => rock == null);
+            if (!_running) return;
+
+            // A rock stops counting once it hit the planet or broke (a broken rock is destroyed at the end of the frame).
+            _rockInFlight.RemoveAll(rock => rock == null || rock.IsBroken);
             _timer -= Time.deltaTime;
 
-            if (_timer <= 0f && _rockInFlight.Count < _maxInFlight)
+            bool allSpawned = _spawned >= _wave.TotalRocks;
+            if (!allSpawned && _timer <= 0f && _rockInFlight.Count < _wave.MaxInFlight)
 
             {
                 spawnRock();
-                _timer = _spawnInterval;
+                _timer = _wave.SpawnInterval;
             }
 
+            if (allSpawned && _rockInFlight.Count == 0)
+            {
+                _running = false;
+                GameEvents.WaveCleared();
+            }
+
+        }
+
+        /// <summary>Clears any rocks left from the last run and starts the wave from its first rock.</summary>
+        public void StartWave()
+        {
+            // only rocks: leave any sprite or helper a designer put under the spawner.
+            // Deactivate first: Destroy waits for the end of the frame, and an old rock could still hit the planet this frame.
+            foreach (Rock rock in GetComponentsInChildren<Rock>())
+            {
+                rock.gameObject.SetActive(false);
+                Destroy(rock.gameObject);
+            }
+            _rockInFlight.Clear();
+
+            _spawned = 0;
+            _timer = 0f;   // first rock right away
+            _running = true;
+            GameEvents.WaveStarted(_wave.WaveNumber);
+        }
+
+        // Game over: stop the wave and clear rocks still falling, so they don't sit behind the game-over screen.
+        // Doesn't disable the spawner: it has to stay subscribed to RunStarted for the restart.
+        private void StopWave()
+        {
+            _running = false;
+            foreach (Rock rock in _rockInFlight)
+            {
+                if (rock != null) Destroy(rock.gameObject);
+            }
+            _rockInFlight.Clear();
         }
 
         private void spawnRock()
@@ -86,9 +120,10 @@ namespace KngChak.Rocks
 
 
             Rock rock = Instantiate(_rockPrefab, position, Quaternion.identity, transform);
-            rock.Broken += () => Destroy(rock.gameObject);
+            rock.Init(_wave.PickRockType());   // Rock.Break destroys the rock itself
 
             _rockInFlight.Add(rock);
+            _spawned++;
         }
 
         private void OnDrawGizmosSelected()

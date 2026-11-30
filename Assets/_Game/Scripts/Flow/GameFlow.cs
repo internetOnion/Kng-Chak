@@ -6,8 +6,8 @@ using UnityEngine.InputSystem;
 namespace KngChak.Flow
 {
     /// <summary>
-    /// Runs the game loop: Start → Playing → Game over → (tap) → Playing again.
-    /// Time is frozen outside Playing. A tap or click on the start or game over screen begins a run
+    /// Runs the game loop: Start → Playing → Game over or Wave cleared → (tap) → Playing again.
+    /// Time is frozen outside Playing. A tap or click on the start, game over or wave cleared screen begins a run
     /// and raises GameEvents.RunStarted, so every system can reset itself for wave 1.
     /// The run starts when the finger or button is released, so the press never reaches the ship as a boost.
     /// Put one in the scene.
@@ -19,6 +19,7 @@ namespace KngChak.Flow
             Start,
             Playing,
             GameOver,
+            WaveCleared,   // the wave is beaten; a tap starts a new run
         }
 
         /// <summary>The state the game is in now.</summary>
@@ -31,7 +32,7 @@ namespace KngChak.Flow
         /// </summary>
         public event Action<State> StateChanged;
 
-        [Tooltip("Seconds after entering the start or game over screen before a tap can begin a run, so a late boost click doesn't skip the screen.")]
+        [Tooltip("Seconds after entering the start, game over or wave cleared screen before a tap can begin a run, so a late boost click doesn't skip the screen.")]
         [SerializeField] private float _tapDelay = 0.5f;
 
         private float _acceptPressAt; // unscaled time; presses before this are ignored
@@ -40,6 +41,7 @@ namespace KngChak.Flow
         void OnEnable()
         {
             GameEvents.OnGameOver += HandleGameOver;
+            GameEvents.OnWaveCleared += HandleWaveCleared;
             // OnDisable unfreezes time, so freeze it again if we come back on a start or game over screen
             Time.timeScale = Current == State.Playing ? 1f : 0f;
         }
@@ -47,6 +49,7 @@ namespace KngChak.Flow
         void OnDisable()
         {
             GameEvents.OnGameOver -= HandleGameOver;
+            GameEvents.OnWaveCleared -= HandleWaveCleared;
             // With GameFlow off, nothing is left to unfreeze time
             Time.timeScale = 1f;
         }
@@ -95,6 +98,12 @@ namespace KngChak.Flow
         private void HandleGameOver()
         {
             if (Current == State.Playing) Enter(State.GameOver);
+        }
+
+        // Only wave 1 exists for now, so clearing it ends the run. The 12-wave run will start the next wave here instead.
+        private void HandleWaveCleared()
+        {
+            if (Current == State.Playing) Enter(State.WaveCleared);
         }
 
         private void Enter(State next)
