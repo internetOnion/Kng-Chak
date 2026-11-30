@@ -35,6 +35,15 @@ namespace KngChak.Flow
         public static void RockLanded() => OnRockLanded?.Invoke();
 
         /// <summary>
+        /// Fired when the player earns score.
+        /// Parameter: points added.
+        /// Producers: ShipRam
+        /// Consumers: HUD (score), Audio
+        /// </summary>
+        public static event Action<int> OnScoreAdded;
+        public static void ScoreAdded(int points) => OnScoreAdded?.Invoke(points);
+
+        /// <summary>
         /// Fired when a rock collides with and damages the planet.
         /// Parameter: damage dealt, in HP percent.
         /// Producers: PlanetHealth

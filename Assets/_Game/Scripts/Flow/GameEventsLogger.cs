@@ -14,6 +14,7 @@ namespace KngChak.Flow
             GameEvents.OnRockBroken += LogRockBroken;
             GameEvents.OnRockPrimed += LogRockPrimed;
             GameEvents.OnRockLanded += LogRockLanded;
+            GameEvents.OnScoreAdded += LogScoreAdded;
             GameEvents.OnPlanetHit += LogPlanetHit;
             GameEvents.OnWaveStarted += LogWaveStarted;
             GameEvents.OnWaveCleared += LogWaveCleared;
@@ -26,6 +27,7 @@ namespace KngChak.Flow
             GameEvents.OnRockBroken -= LogRockBroken;
             GameEvents.OnRockPrimed -= LogRockPrimed;
             GameEvents.OnRockLanded -= LogRockLanded;
+            GameEvents.OnScoreAdded -= LogScoreAdded;
             GameEvents.OnPlanetHit -= LogPlanetHit;
             GameEvents.OnWaveStarted -= LogWaveStarted;
             GameEvents.OnWaveCleared -= LogWaveCleared;
@@ -36,6 +38,7 @@ namespace KngChak.Flow
         void LogRockBroken() => Debug.Log("[GameEvents] RockBroken");
         void LogRockPrimed() => Debug.Log("[GameEvents] RockPrimed");
         void LogRockLanded() => Debug.Log("[GameEvents] RockLanded");
+        void LogScoreAdded(int points) => Debug.Log($"[GameEvents] ScoreAdded ({points})");
         void LogPlanetHit(int damage) => Debug.Log($"[GameEvents] PlanetHit ({damage})");
         void LogWaveStarted() => Debug.Log("[GameEvents] WaveStarted");
         void LogWaveCleared() => Debug.Log("[GameEvents] WaveCleared");
