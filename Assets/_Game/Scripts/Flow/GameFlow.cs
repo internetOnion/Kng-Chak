@@ -5,8 +5,8 @@ using UnityEngine.InputSystem;
 namespace KngChak.Flow
 {
     /// <summary>
-    /// Runs the game loop: Start → Playing → Game over → (tap) → Playing again.
-    /// Time is frozen outside Playing. A tap or click on the start or game over screen begins a run
+    /// Runs the game loop: Start → Playing → Game over or Wave cleared → (tap) → Playing again.
+    /// Time is frozen outside Playing. A tap or click on the start, game over or wave cleared screen begins a run
     /// and raises GameEvents.RunStarted, so every system can reset itself for wave 1.
     /// Put one in the scene.
     /// </summary>
@@ -17,6 +17,7 @@ namespace KngChak.Flow
             Start,
             Playing,
             GameOver,
+            WaveCleared,   // the wave is beaten; a tap starts a new run
         }
 
         /// <summary>The state the game is in now.</summary>
@@ -29,14 +30,21 @@ namespace KngChak.Flow
         /// </summary>
         public event Action<State> StateChanged;
 
+        [Tooltip("Seconds after a run ends before a tap can restart it, so a boost tap at the end doesn't skip the screen.")]
+        [SerializeField, Min(0f)] private float _restartDelay = 0.5f;
+
+        private float _enteredAt;   // unscaled time the current state began (time is frozen outside Playing)
+
         void OnEnable()
         {
             GameEvents.OnGameOver += HandleGameOver;
+            GameEvents.OnWaveCleared += HandleWaveCleared;
         }
 
         void OnDisable()
         {
             GameEvents.OnGameOver -= HandleGameOver;
+            GameEvents.OnWaveCleared -= HandleWaveCleared;
         }
 
         void Start()
@@ -47,6 +55,7 @@ namespace KngChak.Flow
         void Update()
         {
             if (Current == State.Playing) return;
+            if (Current != State.Start && Time.unscaledTime - _enteredAt < _restartDelay) return;
 
             // Pointer covers both touch and mouse, so the same code works on phone and in the editor
             Pointer pointer = Pointer.current;
@@ -73,9 +82,16 @@ namespace KngChak.Flow
             if (Current == State.Playing) Enter(State.GameOver);
         }
 
+        // Only wave 1 exists for now, so clearing it ends the run. The 12-wave run will start the next wave here instead.
+        private void HandleWaveCleared()
+        {
+            if (Current == State.Playing) Enter(State.WaveCleared);
+        }
+
         private void Enter(State next)
         {
             Current = next;
+            _enteredAt = Time.unscaledTime;
             Time.timeScale = next == State.Playing ? 1f : 0f;
             StateChanged?.Invoke(next);
         }

@@ -82,8 +82,13 @@ namespace KngChak.Rocks
         /// <summary>Clears any rocks left from the last run and starts the wave from its first rock.</summary>
         public void StartWave()
         {
-            foreach (Transform child in transform)
-                Destroy(child.gameObject);
+            // only rocks: leave any sprite or helper a designer put under the spawner.
+            // Deactivate first: Destroy waits for the end of the frame, and an old rock could still hit the planet this frame.
+            foreach (Rock rock in GetComponentsInChildren<Rock>())
+            {
+                rock.gameObject.SetActive(false);
+                Destroy(rock.gameObject);
+            }
             _rockInFlight.Clear();
 
             _spawned = 0;
