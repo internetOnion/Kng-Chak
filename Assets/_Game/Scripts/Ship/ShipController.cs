@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using KngChak.Data;
+using KngChak.Flow;
 
 namespace KngChak.Ship
 {
@@ -53,6 +54,9 @@ namespace KngChak.Ship
 
         private float _boostTimeLeft;   // counts down while boosting; ≤ 0 = not boosting
 
+        private Vector3 _startPosition; // where a new run puts the ship back
+        private Quaternion _startRotation;
+
         /// <summary>
         /// Fuel as 0–1 (0 = empty, 1 = full), for bars and arcs.
         /// </summary>
@@ -67,11 +71,26 @@ namespace KngChak.Ship
         {
             _cam = Camera.main;
             Fuel = _config.FuelMax;
+            _startPosition = transform.position;
+            _startRotation = transform.rotation;
+        }
+
+        private void OnEnable()
+        {
+            GameEvents.OnRunStarted += ResetForRun;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.OnRunStarted -= ResetForRun;
         }
 
         private void Update()
         {
             float dt = Time.deltaTime;
+            // Time is frozen on the start, game over and pause screens: ignore input there,
+            // so a click on those screens doesn't turn the ship or spend fuel on a boost
+            if (dt <= 0f) return;
             bool hasWant = TryReadCursor(out Vector2 want, out float wantThrottle);
             ReadButtons(out bool boostPressed, out bool braking);
 
@@ -158,6 +177,17 @@ namespace KngChak.Ship
             IsBoosting = false;
             Velocity += impulse;
             Bumped?.Invoke(impulse);
+        }
+
+        // A new run: back to the start spot, full tank, standing still. Called on GameEvents.RunStarted.
+        private void ResetForRun()
+        {
+            transform.SetPositionAndRotation(_startPosition, _startRotation);
+            Velocity = Vector2.zero;
+            Throttle = 0f;
+            Fuel = _config.FuelMax;
+            _boostTimeLeft = 0f;
+            IsBoosting = false;
         }
 
         // Where the cursor wants the ship to go, and how hard (0–1).

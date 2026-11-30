@@ -29,6 +29,28 @@ namespace KngChak.Combat
         /// </summary>
         public event Action Died;
 
+        void OnEnable()
+        {
+            GameEvents.OnRunStarted += ResetHealth;
+            // If the planet was off when a run started, it missed RunStarted and would stay dead.
+            // Only reset a dead planet, so turning it off and on mid-run doesn't heal it.
+            if (IsDead) ResetHealth();
+        }
+
+        void OnDisable()
+        {
+            GameEvents.OnRunStarted -= ResetHealth;
+        }
+
+        /// <summary>
+        /// Back to full HP for a new run. Called on GameEvents.RunStarted.
+        /// </summary>
+        public void ResetHealth()
+        {
+            HP = MaxHP;
+            HPChanged?.Invoke(HP);
+        }
+
         /// <summary>
         /// Reduces HP by <paramref name="amount"/> percent.
         /// Clamps to 0 and fires <see cref="Died"/> on the killing hit.
