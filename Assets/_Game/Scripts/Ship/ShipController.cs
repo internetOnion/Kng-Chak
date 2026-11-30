@@ -1,8 +1,11 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Controls;
+using UnityEngine.InputSystem.EnhancedTouch;
 using KngChak.Data;
+using ETouch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 namespace KngChak.Ship
 {
@@ -58,6 +61,9 @@ namespace KngChak.Ship
         private int _stickTouchId = -1; // the finger holding the stick; -1 = none
         private Vector2 _stickOrigin;   // where that finger landed, in screen pixels
 
+        private PointerEventData _uiPointer;                          // reused for UI checks, so no garbage each tap
+        private readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
+
         /// <summary>
         /// Fuel as 0–1 (0 = empty, 1 = full), for bars and arcs.
         /// </summary>
@@ -73,6 +79,11 @@ namespace KngChak.Ship
             _cam = Camera.main;
             Fuel = _config.FuelMax;
         }
+
+        // EnhancedTouch reports a touch's Began phase even when it goes down and up within one frame
+        private void OnEnable() => EnhancedTouchSupport.Enable();
+
+        private void OnDisable() => EnhancedTouchSupport.Disable();
 
         private void Update()
         {
@@ -202,36 +213,46 @@ namespace KngChak.Ship
             boostPressed = false;
             braking = false;
 
-            var screen = Touchscreen.current;
-            if (screen == null) return false;
+            if (Touchscreen.current == null) return false;
+
+            var touches = ETouch.activeTouches;
+            bool anyBegan = false;
+            bool stickAlive = false;
+            foreach (ETouch touch in touches)
+            {
+                if (touch.began) anyBegan = true;
+                if (touch.touchId == _stickTouchId && touch.isInProgress) stickAlive = true;
+            }
 
             var mouse = Mouse.current;
-            if (screen.press.wasPressedThisFrame)
+            bool wasTouchMode = _touchMode;
+            if (anyBegan)
                 _touchMode = true;
-            else if (mouse != null && !screen.press.isPressed
+            else if (mouse != null && touches.Count == 0
                 && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame))
                 _touchMode = false;
+            if (_touchMode != wasTouchMode) _stickTouchId = -1;   // a stick from the other mode is stale
             if (!_touchMode) return false;
 
-            bool stickHeld = false;
-            foreach (TouchControl touch in screen.touches)
-            {
-                int id = touch.touchId.ReadValue();
-                Vector2 pos = touch.position.ReadValue();
+            // stick finger lifted: free the stick before new fingers are handled, so one landing this frame takes over
+            if (!stickAlive) _stickTouchId = -1;
 
-                if (touch.press.wasPressedThisFrame)
+            foreach (ETouch touch in touches)
+            {
+                Vector2 pos = touch.screenPosition;
+
+                if (touch.began && !IsOverUI(pos))   // taps on buttons are for the buttons, not the ship
                 {
                     if (pos.x >= Screen.width * 0.5f)
                         boostPressed = true;           // right half: boost
                     else if (_stickTouchId < 0)
                     {
-                        _stickTouchId = id;            // left half: this finger becomes the stick
+                        _stickTouchId = touch.touchId; // left half: this finger becomes the stick
                         _stickOrigin = pos;
                     }
                 }
 
-                if (id != _stickTouchId || !touch.press.isPressed) continue;
-                stickHeld = true;
+                if (touch.touchId != _stickTouchId || !touch.isInProgress) continue;
 
                 // screen and world share axes (the camera never rotates), so the drag is the direction
                 Vector2 drag = (pos - _stickOrigin) / Screen.height;
@@ -244,9 +265,22 @@ namespace KngChak.Ship
                 throttle = Mathf.Clamp01((dist - _config.StickDeadzone) / range);
             }
 
-            if (!stickHeld) _stickTouchId = -1;   // stick finger lifted: the next left-half touch takes over
-            braking = !stickHeld;
+            braking = _stickTouchId < 0;   // no finger on the stick: brake
             return true;
+        }
+
+        // True when a UI element (button, panel...) is under this screen point.
+        // Raycasts directly: the UI input module may not have seen a brand-new touch yet this frame.
+        private bool IsOverUI(Vector2 screenPos)
+        {
+            var eventSystem = EventSystem.current;
+            if (eventSystem == null) return false;
+
+            _uiPointer ??= new PointerEventData(eventSystem);
+            _uiPointer.position = screenPos;
+            _uiHits.Clear();
+            eventSystem.RaycastAll(_uiPointer, _uiHits);
+            return _uiHits.Count > 0;
         }
 
         // Left click = boost (a tap), right click = brake (hold).
