@@ -1,8 +1,12 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.EnhancedTouch;
 using KngChak.Data;
 using KngChak.Flow;
+using ETouch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 namespace KngChak.Ship
 {
@@ -54,6 +58,13 @@ namespace KngChak.Ship
 
         private float _boostTimeLeft;   // counts down while boosting; ≤ 0 = not boosting
 
+        private bool _touchMode;        // true once a finger touched the screen, until the mouse is clicked again
+        private int _stickTouchId = -1; // the finger holding the stick; -1 = none
+        private Vector2 _stickOrigin;   // where that finger landed, in screen pixels
+
+        private PointerEventData _uiPointer;                          // reused for UI checks, so no garbage each tap
+        private readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
+
         private Vector3 _startPosition; // where a new run puts the ship back
         private Quaternion _startRotation;
 
@@ -75,13 +86,16 @@ namespace KngChak.Ship
             _startRotation = transform.rotation;
         }
 
+        // EnhancedTouch reports a touch's Began phase even when it goes down and up within one frame
         private void OnEnable()
         {
+            EnhancedTouchSupport.Enable();
             GameEvents.OnRunStarted += ResetForRun;
         }
 
         private void OnDisable()
         {
+            EnhancedTouchSupport.Disable();
             GameEvents.OnRunStarted -= ResetForRun;
         }
 
@@ -91,8 +105,14 @@ namespace KngChak.Ship
             // Time is frozen on the start, game over and pause screens: ignore input there,
             // so a click on those screens doesn't turn the ship or spend fuel on a boost
             if (dt <= 0f) return;
-            bool hasWant = TryReadCursor(out Vector2 want, out float wantThrottle);
-            ReadButtons(out bool boostPressed, out bool braking);
+
+            // touch controls when a finger was the last input, otherwise the PC mouse controls
+            if (!TryReadTouch(out bool hasWant, out Vector2 want, out float wantThrottle,
+                    out bool boostPressed, out bool braking))
+            {
+                hasWant = TryReadCursor(out want, out wantThrottle);
+                ReadButtons(out boostPressed, out braking);
+            }
 
             // turn the nose toward the cursor
             if (hasWant)
@@ -208,6 +228,88 @@ namespace KngChak.Ship
             want = toCursor / dist; // length 1: direction only
             throttle = Mathf.Clamp01((dist - _config.CursorDeadzone) / _config.CursorFullRange);
             return true;
+        }
+
+        // Touch (landscape): a floating stick on the left half of the screen, measured from where the finger lands;
+        // a tap on the right half boosts; no finger on the stick brakes.
+        // Returns false when the mouse should be used instead (no touchscreen, or the mouse was clicked last).
+        private bool TryReadTouch(out bool hasWant, out Vector2 want, out float throttle,
+            out bool boostPressed, out bool braking)
+        {
+            hasWant = false;
+            want = default;
+            throttle = 0f;
+            boostPressed = false;
+            braking = false;
+
+            if (Touchscreen.current == null) return false;
+
+            var touches = ETouch.activeTouches;
+            bool anyBegan = false;
+            bool stickAlive = false;
+            foreach (ETouch touch in touches)
+            {
+                if (touch.began) anyBegan = true;
+                if (touch.touchId == _stickTouchId && touch.isInProgress) stickAlive = true;
+            }
+
+            var mouse = Mouse.current;
+            bool wasTouchMode = _touchMode;
+            if (anyBegan)
+                _touchMode = true;
+            else if (mouse != null && touches.Count == 0
+                && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame))
+                _touchMode = false;
+            if (_touchMode != wasTouchMode) _stickTouchId = -1;   // a stick from the other mode is stale
+            if (!_touchMode) return false;
+
+            // stick finger lifted: free the stick before new fingers are handled, so one landing this frame takes over
+            if (!stickAlive) _stickTouchId = -1;
+
+            foreach (ETouch touch in touches)
+            {
+                Vector2 pos = touch.screenPosition;
+
+                if (touch.began && !IsOverUI(pos))   // taps on buttons are for the buttons, not the ship
+                {
+                    if (pos.x >= Screen.width * 0.5f)
+                        boostPressed = true;           // right half: boost
+                    else if (_stickTouchId < 0)
+                    {
+                        _stickTouchId = touch.touchId; // left half: this finger becomes the stick
+                        _stickOrigin = pos;
+                    }
+                }
+
+                if (touch.touchId != _stickTouchId || !touch.isInProgress) continue;
+
+                // screen and world share axes (the camera never rotates), so the drag is the direction
+                Vector2 drag = (pos - _stickOrigin) / Screen.height;
+                float dist = drag.magnitude;
+                if (dist < _config.StickDeadzone) continue;
+
+                hasWant = true;
+                want = drag / dist;
+                float range = Mathf.Max(0.0001f, _config.StickRadius - _config.StickDeadzone);
+                throttle = Mathf.Clamp01((dist - _config.StickDeadzone) / range);
+            }
+
+            braking = _stickTouchId < 0;   // no finger on the stick: brake
+            return true;
+        }
+
+        // True when a UI element (button, panel...) is under this screen point.
+        // Raycasts directly: the UI input module may not have seen a brand-new touch yet this frame.
+        private bool IsOverUI(Vector2 screenPos)
+        {
+            var eventSystem = EventSystem.current;
+            if (eventSystem == null) return false;
+
+            _uiPointer ??= new PointerEventData(eventSystem);
+            _uiPointer.position = screenPos;
+            _uiHits.Clear();
+            eventSystem.RaycastAll(_uiPointer, _uiHits);
+            return _uiHits.Count > 0;
         }
 
         // Left click = boost (a tap), right click = brake (hold).

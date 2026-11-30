@@ -9,7 +9,7 @@ namespace KngChak.Data
         [field: SerializeField] public float MaxSpeed { get; private set; } = 22f;
         [field: SerializeField] public float Drag { get; private set; } = 0.45f;
         [field: SerializeField] public float ThrustAccel { get; private set; } = 32f; // speed gained per second while thrusting
-        [field: SerializeField] public float Brake { get; private set; } = 2.6f; // like Drag, but while right click is held
+        [field: SerializeField] public float Brake { get; private set; } = 2.6f; // like Drag, but while right click is held (touch: while the stick is let go)
 
         [Header("Steering")]
         [field: SerializeField] public float TurnRate { get; private set; } = 315f; // degrees per second
@@ -19,6 +19,10 @@ namespace KngChak.Data
         [Header("Cursor")]
         [field: SerializeField] public float CursorDeadzone { get; private set; } = 2.5f;
         [field: SerializeField] public float CursorFullRange { get; private set; } = 12f;
+
+        [Header("Touch stick")]
+        [field: SerializeField] public float StickDeadzone { get; private set; } = 0.015f; // drags shorter than this don't steer, as a fraction of screen height
+        [field: SerializeField] public float StickRadius { get; private set; } = 0.12f;    // drag this far for full throttle, as a fraction of screen height
 
         [Header("Boost")]
         [field: SerializeField] public float BoostSpeed { get; private set; } = 46f;
