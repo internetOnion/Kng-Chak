@@ -62,7 +62,7 @@ namespace KngChak.Flow
         /// Fired when a run begins: the first tap on the start screen, or a tap to restart after game over.
         /// Every system resets itself here, ready for wave 1.
         /// Producers: GameFlow
-        /// Consumers: PlanetHealth (full HP), WaveManager (start wave 1), Ship, Rocks
+        /// Consumers: PlanetHealth (full HP), ShipController (fuel, speed, position), RockSpawner (#16, clears rocks), WaveManager (#17, start wave 1)
         /// </summary>
         public static event Action OnRunStarted;
         public static void RunStarted() => OnRunStarted?.Invoke();

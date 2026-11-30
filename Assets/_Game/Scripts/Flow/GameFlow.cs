@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 namespace KngChak.Flow
@@ -8,6 +9,7 @@ namespace KngChak.Flow
     /// Runs the game loop: Start → Playing → Game over → (tap) → Playing again.
     /// Time is frozen outside Playing. A tap or click on the start or game over screen begins a run
     /// and raises GameEvents.RunStarted, so every system can reset itself for wave 1.
+    /// The run starts when the finger or button is released, so the press never reaches the ship as a boost.
     /// Put one in the scene.
     /// </summary>
     public class GameFlow : MonoBehaviour
@@ -29,14 +31,24 @@ namespace KngChak.Flow
         /// </summary>
         public event Action<State> StateChanged;
 
+        [Tooltip("Seconds after entering the start or game over screen before a tap can begin a run, so a late boost click doesn't skip the screen.")]
+        [SerializeField] private float _tapDelay = 0.5f;
+
+        private float _acceptPressAt; // unscaled time; presses before this are ignored
+        private bool _pressArmed;     // a valid press started on this screen; the run begins on its release
+
         void OnEnable()
         {
             GameEvents.OnGameOver += HandleGameOver;
+            // OnDisable unfreezes time, so freeze it again if we come back on a start or game over screen
+            Time.timeScale = Current == State.Playing ? 1f : 0f;
         }
 
         void OnDisable()
         {
             GameEvents.OnGameOver -= HandleGameOver;
+            // With GameFlow off, nothing is left to unfreeze time
+            Time.timeScale = 1f;
         }
 
         void Start()
@@ -50,9 +62,20 @@ namespace KngChak.Flow
 
             // Pointer covers both touch and mouse, so the same code works on phone and in the editor
             Pointer pointer = Pointer.current;
-            if (pointer != null && pointer.press.wasPressedThisFrame)
+            if (pointer == null) return;
+
+            // Only a press that starts on this screen, after the delay and not on a UI button, counts.
+            // Time is frozen here, so the delay uses unscaled time.
+            if (pointer.press.wasPressedThisFrame)
             {
-                BeginRun();
+                _pressArmed = Time.unscaledTime >= _acceptPressAt && !IsOverUI(pointer);
+            }
+
+            // Check UI again on release: on touch, the UI may not know about a new finger yet on the press frame
+            if (_pressArmed && pointer.press.wasReleasedThisFrame)
+            {
+                _pressArmed = false;
+                if (!IsOverUI(pointer)) BeginRun();
             }
         }
 
@@ -64,8 +87,9 @@ namespace KngChak.Flow
 
         private void BeginRun()
         {
-            Enter(State.Playing);
+            // Reset everything first, so StateChanged listeners see the new run, not the last one
             GameEvents.RunStarted();
+            Enter(State.Playing);
         }
 
         private void HandleGameOver()
@@ -76,8 +100,20 @@ namespace KngChak.Flow
         private void Enter(State next)
         {
             Current = next;
+            _pressArmed = false;
+            _acceptPressAt = Time.unscaledTime + _tapDelay;
             Time.timeScale = next == State.Playing ? 1f : 0f;
             StateChanged?.Invoke(next);
+        }
+
+        // True when the pointer is over a UI element (a button on the start or game over screen)
+        private static bool IsOverUI(Pointer pointer)
+        {
+            EventSystem events = EventSystem.current;
+            if (events == null) return false;
+            if (pointer is Touchscreen touch)
+                return events.IsPointerOverGameObject(touch.primaryTouch.touchId.ReadValue());
+            return events.IsPointerOverGameObject();
         }
     }
 }
