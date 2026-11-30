@@ -41,7 +41,7 @@ Anything whose colour changes in play is drawn **white or greyscale** and tinted
 ## Scale and export
 - 1 Unity unit = 1 prototype unit. Planet radius 10, orbit band up to 4.5 above the surface (radius 14.5), arena edge at radius 66.
 - Camera: `camView` 50 means the short side of the screen shows 100 units. On a 1080 px phone that's about 11 px per unit, so the ship (~3 units) is only ~32 px. **Decide the zoom on a phone (50 vs ~35) before drawing final art.**
-- Export at **32 pixels per unit** (planets at 64). For example a rock of size 1.4 is about 45 px across in the PNG, and the planet is 1280 px.
+- Export at **32 pixels per unit** (planets at 64). Rock `Size` is a radius, so a rock of size 1.4 is 2.8 units, about 90 px across in the PNG, and the planet is 1280 px.
 - Keep vector source files; export PNG with transparent edges and 2 px of padding.
 - Names: `kc_<group>_<name>_<variant>.png`, e.g. `kc_rock_iron_a.png`, `kc_ship_nose_hard.png`, `kc_planet_ember_surface.png`.
 - In Unity: one Sprite Atlas per group (Gameplay, VFX, UI) and ASTC compression for mobile.
