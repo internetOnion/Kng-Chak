@@ -121,7 +121,7 @@ Each area owns its folders, namespace and prefabs. Ask the owner before changing
 | 1. Ship, orbit & camera + lead | Nou Reaksmey (`internetOnion`)       | `Scripts/Ship`, `Scripts/Arena`, `Data/` · `KngChak.Ship`, `KngChak.Arena`                                              | Flying, touch controls, orbit, slingshot, camera, arena edge, `Arena.unity`, tuning data, reviews |
 | 2. Rocks & waves               | Leu Leaphour (`Reedsaltty`)          | `Scripts/Rocks` · `KngChak.Rocks`                                                                                       | Spawning, falling, wave director, districts                                                       |
 | 3. Combat & combos             | Rith Sereyrathanak (`Sereyrathanak`) | `Scripts/Combat` · `KngChak.Combat`                                                                                     | Flame push, prime and break, planet HP, combos, heals                                             |
-| 4. UI, art & audio             | Chum Kimhak                          | `Scripts/UI`, `Scripts/Flow`, `Scripts/Upgrades`, `Art/`, `Shaders/` · `KngChak.UI`, `KngChak.Flow`, `KngChak.Upgrades` | HUD, radar, menus, the 12-wave run, upgrades, sprites, effects, sound                             |
+| 4. UI, art & audio             | Chum Kimhak (`Dilusion-al`)          | `Scripts/UI`, `Scripts/Flow`, `Scripts/Upgrades`, `Art/`, `Shaders/` · `KngChak.UI`, `KngChak.Flow`, `KngChak.Upgrades` | HUD, radar, menus, the 12-wave run, upgrades, sprites, effects, sound                             |
 
 ## Getting help
 
