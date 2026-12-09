@@ -39,6 +39,25 @@ Do this once on each computer you work on. These settings live on your machine, 
    - If VS Code says it can't start `dotnet`: open **Preferences: Open User Settings (JSON)** and add `"dotnet.dotnetPath": "/usr/local/share/dotnet"` (macOS). Then quit VS Code fully and reopen it from Unity.
 6. **Make your sandbox scene.** Open `Assets/_Game/_Scenes/Arena`, then **File → Save As** into `_Scenes/Sandbox/` as `Sandbox_<YourName>`. Open `Arena` again afterwards.
 
+## Working order
+
+The order of work lives on GitHub, not in this file, so it never goes out of date.
+
+- **Blocked by links.** Each issue lists the issues it waits for under **Relationships → Blocked by** (in the issue's sidebar). A blocked issue shows a **Blocked** mark in the issue list and on the board.
+- **The board:** [Kng Chak project](https://github.com/users/internetOnion/projects/6). The **Step** field (1 to 6) shows roughly when each issue can start: Step 1 has no open blockers, Step 2 waits only on Step 1, and so on.
+
+Rules:
+
+1. **Pick work that isn't blocked.** Your list: open issues assigned to you, not blocked. On the issues page, search:
+   ```
+   is:open assignee:@me -is:blocked
+   ```
+2. **Finish the issues that block the most first.** An issue's sidebar shows what it's blocking. If others are waiting, it comes before your other work.
+3. **Contract issues come first** (label `contract`). They are the shared scripts other areas build against. If you need something before it's done, build against its contract or a stub in your own area; never change another area's files to get unblocked.
+4. **Every PR says `Closes #N`**, so the issue closes on merge and the issues it blocks become ready.
+5. **A new issue gets its Blocked by links when it's made.** Then set its **Step** on the board: one more than its highest open blocker.
+6. **Found a missing dependency?** Add the Blocked by link and tell the owner of the other issue.
+
 ## Daily workflow
 
 `main` is protected: nobody pushes to it directly. Every change goes through a branch and a pull request (PR) with 1 approval.
