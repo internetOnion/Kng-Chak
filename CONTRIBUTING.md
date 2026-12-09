@@ -1,6 +1,6 @@
 # Contributing to Kng Chak
 
-How 5 people work on one Unity project without breaking each other's work. Read it once fully, then use it as a checklist.
+How 4 people work on one Unity project without breaking each other's work. Read it once fully, then use it as a checklist.
 
 ## First-day setup (every computer)
 
@@ -116,13 +116,12 @@ The full rules are in the [art guide](Docs/kng-chak-art-guide.md). The short ver
 
 Each area owns its folders, namespace and prefabs. Ask the owner before changing their files.
 
-| Area                       | Owner | Folders / namespace                                               | Owns                                                                        |
-| -------------------------- | ----- | ----------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| 1. Ship, orbit & camera    | _TBD_ | `Scripts/Ship`, `Scripts/Arena` · `KngChak.Ship`, `KngChak.Arena` | Flying, touch controls, orbit, slingshot, camera, arena edge, `Arena.unity` |
-| 2. Rocks & waves           | _TBD_ | `Scripts/Rocks` · `KngChak.Rocks`                                 | Spawning, falling, wave director, districts                                 |
-| 3. Combat & combos         | _TBD_ | `Scripts/Combat` · `KngChak.Combat`                               | Flame push, prime and break, planet HP, combos, heals                       |
-| 4. UI & game flow          | _TBD_ | `Scripts/UI`, `Scripts/Flow` · `KngChak.UI`, `KngChak.Flow`       | HUD, radar, menus, the 12-wave run, upgrades                                |
-| 5. Art, VFX & audio + lead | _TBD_ | `Art/`, `Shaders/`, `Data/`                                       | Sprites, effects, sound, tuning data, reviews                               |
+| Area                      | Owner | Folders / namespace                                                                      | Owns                                                                                        |
+| ------------------------- | ----- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 1. Ship, orbit & camera   | _TBD_ | `Scripts/Ship`, `Scripts/Arena` · `KngChak.Ship`, `KngChak.Arena`                        | Flying, touch controls, orbit, slingshot, camera, arena edge, `Arena.unity`                 |
+| 2. Rocks & waves          | _TBD_ | `Scripts/Rocks` · `KngChak.Rocks`                                                        | Spawning, falling, wave director, districts                                                 |
+| 3. Combat & combos        | _TBD_ | `Scripts/Combat` · `KngChak.Combat`                                                      | Flame push, prime and break, planet HP, combos, heals                                       |
+| 4. UI, art & audio + lead | _TBD_ | `Scripts/UI`, `Scripts/Flow`, `Art/`, `Shaders/`, `Data/` · `KngChak.UI`, `KngChak.Flow` | HUD, radar, menus, the 12-wave run, upgrades, sprites, effects, sound, tuning data, reviews |
 
 ## Getting help
 
