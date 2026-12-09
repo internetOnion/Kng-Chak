@@ -4,7 +4,7 @@ Kng Chak is a 2D mobile arcade game. A space fire brigade defends its home plane
 
 - **Platform:** phones in landscape (main target), PC for testing
 - **Engine:** Unity 6, Universal 2D (URP)
-- **Team:** 5 people (see [CONTRIBUTING](CONTRIBUTING.md#areas-and-owners))
+- **Team:** 4 people (see [CONTRIBUTING](CONTRIBUTING.md#areas-and-owners))
 
 ## Requirements
 
