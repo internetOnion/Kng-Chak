@@ -44,7 +44,7 @@ namespace KngChak.Combat
             bool armored = rock.RockType != null && rock.RockType.NeedsPrime && !rock.IsPrimed;
             if (front && !armored)
             {
-                rock.Break();
+                rock.Break(rock.IsPrimed ? BreakKind.PushBreak : BreakKind.Ram);
                 GameEvents.ScoreAdded(_config.RamScore);
                 return;
             }

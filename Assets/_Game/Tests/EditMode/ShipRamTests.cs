@@ -52,7 +52,7 @@ namespace KngChak.Tests
             var rock = MakeRock(new Vector2(0.5f, 1f));
             int broken = 0;
             var scores = new List<int>();
-            System.Action onBroken = () => broken++;
+            System.Action<BreakKind, RockTypeDefinition, Vector2> onBroken = (_, _, _) => broken++;
             System.Action<int> onScore = scores.Add;
             GameEvents.OnRockBroken += onBroken;
             GameEvents.OnScoreAdded += onScore;
@@ -108,7 +108,7 @@ namespace KngChak.Tests
         public void Already_broken_rock_does_nothing()
         {
             var rock = MakeRock(new Vector2(0f, -1f));
-            rock.Break();
+            rock.Break(BreakKind.Ram);
             int scored = 0;
             System.Action<int> onScore = _ => scored++;
             GameEvents.OnScoreAdded += onScore;
@@ -123,6 +123,27 @@ namespace KngChak.Tests
 
             Assert.AreEqual(0, scored);
             Assert.AreEqual(Vector2.zero, _ship.Velocity);
+        }
+
+        [TestCase(false, BreakKind.Ram)]
+        [TestCase(true, BreakKind.PushBreak)]
+        public void Break_reports_kind_type_and_position(bool primed, BreakKind expected)
+        {
+            var rock = MakeRock(new Vector2(0.5f, 1f));
+            if (primed) rock.Prime();
+            var events = new List<(BreakKind, RockTypeDefinition, Vector2)>();
+            System.Action<BreakKind, RockTypeDefinition, Vector2> onBroken = (k, t, p) => events.Add((k, t, p));
+            GameEvents.OnRockBroken += onBroken;
+            try
+            {
+                _ram.Ram(rock);
+            }
+            finally
+            {
+                GameEvents.OnRockBroken -= onBroken;
+            }
+
+            CollectionAssert.AreEqual(new[] { (expected, rock.RockType, new Vector2(0.5f, 1f)) }, events);
         }
 
         private Rock MakeRock(Vector2 position, bool needsPrime = false)
