@@ -4,12 +4,12 @@ namespace KngChak.Flow
     public enum BreakKind
     {
         /// <summary>A ram on a rock that wasn't primed.</summary>
-        Ram,
+        Ram = 0,
         /// <summary>A break on a rock the flame primed.</summary>
-        PushBreak,
+        PushBreak = 1,
         /// <summary>A break during a slingshot dive. Not raised until #47 and #62.</summary>
-        DiveBreak,
+        DiveBreak = 2,
         /// <summary>A primed rock broken by a slingshot. Not raised until #47 and #62.</summary>
-        Perfect
+        Perfect = 3
     }
 }
