@@ -10,6 +10,7 @@ namespace KngChak.Rocks
     /// Plays a WaveDefinition: spawns its rocks just outside the arena edge at random angles,
     /// never more than MaxInFlight at once. WaveDirector tells it which wave to play. It
     /// raises GameEvents.WaveStarted, and GameEvents.WaveCleared once every rock is spawned and gone.
+    /// A rock that splits (cluster) leaves its pieces in the same wave, so they have to go too.
     /// The radar and threat chevron read ActiveRocks and SoonestImpact.
     /// </summary>
     public class RockSpawner : MonoBehaviour
@@ -165,12 +166,35 @@ namespace KngChak.Rocks
             Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
             Vector2 position = Center + direction * SpawnRadius;
 
-
-            Rock rock = Instantiate(_rockPrefab, position, Quaternion.identity, transform);
-            rock.Init(_wave.PickRockType());   // Rock.Break destroys the rock itself
-
-            _rockInFlight.Add(rock);
+            AddRock(_wave.PickRockType(), position);
             _spawned++;
+        }
+
+        private Rock AddRock(RockTypeDefinition type, Vector2 position)
+        {
+            Rock rock = Instantiate(_rockPrefab, position, Quaternion.identity, transform);
+            rock.Init(type);   // Rock.Break destroys the rock itself
+            rock.Broken += () => Split(rock);
+            _rockInFlight.Add(rock);
+            return rock;
+        }
+
+        // Replaces a broken cluster with its pieces, spread evenly in a circle and flying apart.
+        // Pieces aren't part of TotalRocks and may go over MaxInFlight, but new rocks wait until there is room again.
+        private void Split(Rock rock)
+        {
+            RockTypeDefinition type = rock.RockType;
+            if (!_running || type == null || type.SplitInto == null) return;
+
+            float startAngle = Random.Range(0f, Mathf.PI * 2f);
+            float offset = Mathf.Max(0f, type.Size - type.SplitInto.Size); // pieces start inside the old rock's outline
+            for (int i = 0; i < type.SplitCount; i++)
+            {
+                float angle = startAngle + i * Mathf.PI * 2f / type.SplitCount;
+                Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                Rock piece = AddRock(type.SplitInto, (Vector2)rock.transform.position + direction * offset);
+                piece.Fling(direction * type.SplitSpeed, type.SplitTime);
+            }
         }
 
         private void OnDrawGizmosSelected()

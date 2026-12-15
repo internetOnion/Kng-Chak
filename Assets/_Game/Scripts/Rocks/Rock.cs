@@ -21,6 +21,11 @@ namespace KngChak.Rocks
         private bool _warnedNoPlanet;
         private bool _landed; // hit the planet this frame; Destroy only applies at the end of the frame
 
+        // Extra movement on top of the fall, slowing to nothing (see Fling)
+        private Vector2 _flingVelocity;
+        private float _flingTime;
+        private float _flingLeft;
+
         private SpriteRenderer _sr;
 
         /// <summary>The data this rock was made from (fall speed, damage, score...).</summary>
@@ -70,6 +75,17 @@ namespace KngChak.Rocks
             ApplyDefinition();
         }
 
+        /// <summary>
+        /// Throws the rock at <paramref name="velocity"/>, slowing to nothing over <paramref name="time"/> seconds.
+        /// It keeps falling toward the planet meanwhile.
+        /// </summary>
+        public void Fling(Vector2 velocity, float time)
+        {
+            _flingVelocity = velocity;
+            _flingTime = time;
+            _flingLeft = time;
+        }
+
         public void Prime()
         {
             if (IsPrimed || IsBroken) return;
@@ -101,11 +117,20 @@ namespace KngChak.Rocks
 
             Vector2 planetPos = planet.transform.position;
             Vector2 newPos = Vector2.MoveTowards(
-                transform.position, planetPos, _rockType.FallSpeed * Time.deltaTime);
+                (Vector2)transform.position + FlingStep(Time.deltaTime), planetPos, _rockType.FallSpeed * Time.deltaTime);
             transform.position = new Vector3(newPos.x, newPos.y, transform.position.z);
 
             if (Vector2.Distance(newPos, planetPos) <= HitDistance)
                 HitPlanet(planet);
+        }
+
+        // How far the fling moves the rock this frame
+        private Vector2 FlingStep(float deltaTime)
+        {
+            if (_flingLeft <= 0f) return Vector2.zero;
+            Vector2 step = _flingVelocity * (_flingLeft / _flingTime * deltaTime);
+            _flingLeft -= deltaTime;
+            return step;
         }
 
         // Looks the planet up the first time a rock needs it, and again if it was destroyed,
