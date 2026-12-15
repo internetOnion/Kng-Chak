@@ -16,7 +16,7 @@ Agreed 2026-10-24. Reference for drawing assets and building the arena in Unity.
 | Packs (CC0 or bought, e.g. Kenney) | Particle textures, SFX, star and nebula backdrops if they fit the style |
 | Shaders and particles in Unity | Flame, orbit band, edge ripple, atmosphere rim, sparks, debris, impact rings |
 | Code | Fuel arc, threat ring, chevron, radar |
-| AI | Moodboards and concept references only, never shipped art |
+| AI | Moodboards, concept references and shipped art. AI art must follow the style and palette in this guide and be cleaned up in a vector tool where needed |
 
 ## Palette (from the prototype)
 | Use | Colour |
