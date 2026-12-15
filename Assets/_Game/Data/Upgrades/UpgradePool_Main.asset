@@ -15,5 +15,5 @@ MonoBehaviour:
   <Upgrades>k__BackingField:
   - {fileID: 11400000, guid: e113647ad43f46158bc579df2b4f7b63, type: 2}
   <CardsPerPick>k__BackingField: 3
-  <LastPickAfterWave>k__BackingField: 11
+  <LastPickAfterWave>k__BackingField: 2
   <EmptyPoolHeal>k__BackingField: 5

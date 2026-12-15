@@ -10,7 +10,7 @@ namespace KngChak.Data
     {
         [field: SerializeField] public UpgradeDefinition[] Upgrades { get; private set; } = new UpgradeDefinition[0];
         [field: SerializeField, Min(1)] public int CardsPerPick { get; private set; } = 3;
-        [field: SerializeField] public int LastPickAfterWave { get; private set; } = 11;   // no pick after wave 12: the Inferno starts straight away
+        [field: SerializeField] public int LastPickAfterWave { get; private set; } = 2;    // picks after waves 1 and 2; after wave 3 the Inferno starts straight away
         [field: SerializeField] public int EmptyPoolHeal { get; private set; } = 5;        // planet heal (%) instead of a pick when every card is maxed
     }
 }
