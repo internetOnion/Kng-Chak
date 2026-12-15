@@ -3,6 +3,7 @@ using System.Linq;
 using System.Reflection;
 using KngChak.Combat;
 using KngChak.Data;
+using KngChak.Flow;
 using KngChak.Rocks;
 using NUnit.Framework;
 using UnityEditor;
@@ -71,7 +72,7 @@ namespace KngChak.Tests
             var first = AddRock(new Vector2(0f, 21f), fallSpeed: 2f);
             var second = AddRock(new Vector2(0f, 41f), fallSpeed: 2f);
 
-            first.Break();
+            first.Break(BreakKind.Ram);
 
             CollectionAssert.AreEqual(new[] { second }, _spawner.ActiveRocks.ToArray());
             Assert.AreSame(second, _spawner.SoonestImpact);
