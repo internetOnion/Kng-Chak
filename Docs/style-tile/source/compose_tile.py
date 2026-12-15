@@ -174,9 +174,29 @@ def ring(canvas, centre_world, radius_world, colour, width_px, blur, strength=1.
     canvas.alpha_composite(glow_layer(canvas.size, draw, blur, strength))
 
 
+def rock_grey(kind, square=True):
+    """The grey rock as Unity would draw it. The comet is two sprites: the head, and the tail behind it
+    with its pivot at the head's centre. square=True centres the result on the head, so it rotates
+    around the head; square=False stacks them upright, tightly, for the asset sheet."""
+    head = load(f"kc_rock_{kind}_a")
+    if kind != "comet":
+        return head
+    tail = load("kc_rock_comet_tail_a")
+    if square:
+        side = 2 * tail.height
+        out = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+        out.alpha_composite(tail, ((side - tail.width) // 2, side // 2 - tail.height))
+        out.alpha_composite(head, ((side - head.width) // 2, (side - head.height) // 2))
+        return out
+    w = max(head.width, tail.width)
+    out = Image.new("RGBA", (w, tail.height + head.height // 2), (0, 0, 0, 0))
+    out.alpha_composite(tail, ((w - tail.width) // 2, 0))
+    out.alpha_composite(head, ((w - head.width) // 2, tail.height - head.height // 2))
+    return out
+
+
 def rock_sprite(kind):
-    grey_img = load(f"kc_rock_{kind}_a")
-    return tint(grey_img, ROCKS[kind][0])
+    return tint(rock_grey(kind), ROCKS[kind][0])
 
 
 def place_rock(canvas, kind, pos, primed=False, spin=0.0):
@@ -186,7 +206,7 @@ def place_rock(canvas, kind, pos, primed=False, spin=0.0):
         # the tail points away from the planet
         angle = math.degrees(math.atan2(pos[1], pos[0])) - 90
     if primed:
-        prime = tint(load(f"kc_rock_{kind}_a"), "#f0b050")
+        prime = tint(rock_grey(kind), "#f0b050")
         scale = PX / SPRITE_PPU
         small = prime.resize((round(prime.width * scale), round(prime.height * scale)), Image.LANCZOS)
         small = small.rotate(angle, resample=Image.BICUBIC, expand=True)
@@ -212,7 +232,7 @@ def phone_frame():
     # Orbit band (ArenaConfig: planet radius 10, band up to 14.5) and the atmosphere rim
     ring(img, planet, 14.5, rgb(ATMOS, 200), 3, 6, 1.6, fill=rgb(ATMOS, 14))
     place_sprite(img, load("kc_planet_ember_preview"), planet, PLANET_PPU)
-    ring(img, planet, 10.15, rgb(ATMOS, 150), 3, 5, 1.4)
+    ring(img, planet, 10.15, rgb(ATMOS, 150), 3, 0, 0.0)   # atmosphere rim: part of the planet, so no glow
 
     # Rocks, tinted as in Unity
     place_rock(img, "shard", (-14, 23), spin=20)
@@ -224,7 +244,7 @@ def phone_frame():
     place_rock(img, "rock", (10.5, -17.5), spin=30)
 
     # Threat ring: this rock will hit the planet soon (WorldUI, drawn by code in Unity)
-    ring(img, (10.5, -17.5), 2.6, rgb("#ff5a1f", 230), 3, 3, 1.2)
+    ring(img, (10.5, -17.5), 2.6, rgb("#ff5a1f", 230), 3, 0, 0.0)
 
     # The ship pushes a primed rock away from the planet with its flame
     ship_pos = (19.0, 7.0)
@@ -289,7 +309,7 @@ def hud(img):
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     banner = glow_layer(img.size, lambda dd: dd.text((SCREEN_W / 2, top + 26), "WAVE 3 / 12", font=font(46, 800),
-                                                     fill=rgb(TEXT), anchor="mm"), 10, 0.5)
+                                                     fill=rgb(TEXT), anchor="mm"), 0, 0.0)
     img.alpha_composite(banner)
     d.text((SCREEN_W / 2, top + 70), "EMERGENCY CALL · EMBER", font=font(20, 500), fill=rgb(TEXT_DIM), anchor="mm")
 
@@ -319,7 +339,7 @@ def hud(img):
     # Threat chevron: a rock off screen to the right (62, 4)
     ex, ey = SCREEN_W - 44, w2s(62, 4)[1]
     chev = glow_layer(img.size, lambda dd: dd.polygon([(ex + 22, ey), (ex - 10, ey - 26), (ex - 2, ey), (ex - 10, ey + 26)],
-                                                      fill=rgb("#ff5a1f")), 6, 1.2)
+                                                      fill=rgb("#ff5a1f")), 0, 0.0)
     img.alpha_composite(chev)
 
     # Thumb zones (preview only): floating stick on the left, boost on the right
@@ -403,13 +423,14 @@ def overview(frame):
            fill=rgb(TEXT_DIM))
     x = rx0 + 40
     for kind, (hex_tint, size) in ROCKS.items():
-        g = load(f"kc_rock_{kind}_a")
+        g = rock_grey(kind, square=False)
         g = g.resize((round(g.width * 1.5), round(g.height * 1.5)), Image.LANCZOS)
         t = tint(g, hex_tint)
         cx = x + g.width / 2
         paste_centred(sheet, g, (cx, row1 + 190))
         paste_centred(sheet, t, (cx, row1 + 420))
-        label(d, (cx, row1 + 560), kind.capitalize(), f"r {size} · {round(2 * size * 32)} px")
+        label(d, (cx, row1 + 560), "Comet + tail" if kind == "comet" else kind.capitalize(),
+              f"r {size} · {round(2 * size * 32)} px")
         x += g.width + 70
 
     # States: primed and the four heat tints

@@ -125,7 +125,7 @@ Keep PRs small, about one task each. A small PR gets reviewed today; a huge one 
 
 The full rules are in the [art guide](Docs/kng-chak-art-guide.md). The short version:
 
-- **Style:** flat vector + glow. Only energy glows (flame, heat stripes, primed rocks).
+- **Style:** toon-shaded Blender renders + glow. Rocket, rocks and planets are modelled in Blender and rendered to 2D sprites; icons, logo and HUD are vector. Only energy glows (flame, heat stripes, primed rocks).
 - **File names:** `kc_<group>_<name>_<variant>.png`, e.g. `kc_rock_iron_a.png`, `kc_ship_nose_hard.png`.
 - **Import:** Sprite Mode **Single**, **32 pixels per unit** (planets 64).
 - **Colours that change in play** (heat stripes, primed rocks, planet palettes) are drawn in greyscale and tinted in code.

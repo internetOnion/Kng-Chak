@@ -228,7 +228,7 @@ def build_rocks():
     c = make_collection("rock_shard")
     gem("shard", [(0, 0.85), (0.3, 0.2), (0.22, -0.55), (0, -0.85), (-0.28, -0.3), (-0.25, 0.35)],
         0.45, c, ROCK_GREY, inner=0.45, apex=(0.02, 0.1))
-    assets["kc_rock_shard_a"] = (c, 0.85, 0.85)
+    assets["kc_rock_shard_a"] = (c, 0.85, 0.85, 0.0)
 
     # Rock r 1.4: a chunky irregular octagon with one crater
     c = make_collection("rock_rock")
@@ -236,18 +236,24 @@ def build_rocks():
         0.9, c, ROCK_GREY, inner=0.66)
     uv_sphere("rock_pit", 0.34, c, ROCK_PIT, loc=(0.38, -0.32, 0.64), scale=(1, 1, 0.3))
     uv_sphere("rock_pit2", 0.2, c, ROCK_PIT, loc=(-0.45, 0.4, 0.64), scale=(1, 1, 0.3))
-    assets["kc_rock_rock_a"] = (c, 1.4, 1.4)
+    assets["kc_rock_rock_a"] = (c, 1.4, 1.4, 0.0)
 
-    # Comet r 1.1: a round head with a tail up +Y (code turns the tail away from the planet)
+    # Comet r 1.1: a round head, and its tail as a second sprite.
+    # The head is the rock sprite, so Rock.ApplyDefinition sizes it and centres the hit circle on it.
+    # The tail points up +Y from the head's centre (pivot: bottom centre); code turns it away from the planet
+    # and draws it behind the head.
     c = make_collection("rock_comet")
     uv_sphere("comet_head", 1.1, c, toon("Comet_Head", grey(0.92), shadow=grey(0.66), highlight=grey(1.0)),
               scale=(1, 1, 0.8), segs=32, rings=16)
+    assets["kc_rock_comet_a"] = (c, 1.1, 1.1, 0.0)
+
+    c = make_collection("rock_comet_tail")
     tail = flat("Comet_Tail", grey(0.72))
     prism("comet_tail", [(-0.75, 0.55), (0.75, 0.55), (0.1, 2.8), (0.0, 3.0), (-0.1, 2.8)], 0.2, c, tail)
     inner = flat("Comet_TailCore", grey(0.9))
     tail_core = prism("comet_tail_core", [(-0.4, 0.7), (0.4, 0.7), (0.0, 2.3)], 0.2, c, inner)
     tail_core.location.z = 0.15
-    assets["kc_rock_comet_a"] = (c, 1.1, 3.0)
+    assets["kc_rock_comet_tail_a"] = (c, 0.8, 1.5, 1.5)   # frames y 0 .. 3: the bottom edge is the head's centre
 
     # Iron r 1.8: blocky, square-ish, two rivets, reads as "heavy"
     c = make_collection("rock_iron")
@@ -256,7 +262,7 @@ def build_rocks():
     rivet = toon("Iron_Rivet", grey(0.55), shadow=grey(0.40), highlight=grey(0.75))
     for x in (-0.5, 0.5):
         uv_sphere(f"rivet_{x}", 0.18, c, rivet, loc=(x, -0.85, 0.95), scale=(1, 1, 0.5), segs=12, rings=6)
-    assets["kc_rock_iron_a"] = (c, 1.8, 1.8)
+    assets["kc_rock_iron_a"] = (c, 1.8, 1.8, 0.0)
 
     # Cluster r 2.4: four lumpy lobes in an X
     c = make_collection("rock_cluster")
@@ -264,7 +270,7 @@ def build_rocks():
     for i, (dx, dy, r) in enumerate(((-1.2, 1.15, 1.15), (1.25, 1.1, 1.05), (-1.15, -1.2, 1.1), (1.2, -1.25, 1.12))):
         uv_sphere(f"lobe_{i}", r, c, lobe, loc=(dx, dy, 0), scale=(1, 0.95, 0.75), segs=10, rings=6, smooth=False)
     uv_sphere("lobe_core", 0.75, c, lobe, loc=(0, 0, 0.1), scale=(1, 1, 0.6), segs=8, rings=5, smooth=False)
-    assets["kc_rock_cluster_a"] = (c, 2.4, 2.4)
+    assets["kc_rock_cluster_a"] = (c, 2.4, 2.4, 0.0)
     return assets
 
 
@@ -405,15 +411,10 @@ def main():
     rocket_stripe = build_rocket("helmet", "#ffffff", "rocket_stripe_mask", stripe_only=True)
     planet = build_planet()
 
-    all_colls = [c for c, _, _ in rocks.values()] + [rocket_soft, rocket_hard, rocket_stripe, planet]
+    all_colls = [c for c, _, _, _ in rocks.values()] + [rocket_soft, rocket_hard, rocket_stripe, planet]
     sizes = {}
-    for name, (coll, half_w, half_h) in rocks.items():
-        if name == "kc_rock_comet_a":
-            # the head is centred on the origin and the tail runs up to y = 3.0: frame y -1.1 .. 3.0
-            sizes[name] = render(scene, coll, half_w, (half_w + 3.0) / 2, PPU, name, all_colls,
-                                 center_y=(3.0 - half_w) / 2)
-        else:
-            sizes[name] = render(scene, coll, half_w, half_h, PPU, name, all_colls)
+    for name, (coll, half_w, half_h, centre_y) in rocks.items():
+        sizes[name] = render(scene, coll, half_w, half_h, PPU, name, all_colls, center_y=centre_y)
     sizes["kc_ship_preview_soft"] = render(scene, rocket_soft, 0.9, 1.7, PPU, "kc_ship_preview_soft", all_colls)
     sizes["kc_ship_preview_hard"] = render(scene, rocket_hard, 0.9, 1.7, PPU, "kc_ship_preview_hard", all_colls)
     sizes["kc_ship_stripe_mask"] = render(scene, rocket_stripe, 0.9, 1.7, PPU, "kc_ship_stripe_mask", all_colls)
