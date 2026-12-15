@@ -47,7 +47,7 @@ namespace KngChak.Tests
             Rock cluster = SpawnOnly("RockType_Cluster");
             Vector2 centre = cluster.transform.position;
 
-            cluster.Break();
+            cluster.Break(BreakKind.Ram);
 
             Rock[] shards = _spawner.ActiveRocks.ToArray();
             Assert.AreEqual(3, shards.Length);
@@ -59,13 +59,13 @@ namespace KngChak.Tests
         [Test]
         public void Wave_clears_only_after_every_shard_is_gone()
         {
-            SpawnOnly("RockType_Cluster").Break();
+            SpawnOnly("RockType_Cluster").Break(BreakKind.Ram);
 
             foreach (Rock shard in _spawner.ActiveRocks.ToArray())
             {
                 Call(_spawner, "Update");
                 Assert.AreEqual(0, _cleared);
-                shard.Break();
+                shard.Break(BreakKind.Ram);
             }
             Call(_spawner, "Update");
 
@@ -75,7 +75,7 @@ namespace KngChak.Tests
         [Test]
         public void Other_rocks_do_not_split()
         {
-            SpawnOnly("RockType_Rock").Break();
+            SpawnOnly("RockType_Rock").Break(BreakKind.Ram);
 
             Assert.IsEmpty(_spawner.ActiveRocks);
         }
