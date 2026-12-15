@@ -10,6 +10,7 @@ namespace KngChak.Rocks
     /// Plays a WaveDefinition: spawns its rocks just outside the arena edge at random angles,
     /// never more than MaxInFlight at once. Starts the wave on GameEvents.RunStarted,
     /// raises GameEvents.WaveStarted, and GameEvents.WaveCleared once every rock is spawned and gone.
+    /// The radar and threat chevron read ActiveRocks and SoonestImpact.
     /// </summary>
     public class RockSpawner : MonoBehaviour
     {
@@ -25,6 +26,42 @@ namespace KngChak.Rocks
         private bool _running;     // true from WaveStarted until WaveCleared or game over
         private PlanetHealth _planet;
         private readonly List<Rock> _rockInFlight = new List<Rock>();
+
+        /// <summary>
+        /// Every rock in play now, in spawn order. Broken and landed rocks are already left out.
+        /// This is a live view, not a copy: read it again each frame instead of keeping it.
+        /// For each rock use RockType (dot colour), transform.position and TimeToImpact.
+        /// </summary>
+        public IReadOnlyList<Rock> ActiveRocks
+        {
+            get
+            {
+                RemoveGoneRocks();
+                return _rockInFlight;
+            }
+        }
+
+        /// <summary>
+        /// The rock that will hit the planet first, or null when no rock is going to hit.
+        /// It can change from frame to frame, because rock types fall at different speeds.
+        /// </summary>
+        public Rock SoonestImpact
+        {
+            get
+            {
+                Rock soonest = null;
+                float soonestTime = float.PositiveInfinity;
+                foreach (Rock rock in ActiveRocks)
+                {
+                    float time = rock.TimeToImpact;
+                    if (time >= soonestTime) continue;
+                    soonest = rock;
+                    soonestTime = time;
+                }
+                return soonest;
+            }
+        }
+
         private float SpawnRadius => _arena.ArenaRadius + _spawnMargin;
 
         // Rocks spawn on a ring around the planet; falls back to the spawner's own position if there is no planet.
@@ -62,8 +99,7 @@ namespace KngChak.Rocks
         {
             if (!_running) return;
 
-            // A rock stops counting once it hit the planet or broke (a broken rock is destroyed at the end of the frame).
-            _rockInFlight.RemoveAll(rock => rock == null || rock.IsBroken);
+            RemoveGoneRocks();
             _timer -= Time.deltaTime;
 
             bool allSpawned = _spawned >= _wave.TotalRocks;
@@ -111,6 +147,9 @@ namespace KngChak.Rocks
             }
             _rockInFlight.Clear();
         }
+
+        // A rock stops counting once it hit the planet or broke (Destroy only applies at the end of the frame).
+        private void RemoveGoneRocks() => _rockInFlight.RemoveAll(rock => rock == null || !rock.IsInPlay);
 
         private void spawnRock()
         {
