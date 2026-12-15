@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4429957568064570242}
   - component: {fileID: 48945445096192543}
   - component: {fileID: 1420426484590844283}
+  - component: {fileID: 7311904286350184417}
   m_Layer: 0
   m_Name: Ship
   m_TagString: Untagged
@@ -184,4 +185,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bd451ee020984015b7b73b794205e1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: KngChak.Runtime::KngChak.Combat.ShipRam
+  _config: {fileID: 11400000, guid: 143aed6a689f8408baed8e896335bc07, type: 2}
+--- !u!114 &7311904286350184417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067227781233124634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdbb3794e84d4e71a6341c7ed828f739, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.Combat.FlamePush
   _config: {fileID: 11400000, guid: 143aed6a689f8408baed8e896335bc07, type: 2}
