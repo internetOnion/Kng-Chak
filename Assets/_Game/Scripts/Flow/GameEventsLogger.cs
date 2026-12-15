@@ -1,3 +1,4 @@
+using KngChak.Data;
 using UnityEngine;
 
 namespace KngChak.Flow
@@ -37,7 +38,8 @@ namespace KngChak.Flow
             GameEvents.OnPlanetHPChanged -= LogPlanetHPChanged;
         }
 
-        void LogRockBroken() => Debug.Log("[GameEvents] RockBroken");
+        void LogRockBroken(BreakKind kind, RockTypeDefinition rockType, Vector2 position) =>
+            Debug.Log($"[GameEvents] RockBroken ({kind}, {(rockType != null ? rockType.DisplayName : "no type")}, {position})");
         void LogRockPrimed() => Debug.Log("[GameEvents] RockPrimed");
         void LogRockLanded() => Debug.Log("[GameEvents] RockLanded");
         void LogScoreAdded(int points) => Debug.Log($"[GameEvents] ScoreAdded ({points})");
