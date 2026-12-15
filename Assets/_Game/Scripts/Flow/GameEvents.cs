@@ -1,4 +1,6 @@
 using System;
+using KngChak.Data;
+using UnityEngine;
 
 namespace KngChak.Flow
 {
@@ -10,12 +12,13 @@ namespace KngChak.Flow
     public static class GameEvents
     {
         /// <summary>
-        /// Fired when a rock is fully destroyed.
+        /// Fired once when the player breaks a rock.
+        /// Parameters: how it was broken, the rock's type, and where it broke (world position).
         /// Producers: Rock
         /// Consumers: WaveManager, HUD, Audio
         /// </summary>
-        public static event Action OnRockBroken;
-        public static void RockBroken() => OnRockBroken?.Invoke();
+        public static event Action<BreakKind, RockTypeDefinition, Vector2> OnRockBroken;
+        public static void RockBroken(BreakKind kind, RockTypeDefinition rockType, Vector2 position) => OnRockBroken?.Invoke(kind, rockType, position);
 
         /// <summary>
         /// Fired when a rock enters its cracked / about-to-break state.
