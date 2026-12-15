@@ -54,12 +54,12 @@ namespace KngChak.Rocks
             GameEvents.RockPrimed();
         }
 
-        public void Break()
+        public void Break(BreakKind kind)
         {
             if (IsBroken || _landed) return;
             IsBroken = true;
             Broken?.Invoke();
-            GameEvents.RockBroken();
+            GameEvents.RockBroken(kind, _rockType, transform.position);
             gameObject.SetActive(false); // gone from play this frame
             if (Application.isPlaying) Destroy(gameObject); // edit-mode tests can't Destroy
         }
