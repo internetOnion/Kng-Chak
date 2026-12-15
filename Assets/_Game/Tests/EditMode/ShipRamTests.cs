@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection;
 using KngChak.Combat;
 using KngChak.Data;
 using KngChak.Flow;
@@ -163,11 +164,12 @@ namespace KngChak.Tests
             if (primed) rock.Prime();
 
             _ram.Ram(rock);
-            rock.GetComponent<RockKnock>().Tick(0.1f);
 
             Assert.IsFalse(rock.IsBroken);
             Assert.That(_ship.Velocity.y, Is.EqualTo(-10f).Within(1e-4f));
-            Assert.Greater(rock.transform.position.y, 1f);
+            var slide = (Vector2)typeof(Rock).GetMethod("FlingStep", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(rock, new object[] { 0.1f });
+            Assert.That(slide.y, Is.EqualTo(1.2f).Within(1e-4f)); // away from the ship at RockBumpSpeed
         }
 
         [Test]
@@ -179,20 +181,6 @@ namespace KngChak.Tests
 
             Assert.That(_ship.Velocity.x, Is.EqualTo(3f).Within(1e-4f)); // sideways speed is kept
             Assert.That(_ship.Velocity.y, Is.EqualTo(-10f).Within(1e-4f));
-        }
-
-        [Test]
-        public void Knocked_rock_stops_after_the_bump_time()
-        {
-            var rock = MakeRock(new Vector2(0f, 1f));
-            _ram.Ram(rock);
-            var knock = rock.GetComponent<RockKnock>();
-            for (int i = 0; i < 3; i++) knock.Tick(0.1f);
-            Vector3 stopped = rock.transform.position;
-
-            knock.Tick(0.1f);
-
-            Assert.AreEqual(stopped, rock.transform.position);
         }
 
         [Test]

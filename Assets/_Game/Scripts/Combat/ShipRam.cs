@@ -85,8 +85,7 @@ namespace KngChak.Combat
         private void KnockAway(Rock rock, Vector2 direction)
         {
             float pushMass = rock.RockType != null ? rock.RockType.PushMass : 1f;
-            if (!rock.TryGetComponent(out RockKnock knock)) knock = rock.gameObject.AddComponent<RockKnock>();
-            knock.Begin(direction * (_config.RockBumpSpeed * pushMass), _config.RockBumpTime);
+            rock.Fling(direction * (_config.RockBumpSpeed * pushMass), _config.RockBumpTime);
         }
 
         // Awake doesn't run in edit-mode tests, so look the ship up here too
