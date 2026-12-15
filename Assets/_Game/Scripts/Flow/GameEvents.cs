@@ -103,7 +103,7 @@ namespace KngChak.Flow
         /// Fired when a run begins: the first tap on the start screen, or a tap to restart after game over.
         /// Every system resets itself here, ready for wave 1.
         /// Producers: GameFlow
-        /// Consumers: PlanetHealth (full HP), ShipController (fuel, speed, position), WaveDirector (clears rocks, starts wave 1), HUD (score back to 0)
+        /// Consumers: PlanetHealth (full HP), ShipController (fuel, speed, position), WaveDirector (clears rocks, starts wave 1), HUD (score back to 0), UpgradeManager (clears picks, new seed)
         /// </summary>
         public static event Action OnRunStarted;
         public static void RunStarted() => OnRunStarted?.Invoke();
@@ -144,5 +144,14 @@ namespace KngChak.Flow
         /// </summary>
         public static event Action OnInfernoBeaten;
         public static void InfernoBeaten() => OnInfernoBeaten?.Invoke();
+
+        /// <summary>
+        /// Fired when the player picks an upgrade card. Its stack is already added when this fires.
+        /// Parameter: the upgrade taken.
+        /// Producers: UpgradeManager
+        /// Consumers: HUD (owned upgrades, later), Audio, scripts that cache an upgraded value
+        /// </summary>
+        public static event Action<UpgradeDefinition> OnUpgradeTaken;
+        public static void UpgradeTaken(UpgradeDefinition upgrade) => OnUpgradeTaken?.Invoke(upgrade);
     }
 }
