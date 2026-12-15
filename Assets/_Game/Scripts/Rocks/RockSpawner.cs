@@ -8,23 +8,65 @@ namespace KngChak.Rocks
 {
     /// <summary>
     /// Plays a WaveDefinition: spawns its rocks just outside the arena edge at random angles,
-    /// never more than MaxInFlight at once. Starts the wave on GameEvents.RunStarted,
+    /// never more than MaxInFlight at once. WaveDirector tells it which wave to play. It
     /// raises GameEvents.WaveStarted, and GameEvents.WaveCleared once every rock is spawned and gone.
+    /// A rock that splits (cluster) leaves its pieces in the same wave, so they have to go too.
+    /// The radar and threat chevron read ActiveRocks and SoonestImpact.
     /// </summary>
     public class RockSpawner : MonoBehaviour
     {
 
         [SerializeField] private Rock _rockPrefab;
         [SerializeField] private ArenaConfig _arena;
-        [SerializeField] private WaveDefinition _wave;
 
         [SerializeField, Min(0f)] private float _spawnMargin = 3f;
 
+        private WaveDefinition _wave;   // the wave being played; null until the first StartWave
+        private int _waveNumber;
         private float _timer;
         private int _spawned;      // rocks spawned so far in this wave
         private bool _running;     // true from WaveStarted until WaveCleared or game over
         private PlanetHealth _planet;
         private readonly List<Rock> _rockInFlight = new List<Rock>();
+
+        /// <summary>True from the start of a wave until it's cleared or the game is over.</summary>
+        public bool IsPlaying => _running;
+
+        /// <summary>
+        /// Every rock in play now, in spawn order. Broken and landed rocks are already left out.
+        /// This is a live view, not a copy: read it again each frame instead of keeping it.
+        /// For each rock use RockType (dot colour), transform.position and TimeToImpact.
+        /// </summary>
+        public IReadOnlyList<Rock> ActiveRocks
+        {
+            get
+            {
+                RemoveGoneRocks();
+                return _rockInFlight;
+            }
+        }
+
+        /// <summary>
+        /// The rock that will hit the planet first, or null when no rock is going to hit.
+        /// It can change from frame to frame, because rock types fall at different speeds.
+        /// </summary>
+        public Rock SoonestImpact
+        {
+            get
+            {
+                Rock soonest = null;
+                float soonestTime = float.PositiveInfinity;
+                foreach (Rock rock in ActiveRocks)
+                {
+                    float time = rock.TimeToImpact;
+                    if (time >= soonestTime) continue;
+                    soonest = rock;
+                    soonestTime = time;
+                }
+                return soonest;
+            }
+        }
+
         private float SpawnRadius => _arena.ArenaRadius + _spawnMargin;
 
         // Rocks spawn on a ring around the planet; falls back to the spawner's own position if there is no planet.
@@ -32,9 +74,9 @@ namespace KngChak.Rocks
 
         private void Awake()
         {
-            if (_rockPrefab == null || _arena == null || _wave == null)
+            if (_rockPrefab == null || _arena == null)
             {
-                Debug.LogError("RockSpawner: assign Rock Prefab, Arena Config and Wave", this);
+                Debug.LogError("RockSpawner: assign Rock Prefab and Arena Config", this);
                 enabled = false;
             }
         }
@@ -47,13 +89,11 @@ namespace KngChak.Rocks
 
         private void OnEnable()
         {
-            GameEvents.OnRunStarted += StartWave;
             GameEvents.OnGameOver += StopWave;
         }
 
         private void OnDisable()
         {
-            GameEvents.OnRunStarted -= StartWave;
             GameEvents.OnGameOver -= StopWave;
         }
 
@@ -62,8 +102,7 @@ namespace KngChak.Rocks
         {
             if (!_running) return;
 
-            // A rock stops counting once it hit the planet or broke (a broken rock is destroyed at the end of the frame).
-            _rockInFlight.RemoveAll(rock => rock == null || rock.IsBroken);
+            RemoveGoneRocks();
             _timer -= Time.deltaTime;
 
             bool allSpawned = _spawned >= _wave.TotalRocks;
@@ -77,14 +116,20 @@ namespace KngChak.Rocks
             if (allSpawned && _rockInFlight.Count == 0)
             {
                 _running = false;
-                GameEvents.WaveCleared();
+                GameEvents.WaveCleared(_waveNumber);
             }
 
         }
 
-        /// <summary>Clears any rocks left from the last run and starts the wave from its first rock.</summary>
-        public void StartWave()
+        /// <summary>
+        /// Clears any rocks left from the last run and plays <paramref name="wave"/> from its first rock.
+        /// <paramref name="waveNumber"/> is its place in the run, starting at 1.
+        /// </summary>
+        public void StartWave(WaveDefinition wave, int waveNumber)
         {
+            _wave = wave;
+            _waveNumber = waveNumber;
+
             // only rocks: leave any sprite or helper a designer put under the spawner.
             // Deactivate first: Destroy waits for the end of the frame, and an old rock could still hit the planet this frame.
             foreach (Rock rock in GetComponentsInChildren<Rock>())
@@ -97,11 +142,11 @@ namespace KngChak.Rocks
             _spawned = 0;
             _timer = 0f;   // first rock right away
             _running = true;
-            GameEvents.WaveStarted(_wave.WaveNumber);
+            GameEvents.WaveStarted(_waveNumber);
         }
 
         // Game over: stop the wave and clear rocks still falling, so they don't sit behind the game-over screen.
-        // Doesn't disable the spawner: it has to stay subscribed to RunStarted for the restart.
+        // Doesn't disable the spawner: WaveDirector starts it again on the restart.
         private void StopWave()
         {
             _running = false;
@@ -112,18 +157,44 @@ namespace KngChak.Rocks
             _rockInFlight.Clear();
         }
 
+        // A rock stops counting once it hit the planet or broke (Destroy only applies at the end of the frame).
+        private void RemoveGoneRocks() => _rockInFlight.RemoveAll(rock => rock == null || !rock.IsInPlay);
+
         private void spawnRock()
         {
             float angle = Random.Range(0f, Mathf.PI * 2f);
             Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
             Vector2 position = Center + direction * SpawnRadius;
 
-
-            Rock rock = Instantiate(_rockPrefab, position, Quaternion.identity, transform);
-            rock.Init(_wave.PickRockType());   // Rock.Break destroys the rock itself
-
-            _rockInFlight.Add(rock);
+            AddRock(_wave.PickRockType(), position);
             _spawned++;
+        }
+
+        private Rock AddRock(RockTypeDefinition type, Vector2 position)
+        {
+            Rock rock = Instantiate(_rockPrefab, position, Quaternion.identity, transform);
+            rock.Init(type);   // Rock.Break destroys the rock itself
+            rock.Broken += () => Split(rock);
+            _rockInFlight.Add(rock);
+            return rock;
+        }
+
+        // Replaces a broken cluster with its pieces, spread evenly in a circle and flying apart.
+        // Pieces aren't part of TotalRocks and may go over MaxInFlight, but new rocks wait until there is room again.
+        private void Split(Rock rock)
+        {
+            RockTypeDefinition type = rock.RockType;
+            if (!_running || type == null || type.SplitInto == null) return;
+
+            float startAngle = Random.Range(0f, Mathf.PI * 2f);
+            float offset = Mathf.Max(0f, type.Size - type.SplitInto.Size); // pieces start inside the old rock's outline
+            for (int i = 0; i < type.SplitCount; i++)
+            {
+                float angle = startAngle + i * Mathf.PI * 2f / type.SplitCount;
+                Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                Rock piece = AddRock(type.SplitInto, (Vector2)rock.transform.position + direction * offset);
+                piece.Fling(direction * type.SplitSpeed, type.SplitTime);
+            }
         }
 
         private void OnDrawGizmosSelected()

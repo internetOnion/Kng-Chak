@@ -21,6 +21,11 @@ namespace KngChak.Rocks
         private bool _warnedNoPlanet;
         private bool _landed; // hit the planet this frame; Destroy only applies at the end of the frame
 
+        // Extra movement on top of the fall, slowing to nothing (see Fling)
+        private Vector2 _flingVelocity;
+        private float _flingTime;
+        private float _flingLeft;
+
         private SpriteRenderer _sr;
 
         /// <summary>The data this rock was made from (fall speed, damage, score...).</summary>
@@ -28,6 +33,30 @@ namespace KngChak.Rocks
 
         public bool IsPrimed { get; private set; }
         public bool IsBroken { get; private set; }
+
+        /// <summary>True while the rock is falling: not broken and not landed on the planet.</summary>
+        public bool IsInPlay => !IsBroken && !_landed;
+
+        /// <summary>
+        /// Seconds until the rock hits the planet if nothing stops it. Never below 0.
+        /// Infinity when it can't hit: it's out of play, doesn't fall, or the scene has no planet.
+        /// </summary>
+        public float TimeToImpact
+        {
+            get
+            {
+                if (!IsInPlay || _arena == null || _rockType == null || _rockType.FallSpeed <= 0f)
+                    return float.PositiveInfinity;
+                PlanetHealth planet = FindPlanet();
+                if (planet == null) return float.PositiveInfinity;
+
+                float distance = Vector2.Distance(transform.position, planet.transform.position) - HitDistance;
+                return Mathf.Max(0f, distance) / _rockType.FallSpeed;
+            }
+        }
+
+        // Centre to centre distance at which the rock touches the planet
+        private float HitDistance => _arena.PlanetRadius + _rockType.Size;
 
         /// <summary>Raised once, the first time the rock is primed.</summary>
         public event Action Primed;
@@ -44,6 +73,17 @@ namespace KngChak.Rocks
             if (rockType == null) return;
             _rockType = rockType;
             ApplyDefinition();
+        }
+
+        /// <summary>
+        /// Throws the rock at <paramref name="velocity"/>, slowing to nothing over <paramref name="time"/> seconds.
+        /// It keeps falling toward the planet meanwhile.
+        /// </summary>
+        public void Fling(Vector2 velocity, float time)
+        {
+            _flingVelocity = velocity;
+            _flingTime = time;
+            _flingLeft = time;
         }
 
         public void Prime()
@@ -77,12 +117,20 @@ namespace KngChak.Rocks
 
             Vector2 planetPos = planet.transform.position;
             Vector2 newPos = Vector2.MoveTowards(
-                transform.position, planetPos, _rockType.FallSpeed * Time.deltaTime);
+                (Vector2)transform.position + FlingStep(Time.deltaTime), planetPos, _rockType.FallSpeed * Time.deltaTime);
             transform.position = new Vector3(newPos.x, newPos.y, transform.position.z);
 
-            float hitDistance = _arena.PlanetRadius + _rockType.Size;
-            if (Vector2.Distance(newPos, planetPos) <= hitDistance)
+            if (Vector2.Distance(newPos, planetPos) <= HitDistance)
                 HitPlanet(planet);
+        }
+
+        // How far the fling moves the rock this frame
+        private Vector2 FlingStep(float deltaTime)
+        {
+            if (_flingLeft <= 0f) return Vector2.zero;
+            Vector2 step = _flingVelocity * (_flingLeft / _flingTime * deltaTime);
+            _flingLeft -= deltaTime;
+            return step;
         }
 
         // Looks the planet up the first time a rock needs it, and again if it was destroyed,

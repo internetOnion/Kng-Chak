@@ -21,3 +21,7 @@ MonoBehaviour:
   <NeedsPrime>k__BackingField: 0
   <Tint>k__BackingField: {r: 0.5411765, g: 0.3529412, b: 0.47843137, a: 1}
   <Sprites>k__BackingField: []
+  <SplitInto>k__BackingField: {fileID: 11400000, guid: 9d2c6627affe14574b727e0500795f58, type: 2}
+  <SplitCount>k__BackingField: 3
+  <SplitSpeed>k__BackingField: 12
+  <SplitTime>k__BackingField: 0.6
