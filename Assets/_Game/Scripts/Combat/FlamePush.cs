@@ -13,7 +13,7 @@ namespace KngChak.Combat
     [RequireComponent(typeof(ShipController))]
     public class FlamePush : MonoBehaviour
     {
-        // shortcut: reach and cone come straight from CombatConfig; read them from the run values once #76 lands (Long Hose, Wide Nozzle)
+        // shortcut: reach, cone and prime time come straight from CombatConfig; read them from the run values once #76 lands (Long Hose, Wide Nozzle, Sticky Heat)
         [SerializeField] private CombatConfig _config;
 
         private ShipController _ship;
@@ -65,7 +65,7 @@ namespace KngChak.Combat
 
         /// <summary>
         /// Pushes <paramref name="rock"/> for <paramref name="dt"/> seconds if it is in the flame,
-        /// and primes it the first time. Heavier rocks (lower PushMass) move less.
+        /// and primes it, or restarts its prime timer. Heavier rocks (lower PushMass) move less.
         /// </summary>
         public void Push(Rock rock, float dt)
         {
@@ -84,12 +84,10 @@ namespace KngChak.Combat
 
             rock.transform.position += (Vector3)(away * distance);
 
-            // the first push primes the rock and makes it glow
-            if (!rock.IsPrimed)
-            {
-                rock.Prime();
-                rock.gameObject.AddComponent<PrimeGlow>();
-            }
+            // every push restarts the prime timer; the glow turns itself off when the prime wears off
+            rock.Prime(_config.PrimeDuration);
+            if (!rock.TryGetComponent(out PrimeGlow glow)) glow = rock.gameObject.AddComponent<PrimeGlow>();
+            glow.enabled = true;
         }
 
         /// <summary>True when <paramref name="point"/> is within reach and inside the cone behind the ship.</summary>

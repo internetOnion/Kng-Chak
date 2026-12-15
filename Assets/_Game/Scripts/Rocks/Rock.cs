@@ -8,7 +8,7 @@ namespace KngChak.Rocks
 {
     /// <summary>
     /// A falling rock. Reads its size and tint from a RockTypeDefinition,
-    /// and can be primed and broken once each.
+    /// and can be primed for a while and broken once.
     /// Also raises GameEvents.RockPrimed, GameEvents.RockBroken and GameEvents.RockLanded.
     /// </summary>
     public class Rock : MonoBehaviour
@@ -32,6 +32,10 @@ namespace KngChak.Rocks
         public RockTypeDefinition RockType => _rockType;
 
         public bool IsPrimed { get; private set; }
+
+        /// <summary>Seconds until the prime wears off. 0 when the rock isn't primed.</summary>
+        public float PrimeTimeLeft { get; private set; }
+
         public bool IsBroken { get; private set; }
 
         /// <summary>True while the rock is falling: not broken and not landed on the planet.</summary>
@@ -58,7 +62,7 @@ namespace KngChak.Rocks
         // Centre to centre distance at which the rock touches the planet
         private float HitDistance => _arena.PlanetRadius + _rockType.Size;
 
-        /// <summary>Raised once, the first time the rock is primed.</summary>
+        /// <summary>Raised when an unprimed rock is primed, so again if it wore off in between.</summary>
         public event Action Primed;
 
         /// <summary>Raised once, when the rock is broken.</summary>
@@ -86,12 +90,26 @@ namespace KngChak.Rocks
             _flingLeft = time;
         }
 
-        public void Prime()
+        /// <summary>
+        /// Primes the rock for <paramref name="duration"/> seconds (forever when left out).
+        /// On a rock that is already primed it only restarts the timer.
+        /// </summary>
+        public void Prime(float duration = float.PositiveInfinity)
         {
-            if (IsPrimed || IsBroken) return;
+            if (IsBroken) return;
+            PrimeTimeLeft = duration;
+            if (IsPrimed) return;
             IsPrimed = true;
             Primed?.Invoke();
             GameEvents.RockPrimed();
+        }
+
+        /// <summary>Counts the prime down by <paramref name="dt"/> seconds and ends it at 0.</summary>
+        public void TickPrime(float dt)
+        {
+            if (!IsPrimed) return;
+            PrimeTimeLeft = Mathf.Max(0f, PrimeTimeLeft - dt);
+            if (PrimeTimeLeft <= 0f) IsPrimed = false;
         }
 
         public void Break(BreakKind kind)
@@ -111,6 +129,7 @@ namespace KngChak.Rocks
 
         void Update()
         {
+            TickPrime(Time.deltaTime);
             if (_arena == null || _rockType == null || IsBroken || _landed) return;
             PlanetHealth planet = FindPlanet();
             if (planet == null) return;
