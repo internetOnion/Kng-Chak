@@ -7,7 +7,10 @@ namespace KngChak.Data
     {
         [Header("Ram")]
         [field: SerializeField] public int RamScore { get; private set; } = 1;              // score for a plain ram break
-        [field: SerializeField] public float RamBumpStrength { get; private set; } = 12f;   // speed added when a rock hits the ship's back half
+        [field: SerializeField] public float RamBumpStrength { get; private set; } = 12f;   // speed the ship bounces off a rock at
+        [field: SerializeField] public float SpearWindow { get; private set; } = 0.6f;      // seconds the nose stays a spear after a boost starts
+        [field: SerializeField] public float RockBumpSpeed { get; private set; } = 12f;     // speed the soft nose knocks a rock with PushMass 1 away at
+        [field: SerializeField] public float RockBumpTime { get; private set; } = 0.25f;    // seconds until a knocked rock stops sliding
 
         [Header("Flame")]
         [field: SerializeField] public float FlameReachMin { get; private set; } = 5f;      // reach at the lowest throttle

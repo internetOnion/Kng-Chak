@@ -7,19 +7,40 @@ using UnityEngine;
 namespace KngChak.Combat
 {
     /// <summary>
-    /// Lives on the Ship. When the ship touches a rock, the front half breaks it
-    /// and the back half bumps the ship away.
+    /// Lives on the Ship. Boosting snaps the soft nose into a spear for a short time.
+    /// Only a front hit with the spear out breaks a rock; every other touch bumps.
     /// </summary>
+    [DefaultExecutionOrder(1)] // after ShipController, so the spear is out on the same frame the boost starts
     [RequireComponent(typeof(ShipController))]
     public class ShipRam : MonoBehaviour
     {
         [SerializeField] private CombatConfig _config;
 
         private ShipController _ship;
+        // shortcut: the window comes straight from CombatConfig; read it from the run values once #76 lands (Tempered Tip)
+        private float _spearTimeLeft; // counts down while the spear is out
+        private bool _wasBoosting;
+
+        /// <summary>True while the nose is a spear: from the start of a boost until the spear window ends.</summary>
+        public bool IsSpearOut => _spearTimeLeft > 0f;
 
         private void Awake()
         {
             _ship = GetComponent<ShipController>();
+        }
+
+        private void Update()
+        {
+            TickSpear(Time.deltaTime);
+        }
+
+        /// <summary>Puts the spear out when a boost starts, otherwise counts its window down by <paramref name="dt"/> seconds.</summary>
+        public void TickSpear(float dt)
+        {
+            FindShip();
+            if (_ship.IsBoosting && !_wasBoosting) _spearTimeLeft = _config.SpearWindow;
+            else _spearTimeLeft -= dt;
+            _wasBoosting = _ship.IsBoosting;
         }
 
         // The ship's trigger touched something: ram it if it's a rock.
@@ -31,27 +52,47 @@ namespace KngChak.Combat
 
         /// <summary>
         /// Resolves the ship touching <paramref name="rock"/>: a rock in the front half
-        /// (within 90° of the nose) breaks; otherwise the ship is bumped away from it.
-        /// A rock that needs priming and isn't primed yet also just bumps the ship.
+        /// (within 90° of the nose) breaks if the spear is out; otherwise the ship bounces off it.
+        /// The soft nose also knocks the rock away. A rock that needs priming and isn't primed yet
+        /// never breaks.
         /// </summary>
         public void Ram(Rock rock)
         {
             if (rock.IsBroken) return;
-            if (_ship == null) _ship = GetComponent<ShipController>(); // Awake doesn't run in edit-mode tests
+            FindShip();
 
             Vector2 toRock = rock.transform.position - transform.position;
             bool front = Vector2.Dot(_ship.Facing, toRock) >= 0f;
             bool armored = rock.RockType != null && rock.RockType.NeedsPrime && !rock.IsPrimed;
-            if (front && !armored)
+            if (front && IsSpearOut && !armored)
             {
                 rock.Break(rock.IsPrimed ? BreakKind.PushBreak : BreakKind.Ram);
                 GameEvents.ScoreAdded(_config.RamScore);
                 return;
             }
 
-            // back hit, or an armored rock that must be primed first: bounce off it
+            // back hit, soft nose, or an armored rock that must be primed first: bounce off it
             Vector2 away = toRock.sqrMagnitude > 0.0001f ? -toRock.normalized : -_ship.Facing;
-            _ship.Bump(away * _config.RamBumpStrength);
+            // cancel the speed toward the rock first, or a fast ship would slide through it
+            float approach = Mathf.Max(0f, -Vector2.Dot(_ship.Velocity, away));
+            _ship.Bump(away * (approach + _config.RamBumpStrength));
+            _wasBoosting = false; // the bump ended the boost, so a new one right after counts as a new start
+
+            if (front && !IsSpearOut) KnockAway(rock, -away);
+        }
+
+        // Heavier rocks (lower PushMass) are knocked less, same as with the flame
+        private void KnockAway(Rock rock, Vector2 direction)
+        {
+            float pushMass = rock.RockType != null ? rock.RockType.PushMass : 1f;
+            if (!rock.TryGetComponent(out RockKnock knock)) knock = rock.gameObject.AddComponent<RockKnock>();
+            knock.Begin(direction * (_config.RockBumpSpeed * pushMass), _config.RockBumpTime);
+        }
+
+        // Awake doesn't run in edit-mode tests, so look the ship up here too
+        private void FindShip()
+        {
+            if (_ship == null) _ship = GetComponent<ShipController>();
         }
     }
 }
