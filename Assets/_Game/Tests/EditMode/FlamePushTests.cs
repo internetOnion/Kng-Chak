@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using KngChak.Combat;
 using KngChak.Data;
+using KngChak.Flow;
 using KngChak.Rocks;
 using KngChak.Ship;
 using NUnit.Framework;
@@ -118,7 +119,7 @@ namespace KngChak.Tests
         public void Broken_rock_is_not_pushed()
         {
             var rock = MakeRock(new Vector2(0f, -5f));
-            rock.Break();
+            rock.Break(BreakKind.Ram);
 
             _flame.Push(rock, Dt);
 
