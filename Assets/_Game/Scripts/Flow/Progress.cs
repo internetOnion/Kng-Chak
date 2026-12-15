@@ -1,9 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace KngChak.Flow
 {
     /// <summary>
-    /// What the player has unlocked, saved between sessions: planets in order, then endless once the last one is cleared.
+    /// What the player has unlocked, saved between sessions: planets in order (Ember → Glacier → Foundry),
+    /// and endless after the first Ember clear. Only unlocks and cosmetics (Cosmetics) carry over between runs, never power.
     /// The planet list is names only until DistrictDefinition exists (#53); every planet plays as Ember until then.
     /// </summary>
     public static class Progress
@@ -51,24 +53,26 @@ namespace KngChak.Flow
         }
 
         /// <summary>
-        /// Call when a run on the selected planet is cleared. Unlocks the next planet, or endless after the last one.
+        /// Call when a run on the selected planet is cleared. Unlocks the next planet, and endless on the first Ember clear.
         /// </summary>
-        /// <returns>What was just unlocked ("GLACIER", "ENDLESS"), or null if nothing new.</returns>
-        public static string RecordClear()
+        /// <returns>What was just unlocked, in order (e.g. "GLACIER", "ENDLESS"). Empty if nothing new.</returns>
+        public static List<string> RecordClear()
         {
-            if (EndlessSelected) return null;
+            var unlocked = new List<string>();
+            if (EndlessSelected) return unlocked;
             int next = Selected + 1;
-            if (next < Planets.Length)
+            if (next < Planets.Length && !IsUnlocked(next))
             {
-                if (IsUnlocked(next)) return null;
                 PlayerPrefs.SetInt(UnlockedKey, next + 1);
-                PlayerPrefs.Save();
-                return Planets[next];
+                unlocked.Add(Planets[next]);
             }
-            if (EndlessUnlocked) return null;
-            PlayerPrefs.SetInt(EndlessKey, 1);
+            if (Selected == 0 && !EndlessUnlocked)
+            {
+                PlayerPrefs.SetInt(EndlessKey, 1);
+                unlocked.Add("ENDLESS");
+            }
             PlayerPrefs.Save();
-            return "ENDLESS";
+            return unlocked;
         }
 
         /// <summary>Forgets everything. For tests and a future "reset progress" setting.</summary>

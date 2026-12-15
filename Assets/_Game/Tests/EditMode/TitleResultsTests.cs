@@ -20,7 +20,9 @@ namespace KngChak.Tests
             // never touch the player's real save
             _savedPrefix = Progress.KeyPrefix;
             Progress.KeyPrefix = "kc.test.";
+            Cosmetics.KeyPrefix = "kc.test.";
             Progress.Clear();
+            Cosmetics.Clear();
 
             _go = new GameObject("Flow");
             _flow = _go.AddComponent<GameFlow>();   // EditMode: Awake, OnEnable and Start don't run
@@ -39,7 +41,9 @@ namespace KngChak.Tests
             Object.DestroyImmediate(_go);
             Time.timeScale = 1f;
             Progress.Clear();
+            Cosmetics.Clear();
             Progress.KeyPrefix = _savedPrefix;
+            Cosmetics.KeyPrefix = _savedPrefix;
         }
 
         // ── Progress ────────────────────────────────────────────────
@@ -53,23 +57,22 @@ namespace KngChak.Tests
         }
 
         [Test]
-        public void A_clear_unlocks_the_next_planet_once()
+        public void The_first_Ember_clear_unlocks_Glacier_and_endless_once()
         {
-            Assert.AreEqual("GLACIER", Progress.RecordClear());
+            CollectionAssert.AreEqual(new[] { "GLACIER", "ENDLESS" }, Progress.RecordClear());
             Assert.IsTrue(Progress.IsUnlocked(1));
-            Assert.IsNull(Progress.RecordClear());   // clearing Ember again unlocks nothing new
+            Assert.IsTrue(Progress.EndlessUnlocked);
+            Assert.IsEmpty(Progress.RecordClear());   // clearing Ember again unlocks nothing new
         }
 
         [Test]
-        public void Clearing_the_last_planet_unlocks_endless()
+        public void Clearing_Glacier_unlocks_Foundry_and_the_last_planet_unlocks_nothing_more()
         {
             Progress.RecordClear();
             Progress.Select(1);
-            Progress.RecordClear();
+            CollectionAssert.AreEqual(new[] { "FOUNDRY" }, Progress.RecordClear());
             Progress.Select(2);
-
-            Assert.AreEqual("ENDLESS", Progress.RecordClear());
-            Assert.IsTrue(Progress.EndlessUnlocked);
+            Assert.IsEmpty(Progress.RecordClear());
         }
 
         [Test]
@@ -148,7 +151,7 @@ namespace KngChak.Tests
             Assert.AreEqual("WAVE 3", _results.WaveLine);
             Assert.AreEqual("SCORE 420", _results.ScoreLine);
             Assert.AreEqual("PERFECT × 1", _results.PerfectLine);
-            Assert.AreEqual("", _results.UnlockLine);
+            Assert.AreEqual("NEW SKIN: MAGENTA FLAME", _results.UnlockLine);   // a failed run can still earn a skin
         }
 
         [Test]
@@ -161,10 +164,11 @@ namespace KngChak.Tests
             Call("HandleAllWavesCleared");
             Assert.IsTrue(_results.IsShowing);
             Assert.AreEqual("PLANET SAVED", _results.Headline);
-            Assert.AreEqual("GLACIER UNLOCKED", _results.UnlockLine);
+            const string line = "GLACIER + ENDLESS UNLOCKED   ·   NEW SKIN: GOLD NOSE";   // no planet hits: flawless
+            Assert.AreEqual(line, _results.UnlockLine);
 
             _results.Show(_flow.Current);   // shown again (e.g. re-enabled): still one unlock
-            Assert.AreEqual("GLACIER UNLOCKED", _results.UnlockLine);
+            Assert.AreEqual(line, _results.UnlockLine);
 
             _flow.ToTitle();
             Assert.AreEqual(GameFlow.State.Start, _flow.Current);

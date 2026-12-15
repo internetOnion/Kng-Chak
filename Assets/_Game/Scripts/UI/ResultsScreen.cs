@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using KngChak.Flow;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,8 +19,8 @@ namespace KngChak.UI
         [SerializeField] private Font _uiFont;
 
         private readonly RunStats _stats = new RunStats();
-        private bool _clearRecorded;   // a clear unlocks once per run, however often the screen is shown
-        private string _unlocked;
+        private bool _recorded;   // unlocks are recorded once per run, however often the screen is shown
+        private string _unlocked = "";
 
         private GameObject _root;
         private Text _headline;
@@ -63,25 +64,34 @@ namespace KngChak.UI
             bool cleared = state == GameFlow.State.WaveCleared;
             if (state == GameFlow.State.Playing)
             {
-                _clearRecorded = false;
-                _unlocked = null;
+                _recorded = false;
+                _unlocked = "";
             }
             bool show = cleared || state == GameFlow.State.GameOver;
             _root.SetActive(show);
             if (!show) return;
 
-            if (cleared && !_clearRecorded)
+            if (!_recorded)
             {
-                _unlocked = Progress.RecordClear();
-                _clearRecorded = true;
+                _unlocked = UnlockText(cleared ? Progress.RecordClear() : new List<string>(),
+                    Cosmetics.RecordRun(cleared, Progress.Selected, _stats.Perfects, _stats.PlanetHits));
+                _recorded = true;
             }
-            string unlocked = cleared ? _unlocked : null;
             _headline.text = cleared ? "PLANET SAVED" : "PLANET LOST";
             _headline.color = cleared ? UiBuild.Atmos : UiBuild.Ember;
             _waveText.text = $"WAVE {_stats.Wave}";
             _scoreText.text = $"SCORE {_stats.Score}";
             _perfectText.text = $"PERFECT × {_stats.Perfects}";
-            _unlockText.text = unlocked != null ? $"{unlocked} UNLOCKED" : "";
+            _unlockText.text = _unlocked;
+        }
+
+        /// <summary>"GLACIER + ENDLESS UNLOCKED   ·   NEW SKIN: GOLD NOSE", or "" when nothing is new.</summary>
+        public static string UnlockText(List<string> planets, List<string> skins)
+        {
+            var parts = new List<string>();
+            if (planets.Count > 0) parts.Add(string.Join(" + ", planets) + " UNLOCKED");
+            if (skins.Count > 0) parts.Add((skins.Count == 1 ? "NEW SKIN: " : "NEW SKINS: ") + string.Join(", ", skins));
+            return string.Join("   ·   ", parts);
         }
 
         // ── Building the UI ─────────────────────────────────────────
