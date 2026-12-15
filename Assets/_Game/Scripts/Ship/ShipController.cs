@@ -85,6 +85,11 @@ namespace KngChak.Ship
         /// </summary>
         public bool CanBoost => Fuel >= _config.BoostCost;
 
+        /// <summary>
+        /// Fuel one boost burst uses: one segment of the fuel arc.
+        /// </summary>
+        public float BoostCost => _config.BoostCost;
+
         private void Awake()
         {
             _cam = Camera.main;
