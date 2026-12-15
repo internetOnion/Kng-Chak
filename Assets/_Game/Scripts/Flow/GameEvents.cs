@@ -15,7 +15,7 @@ namespace KngChak.Flow
         /// Fired once when the player breaks a rock.
         /// Parameters: how it was broken, the rock's type, and where it broke (world position).
         /// Producers: Rock
-        /// Consumers: WaveManager, HUD, Audio
+        /// Consumers: WaveManager, HUD, Audio, Haptics
         /// </summary>
         public static event Action<BreakKind, RockTypeDefinition, Vector2> OnRockBroken;
         public static void RockBroken(BreakKind kind, RockTypeDefinition rockType, Vector2 position) => OnRockBroken?.Invoke(kind, rockType, position);
@@ -38,6 +38,14 @@ namespace KngChak.Flow
         public static void RockLanded() => OnRockLanded?.Invoke();
 
         /// <summary>
+        /// Fired when the ship rams an iron rock without breaking it and bounces off.
+        /// Producers: ShipRam (#60, not raised yet)
+        /// Consumers: Haptics, Audio
+        /// </summary>
+        public static event Action OnRockClanged;
+        public static void RockClanged() => OnRockClanged?.Invoke();
+
+        /// <summary>
         /// Fired when the player earns score.
         /// Parameter: points added.
         /// Producers: ShipRam
@@ -50,7 +58,7 @@ namespace KngChak.Flow
         /// Fired when a rock collides with and damages the planet.
         /// Parameter: damage dealt, in HP percent.
         /// Producers: PlanetHealth
-        /// Consumers: HUD (HP bar), Audio, Camera shake
+        /// Consumers: HUD (HP bar), Audio, Camera shake, Haptics
         /// </summary>
         public static event Action<int> OnPlanetHit;
         public static void PlanetHit(int damage) => OnPlanetHit?.Invoke(damage);
