@@ -215,6 +215,17 @@ namespace KngChak.Tests
             Assert.IsTrue(_ram.IsSpearOut);
         }
 
+        [Test]
+        public void New_run_starts_with_the_soft_nose()
+        {
+            StartBoost();
+
+            // OnEnable doesn't run in edit-mode tests, so call the RunStarted handler directly
+            typeof(ShipRam).GetMethod("ResetForRun", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_ram, null);
+
+            Assert.IsFalse(_ram.IsSpearOut);
+        }
+
         private void StartBoost()
         {
             SetShip(nameof(ShipController.IsBoosting), true);

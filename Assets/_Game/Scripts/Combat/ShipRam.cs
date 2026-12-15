@@ -29,6 +29,16 @@ namespace KngChak.Combat
             _ship = GetComponent<ShipController>();
         }
 
+        private void OnEnable()
+        {
+            GameEvents.OnRunStarted += ResetForRun;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.OnRunStarted -= ResetForRun;
+        }
+
         private void Update()
         {
             TickSpear(Time.deltaTime);
@@ -41,6 +51,13 @@ namespace KngChak.Combat
             if (_ship.IsBoosting && !_wasBoosting) _spearTimeLeft = _config.SpearWindow;
             else _spearTimeLeft -= dt;
             _wasBoosting = _ship.IsBoosting;
+        }
+
+        // A new run starts with the soft nose, even if the last one ended with the spear out. Called on GameEvents.RunStarted.
+        private void ResetForRun()
+        {
+            _spearTimeLeft = 0f;
+            _wasBoosting = false;
         }
 
         // The ship's trigger touched something: ram it if it's a rock.
