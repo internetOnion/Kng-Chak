@@ -1173,6 +1173,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1460512371}
   - component: {fileID: 1460512372}
+  - component: {fileID: 1460512373}
   m_Layer: 0
   m_Name: RockSpawner
   m_TagString: Untagged
@@ -1209,8 +1210,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: KngChak.Runtime::KngChak.Rocks.RockSpawner
   _rockPrefab: {fileID: 3661968769928408587, guid: 23f3a7f2a961540d5bc1bff65b4add11, type: 3}
   _arena: {fileID: 11400000, guid: bc973ae15c32c4f9bbd88bf82e4ee35a, type: 2}
-  _wave: {fileID: 11400000, guid: bb9487bbcd3d487882525d34374a995d, type: 2}
   _spawnMargin: 3
+--- !u!114 &1460512373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1460512370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecae30894d27492b83dac516ccfbfb00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.Rocks.WaveDirector
+  _spawner: {fileID: 1460512372}
+  _run: {fileID: 11400000, guid: 935fbe7d320842cb91af47081b76e99d, type: 2}
 --- !u!1 &1460512390
 GameObject:
   m_ObjectHideFlags: 0

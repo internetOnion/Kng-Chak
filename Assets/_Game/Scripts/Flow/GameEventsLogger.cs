@@ -19,6 +19,8 @@ namespace KngChak.Flow
             GameEvents.OnPlanetHit += LogPlanetHit;
             GameEvents.OnWaveStarted += LogWaveStarted;
             GameEvents.OnWaveCleared += LogWaveCleared;
+            GameEvents.OnNextWaveRequested += LogNextWaveRequested;
+            GameEvents.OnAllWavesCleared += LogAllWavesCleared;
             GameEvents.OnGameOver += LogGameOver;
             GameEvents.OnRunStarted += LogRunStarted;
             GameEvents.OnPlanetHPChanged += LogPlanetHPChanged;
@@ -33,6 +35,8 @@ namespace KngChak.Flow
             GameEvents.OnPlanetHit -= LogPlanetHit;
             GameEvents.OnWaveStarted -= LogWaveStarted;
             GameEvents.OnWaveCleared -= LogWaveCleared;
+            GameEvents.OnNextWaveRequested -= LogNextWaveRequested;
+            GameEvents.OnAllWavesCleared -= LogAllWavesCleared;
             GameEvents.OnGameOver -= LogGameOver;
             GameEvents.OnRunStarted -= LogRunStarted;
             GameEvents.OnPlanetHPChanged -= LogPlanetHPChanged;
@@ -45,7 +49,9 @@ namespace KngChak.Flow
         void LogScoreAdded(int points) => Debug.Log($"[GameEvents] ScoreAdded ({points})");
         void LogPlanetHit(int damage) => Debug.Log($"[GameEvents] PlanetHit ({damage})");
         void LogWaveStarted(int waveNumber) => Debug.Log($"[GameEvents] WaveStarted ({waveNumber})");
-        void LogWaveCleared() => Debug.Log("[GameEvents] WaveCleared");
+        void LogWaveCleared(int waveNumber) => Debug.Log($"[GameEvents] WaveCleared ({waveNumber})");
+        void LogNextWaveRequested() => Debug.Log("[GameEvents] NextWaveRequested");
+        void LogAllWavesCleared() => Debug.Log("[GameEvents] AllWavesCleared");
         void LogGameOver() => Debug.Log("[GameEvents] GameOver");
         void LogRunStarted() => Debug.Log("[GameEvents] RunStarted");
         void LogPlanetHPChanged(int hp) => Debug.Log($"[GameEvents] PlanetHPChanged ({hp})");

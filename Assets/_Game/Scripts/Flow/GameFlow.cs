@@ -6,7 +6,8 @@ using UnityEngine.InputSystem;
 namespace KngChak.Flow
 {
     /// <summary>
-    /// Runs the game loop: Start → Playing → Game over or Wave cleared → (tap) → Playing again.
+    /// Runs the game loop: Start → Playing → Game over or Wave cleared (all waves beaten) → (tap) → Playing again.
+    /// Between waves it stays in Playing and asks for the next wave.
     /// Time is frozen outside Playing. A tap or click on the start, game over or wave cleared screen begins a run
     /// and raises GameEvents.RunStarted, so every system can reset itself for wave 1.
     /// The run starts when the finger or button is released, so the press never reaches the ship as a boost.
@@ -19,7 +20,7 @@ namespace KngChak.Flow
             Start,
             Playing,
             GameOver,
-            WaveCleared,   // the wave is beaten; a tap starts a new run
+            WaveCleared,   // every wave is beaten; a tap starts a new run
         }
 
         /// <summary>The state the game is in now.</summary>
@@ -42,6 +43,7 @@ namespace KngChak.Flow
         {
             GameEvents.OnGameOver += HandleGameOver;
             GameEvents.OnWaveCleared += HandleWaveCleared;
+            GameEvents.OnAllWavesCleared += HandleAllWavesCleared;
             // OnDisable unfreezes time, so freeze it again if we come back on a start or game over screen
             Time.timeScale = Current == State.Playing ? 1f : 0f;
         }
@@ -50,6 +52,7 @@ namespace KngChak.Flow
         {
             GameEvents.OnGameOver -= HandleGameOver;
             GameEvents.OnWaveCleared -= HandleWaveCleared;
+            GameEvents.OnAllWavesCleared -= HandleAllWavesCleared;
             // With GameFlow off, nothing is left to unfreeze time
             Time.timeScale = 1f;
         }
@@ -100,8 +103,14 @@ namespace KngChak.Flow
             if (Current == State.Playing) Enter(State.GameOver);
         }
 
-        // Only wave 1 exists for now, so clearing it ends the run. The 12-wave run will start the next wave here instead.
-        private void HandleWaveCleared()
+        // Starts the next wave right away; the upgrade pick (#75) goes here. WaveDirector ignores this after the last wave.
+        private void HandleWaveCleared(int waveNumber)
+        {
+            if (Current == State.Playing) GameEvents.NextWaveRequested();
+        }
+
+        // No boss yet, so clearing the last wave ends the run. The Inferno (#54) starts here instead.
+        private void HandleAllWavesCleared()
         {
             if (Current == State.Playing) Enter(State.WaveCleared);
         }
