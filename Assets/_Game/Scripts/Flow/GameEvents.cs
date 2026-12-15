@@ -63,11 +63,30 @@ namespace KngChak.Flow
 
         /// <summary>
         /// Fired when every rock in the wave has spawned and none is left in flight.
+        /// Parameter: the wave number, starting at 1.
         /// Producers: RockSpawner
-        /// Consumers: GameFlow (ends the run while only wave 1 exists), HUD, Audio
+        /// Consumers: WaveDirector, GameFlow (asks for the next wave), HUD, Audio
         /// </summary>
-        public static event Action OnWaveCleared;
-        public static void WaveCleared() => OnWaveCleared?.Invoke();
+        public static event Action<int> OnWaveCleared;
+        public static void WaveCleared(int waveNumber) => OnWaveCleared?.Invoke(waveNumber);
+
+        /// <summary>
+        /// Fired when the game is ready for the next wave, e.g. after the upgrade pick.
+        /// Ignored while a wave is still playing and after the last wave.
+        /// Producers: GameFlow
+        /// Consumers: WaveDirector
+        /// </summary>
+        public static event Action OnNextWaveRequested;
+        public static void NextWaveRequested() => OnNextWaveRequested?.Invoke();
+
+        /// <summary>
+        /// Fired once, when the last wave of the run is cleared. The boss or the end of the run starts here.
+        /// WaveCleared is fired for the last wave too.
+        /// Producers: WaveDirector
+        /// Consumers: GameFlow (ends the run until the boss exists)
+        /// </summary>
+        public static event Action OnAllWavesCleared;
+        public static void AllWavesCleared() => OnAllWavesCleared?.Invoke();
 
         /// <summary>
         /// Fired when planet HP reaches zero. Game is lost.
@@ -81,7 +100,7 @@ namespace KngChak.Flow
         /// Fired when a run begins: the first tap on the start screen, or a tap to restart after game over.
         /// Every system resets itself here, ready for wave 1.
         /// Producers: GameFlow
-        /// Consumers: PlanetHealth (full HP), ShipController (fuel, speed, position), RockSpawner (clears rocks, starts wave 1), HUD (score back to 0)
+        /// Consumers: PlanetHealth (full HP), ShipController (fuel, speed, position), WaveDirector (clears rocks, starts wave 1), HUD (score back to 0)
         /// </summary>
         public static event Action OnRunStarted;
         public static void RunStarted() => OnRunStarted?.Invoke();

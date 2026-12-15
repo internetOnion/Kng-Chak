@@ -8,7 +8,7 @@ namespace KngChak.Rocks
 {
     /// <summary>
     /// Plays a WaveDefinition: spawns its rocks just outside the arena edge at random angles,
-    /// never more than MaxInFlight at once. Starts the wave on GameEvents.RunStarted,
+    /// never more than MaxInFlight at once. WaveDirector tells it which wave to play. It
     /// raises GameEvents.WaveStarted, and GameEvents.WaveCleared once every rock is spawned and gone.
     /// The radar and threat chevron read ActiveRocks and SoonestImpact.
     /// </summary>
@@ -17,15 +17,19 @@ namespace KngChak.Rocks
 
         [SerializeField] private Rock _rockPrefab;
         [SerializeField] private ArenaConfig _arena;
-        [SerializeField] private WaveDefinition _wave;
 
         [SerializeField, Min(0f)] private float _spawnMargin = 3f;
 
+        private WaveDefinition _wave;   // the wave being played; null until the first StartWave
+        private int _waveNumber;
         private float _timer;
         private int _spawned;      // rocks spawned so far in this wave
         private bool _running;     // true from WaveStarted until WaveCleared or game over
         private PlanetHealth _planet;
         private readonly List<Rock> _rockInFlight = new List<Rock>();
+
+        /// <summary>True from the start of a wave until it's cleared or the game is over.</summary>
+        public bool IsPlaying => _running;
 
         /// <summary>
         /// Every rock in play now, in spawn order. Broken and landed rocks are already left out.
@@ -69,9 +73,9 @@ namespace KngChak.Rocks
 
         private void Awake()
         {
-            if (_rockPrefab == null || _arena == null || _wave == null)
+            if (_rockPrefab == null || _arena == null)
             {
-                Debug.LogError("RockSpawner: assign Rock Prefab, Arena Config and Wave", this);
+                Debug.LogError("RockSpawner: assign Rock Prefab and Arena Config", this);
                 enabled = false;
             }
         }
@@ -84,13 +88,11 @@ namespace KngChak.Rocks
 
         private void OnEnable()
         {
-            GameEvents.OnRunStarted += StartWave;
             GameEvents.OnGameOver += StopWave;
         }
 
         private void OnDisable()
         {
-            GameEvents.OnRunStarted -= StartWave;
             GameEvents.OnGameOver -= StopWave;
         }
 
@@ -113,14 +115,20 @@ namespace KngChak.Rocks
             if (allSpawned && _rockInFlight.Count == 0)
             {
                 _running = false;
-                GameEvents.WaveCleared();
+                GameEvents.WaveCleared(_waveNumber);
             }
 
         }
 
-        /// <summary>Clears any rocks left from the last run and starts the wave from its first rock.</summary>
-        public void StartWave()
+        /// <summary>
+        /// Clears any rocks left from the last run and plays <paramref name="wave"/> from its first rock.
+        /// <paramref name="waveNumber"/> is its place in the run, starting at 1.
+        /// </summary>
+        public void StartWave(WaveDefinition wave, int waveNumber)
         {
+            _wave = wave;
+            _waveNumber = waveNumber;
+
             // only rocks: leave any sprite or helper a designer put under the spawner.
             // Deactivate first: Destroy waits for the end of the frame, and an old rock could still hit the planet this frame.
             foreach (Rock rock in GetComponentsInChildren<Rock>())
@@ -133,11 +141,11 @@ namespace KngChak.Rocks
             _spawned = 0;
             _timer = 0f;   // first rock right away
             _running = true;
-            GameEvents.WaveStarted(_wave.WaveNumber);
+            GameEvents.WaveStarted(_waveNumber);
         }
 
         // Game over: stop the wave and clear rocks still falling, so they don't sit behind the game-over screen.
-        // Doesn't disable the spawner: it has to stay subscribed to RunStarted for the restart.
+        // Doesn't disable the spawner: WaveDirector starts it again on the restart.
         private void StopWave()
         {
             _running = false;
