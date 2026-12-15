@@ -29,6 +29,30 @@ namespace KngChak.Rocks
         public bool IsPrimed { get; private set; }
         public bool IsBroken { get; private set; }
 
+        /// <summary>True while the rock is falling: not broken and not landed on the planet.</summary>
+        public bool IsInPlay => !IsBroken && !_landed;
+
+        /// <summary>
+        /// Seconds until the rock hits the planet if nothing stops it. Never below 0.
+        /// Infinity when it can't hit: it's out of play, doesn't fall, or the scene has no planet.
+        /// </summary>
+        public float TimeToImpact
+        {
+            get
+            {
+                if (!IsInPlay || _arena == null || _rockType == null || _rockType.FallSpeed <= 0f)
+                    return float.PositiveInfinity;
+                PlanetHealth planet = FindPlanet();
+                if (planet == null) return float.PositiveInfinity;
+
+                float distance = Vector2.Distance(transform.position, planet.transform.position) - HitDistance;
+                return Mathf.Max(0f, distance) / _rockType.FallSpeed;
+            }
+        }
+
+        // Centre to centre distance at which the rock touches the planet
+        private float HitDistance => _arena.PlanetRadius + _rockType.Size;
+
         /// <summary>Raised once, the first time the rock is primed.</summary>
         public event Action Primed;
 
@@ -80,8 +104,7 @@ namespace KngChak.Rocks
                 transform.position, planetPos, _rockType.FallSpeed * Time.deltaTime);
             transform.position = new Vector3(newPos.x, newPos.y, transform.position.z);
 
-            float hitDistance = _arena.PlanetRadius + _rockType.Size;
-            if (Vector2.Distance(newPos, planetPos) <= hitDistance)
+            if (Vector2.Distance(newPos, planetPos) <= HitDistance)
                 HitPlanet(planet);
         }
 
