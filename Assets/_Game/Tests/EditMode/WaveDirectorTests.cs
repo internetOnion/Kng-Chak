@@ -135,7 +135,7 @@ namespace KngChak.Tests
             {
                 Step();
                 if (_log.Count(line => line.StartsWith("clear")) > clears) return;
-                foreach (Rock rock in _spawner.ActiveRocks.ToArray()) rock.Break();
+                foreach (Rock rock in _spawner.ActiveRocks.ToArray()) rock.Break(BreakKind.Ram);
             }
             Assert.Fail("the wave was never cleared");
         }
