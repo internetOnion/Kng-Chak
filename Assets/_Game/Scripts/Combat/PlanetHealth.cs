@@ -32,6 +32,7 @@ namespace KngChak.Combat
         void OnEnable()
         {
             GameEvents.OnRunStarted += ResetHealth;
+            GameEvents.OnPlanetHealRequested += Heal;
             // If the planet was off when a run started, it missed RunStarted and would stay dead.
             // Only reset a dead planet, so turning it off and on mid-run doesn't heal it.
             if (IsDead) ResetHealth();
@@ -40,6 +41,7 @@ namespace KngChak.Combat
         void OnDisable()
         {
             GameEvents.OnRunStarted -= ResetHealth;
+            GameEvents.OnPlanetHealRequested -= Heal;
         }
 
         /// <summary>
