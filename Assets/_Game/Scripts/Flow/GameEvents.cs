@@ -15,7 +15,7 @@ namespace KngChak.Flow
         /// Fired once when the player breaks a rock.
         /// Parameters: how it was broken, the rock's type, and where it broke (world position).
         /// Producers: Rock
-        /// Consumers: WaveManager, HUD, Audio
+        /// Consumers: WaveManager, HUD, Audio, BreakCallouts
         /// </summary>
         public static event Action<BreakKind, RockTypeDefinition, Vector2> OnRockBroken;
         public static void RockBroken(BreakKind kind, RockTypeDefinition rockType, Vector2 position) => OnRockBroken?.Invoke(kind, rockType, position);
@@ -27,6 +27,15 @@ namespace KngChak.Flow
         /// </summary>
         public static event Action OnRockPrimed;
         public static void RockPrimed() => OnRockPrimed?.Invoke();
+
+        /// <summary>
+        /// Fired whenever the combo chain changes: up by 1 on a combo break, back to 0 when it resets.
+        /// Parameter: the chain count now.
+        /// Producers: the combo chain (#64, not raised yet)
+        /// Consumers: BreakCallouts (combo counter), Audio
+        /// </summary>
+        public static event Action<int> OnComboChanged;
+        public static void ComboChanged(int count) => OnComboChanged?.Invoke(count);
 
         /// <summary>
         /// Fired when a rock reaches the planet and is removed (not broken by the player).
@@ -112,7 +121,7 @@ namespace KngChak.Flow
         /// Fired whenever planet HP changes: damage, heal or reset.
         /// Parameter: the new HP, in percent (0–100).
         /// Producers: PlanetHealth
-        /// Consumers: HUD
+        /// Consumers: HUD, BreakCallouts (heal on the callout)
         /// </summary>
         public static event Action<int> OnPlanetHPChanged;
         public static void PlanetHPChanged(int hp) => OnPlanetHPChanged?.Invoke(hp);
