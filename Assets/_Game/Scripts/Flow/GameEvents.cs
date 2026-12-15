@@ -116,5 +116,14 @@ namespace KngChak.Flow
         /// </summary>
         public static event Action<int> OnPlanetHPChanged;
         public static void PlanetHPChanged(int hp) => OnPlanetHPChanged?.Invoke(hp);
+
+        /// <summary>
+        /// Fired whenever the planet's shield changes: overheal builds it, damage drains it, a new run clears it.
+        /// Parameter: the new shield, in percent of max HP (0 to the shield cap, 25 by default).
+        /// Producers: PlanetHealth (#63, not raised yet)
+        /// Consumers: HUD (shield on the HP bar), shield ring
+        /// </summary>
+        public static event Action<int> OnShieldChanged;
+        public static void ShieldChanged(int shield) => OnShieldChanged?.Invoke(shield);
     }
 }
