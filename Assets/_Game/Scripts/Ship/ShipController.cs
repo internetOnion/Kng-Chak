@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
 using KngChak.Data;
 using KngChak.Flow;
+using KngChak.Upgrades;
 using ETouch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 namespace KngChak.Ship
@@ -27,7 +28,7 @@ namespace KngChak.Ship
         }
 
         /// <summary>
-        /// fuel tank of the ship 0 - 100
+        /// fuel in the tank, from 0 to MaxFuel
         /// </summary>
         public float Fuel { get; private set; }
 
@@ -71,7 +72,13 @@ namespace KngChak.Ship
         /// <summary>
         /// Fuel as 0–1 (0 = empty, 1 = full), for bars and arcs.
         /// </summary>
-        public float Fuel01 => _config.FuelMax > 0f ? Fuel / _config.FuelMax : 0f;
+        public float Fuel01 => MaxFuel > 0f ? Fuel / MaxFuel : 0f;
+
+        /// <summary>
+        /// The tank's size this run: FuelMax plus one BoostCost per Extra Tank upgrade (#76).
+        /// </summary>
+        public float MaxFuel =>
+            _config.FuelMax + UpgradeManager.Stats.Apply(StatId.ExtraBoostSegments, 0f) * _config.BoostCost;
 
         /// <summary>
         /// True when there's enough fuel for one boost burst.
@@ -81,7 +88,7 @@ namespace KngChak.Ship
         private void Awake()
         {
             _cam = Camera.main;
-            Fuel = _config.FuelMax;
+            Fuel = MaxFuel;
             _startPosition = transform.position;
             _startRotation = transform.rotation;
         }
@@ -134,7 +141,7 @@ namespace KngChak.Ship
 
             // refuel while not boosting, never past a full tank
             if (!IsBoosting)
-                Fuel = Mathf.Min(_config.FuelMax, Fuel + _config.FuelRegen * dt);
+                Fuel = Mathf.Min(MaxFuel, Fuel + _config.FuelRegen * dt);
 
             if (IsBoosting)
             {
@@ -205,7 +212,7 @@ namespace KngChak.Ship
             transform.SetPositionAndRotation(_startPosition, _startRotation);
             Velocity = Vector2.zero;
             Throttle = 0f;
-            Fuel = _config.FuelMax;
+            Fuel = MaxFuel;
             _boostTimeLeft = 0f;
             IsBoosting = false;
         }
