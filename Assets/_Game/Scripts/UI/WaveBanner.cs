@@ -13,6 +13,7 @@ namespace KngChak.UI
         public const float FadeIn = 0.2f;
         public const float FadeOut = 0.35f;
         public const float StartHold = 1.2f;
+        public const float HintHold = 3f;     // longer, so there is time to read the hint
         public const float ClearHold = 0.6f;
         public const float Punch = 1.25f;   // starting scale, settles to 1 by the end of the fade in
 
@@ -26,6 +27,7 @@ namespace KngChak.UI
         private int _nextWave;
         private TMP_FontAsset _nextFont;
         private float _nextSize;
+        private string _nextHint;
 
         /// <summary>The banner's alpha <paramref name="t"/> seconds after it was shown.</summary>
         public static float Alpha(float t, float hold)
@@ -57,18 +59,20 @@ namespace KngChak.UI
             Apply();
         }
 
-        /// <summary>Shows "WAVE n". After a clear banner it waits its turn; wave 1 is a new run, so it shows right away.</summary>
-        public void ShowStart(int wave, TMP_FontAsset font, float size)
+        /// <summary>Shows "WAVE n", with <paramref name="hint"/> in small text under it if there is one. After a clear banner it waits its turn; wave 1 is a new run, so it shows right away.</summary>
+        public void ShowStart(int wave, TMP_FontAsset font, float size, string hint = null)
         {
             if (_showingClear && IsShowing && wave > 1)
             {
                 _nextWave = wave;
                 _nextFont = font;
                 _nextSize = size;
+                _nextHint = hint;
                 return;
             }
             _showingClear = false;
-            Show(StartText(wave), StartHold, font, size);
+            if (string.IsNullOrEmpty(hint)) Show(StartText(wave), StartHold, font, size);
+            else Show($"{StartText(wave)}\n<size=35%>{hint}</size>", HintHold, font, size);
         }
 
         public void ShowClear(int wave, TMP_FontAsset font, float size)
@@ -110,7 +114,7 @@ namespace KngChak.UI
                 _t = float.MaxValue;
                 if (_nextWave > 0)
                 {
-                    ShowStart(_nextWave, _nextFont, _nextSize);
+                    ShowStart(_nextWave, _nextFont, _nextSize, _nextHint);
                     return;
                 }
             }

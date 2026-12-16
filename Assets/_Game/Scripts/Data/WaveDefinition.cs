@@ -11,6 +11,7 @@ namespace KngChak.Data
     public class WaveDefinition : ScriptableObject
     {
         [field: SerializeField, Min(1)] public int WaveNumber { get; private set; } = 1;
+        [field: SerializeField] public string Hint { get; private set; } = ""; // shown under the wave banner, e.g. when a rock type is new; empty: none
 
         [Header("Rocks")]
         [field: SerializeField, Min(1)] public int TotalRocks { get; private set; } = 12;

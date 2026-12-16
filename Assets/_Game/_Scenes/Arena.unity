@@ -1064,7 +1064,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: KngChak.Runtime::KngChak.Rocks.WaveDirector
   _spawner: {fileID: 1200790213}
-  _run: {fileID: 11400000, guid: 935fbe7d320842cb91af47081b76e99d, type: 2}
+  _run: {fileID: 11400000, guid: 38eb59909f8a4459842abaf98ff5de52, type: 2}
 --- !u!4 &1200790215
 Transform:
   m_ObjectHideFlags: 0

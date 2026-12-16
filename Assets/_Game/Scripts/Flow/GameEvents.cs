@@ -82,6 +82,15 @@ namespace KngChak.Flow
         public static void WaveStarted(int waveNumber) => OnWaveStarted?.Invoke(waveNumber);
 
         /// <summary>
+        /// Fired just before WaveStarted.
+        /// Parameter: the hint for that wave, e.g. about a new rock type. Empty when it has none.
+        /// Producers: RockSpawner
+        /// Consumers: HUD (wave banner)
+        /// </summary>
+        public static event Action<string> OnWaveHint;
+        public static void WaveHint(string hint) => OnWaveHint?.Invoke(hint);
+
+        /// <summary>
         /// Fired when every rock in the wave has spawned and none is left in flight.
         /// Parameter: the wave number, starting at 1.
         /// Producers: RockSpawner
