@@ -14,8 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: KngChak.Runtime::KngChak.Data.CombatConfig
   <RamScore>k__BackingField: 1
   <RamBumpStrength>k__BackingField: 12
+  <SpearWindow>k__BackingField: 0.6
+  <RockBumpSpeed>k__BackingField: 12
+  <RockBumpTime>k__BackingField: 0.25
   <FlameReachMin>k__BackingField: 5
   <FlameReachMax>k__BackingField: 10
   <FlameBoostReach>k__BackingField: 12
   <FlameConeDeg>k__BackingField: 50
   <FlamePushSpeed>k__BackingField: 12
+  <PrimeDuration>k__BackingField: 6
