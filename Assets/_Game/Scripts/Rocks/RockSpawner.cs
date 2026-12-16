@@ -194,6 +194,7 @@ namespace KngChak.Rocks
                 Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
                 Rock piece = AddRock(type.SplitInto, (Vector2)rock.transform.position + direction * offset);
                 piece.Fling(direction * type.SplitSpeed, type.SplitTime);
+                piece.MakeSafe(type.SplitSafeTime); // the ship is right here, so let the piece fly clear first
             }
         }
 
