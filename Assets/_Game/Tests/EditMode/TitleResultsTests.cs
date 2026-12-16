@@ -192,6 +192,21 @@ namespace KngChak.Tests
             Assert.AreEqual(GameFlow.State.Playing, _flow.Current);
         }
 
+        [Test]
+        public void Clearing_endless_does_not_earn_the_last_planets_skin()
+        {
+            Progress.RecordClear();   // Ember: opens Glacier and endless
+            Progress.Select(1);
+            Progress.SelectEndless();
+
+            _flow.Play();
+            Call("HandleAllWavesCleared");
+
+            Assert.AreEqual("PLANET SAVED", _results.Headline);
+            Assert.AreEqual("", _results.UnlockLine);
+            Assert.IsFalse(Cosmetics.IsUnlocked("body_frost"));
+        }
+
         // the handlers GameFlow subscribes in OnEnable, which doesn't run in EditMode
         private void Call(string handler)
         {

@@ -46,6 +46,9 @@ namespace KngChak.Flow
     {
         public const string Default = "default";
 
+        /// <summary>For RecordRun: the run was endless, not on a planet.</summary>
+        public const int NoPlanet = -1;
+
         public static readonly Skin[] Catalogue =
         {
             new Skin("flame_magenta", ShipPart.Flame, "MAGENTA FLAME", Milestone.FirstPerfect),
@@ -82,7 +85,7 @@ namespace KngChak.Flow
         /// <summary>
         /// Checks a finished run for milestones. Call once per run, from the results screen.
         /// </summary>
-        /// <param name="planet">The planet the run was on (Progress.Planets index).</param>
+        /// <param name="planet">The planet the run was on (Progress.Planets index), or NoPlanet for endless.</param>
         /// <returns>The names of the skins this run earned. Empty if none.</returns>
         public static List<string> RecordRun(bool cleared, int planet, int perfects, int planetHits)
         {
@@ -93,7 +96,7 @@ namespace KngChak.Flow
                 if (name != null) earned.Add(name);
             }
             if (perfects > 0) Add(Milestone.FirstPerfect);
-            if (cleared && planetHits == 0) Add(Milestone.FlawlessClear);
+            if (cleared && planet != NoPlanet && planetHits == 0) Add(Milestone.FlawlessClear);
             if (cleared && planet == 1) Add(Milestone.ClearGlacier);
             if (cleared && planet == 2) Add(Milestone.ClearFoundry);
             return earned;

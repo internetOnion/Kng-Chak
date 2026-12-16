@@ -73,8 +73,10 @@ namespace KngChak.UI
 
             if (!_recorded)
             {
+                // endless keeps the last planet selected, but clearing it doesn't clear that planet
+                int planet = Progress.EndlessSelected ? Cosmetics.NoPlanet : Progress.Selected;
                 _unlocked = UnlockText(cleared ? Progress.RecordClear() : new List<string>(),
-                    Cosmetics.RecordRun(cleared, Progress.Selected, _stats.Perfects, _stats.PlanetHits));
+                    Cosmetics.RecordRun(cleared, planet, _stats.Perfects, _stats.PlanetHits));
                 _recorded = true;
             }
             _headline.text = cleared ? "PLANET SAVED" : "PLANET LOST";
