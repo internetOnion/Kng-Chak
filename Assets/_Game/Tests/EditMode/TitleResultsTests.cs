@@ -18,10 +18,8 @@ namespace KngChak.Tests
         public void SetUp()
         {
             // never touch the player's real save
-            _savedPrefix = Progress.KeyPrefix;
-            Progress.KeyPrefix = "kc.test.";
+            _savedPrefix = Cosmetics.KeyPrefix;
             Cosmetics.KeyPrefix = "kc.test.";
-            Progress.Clear();
             Cosmetics.Clear();
 
             _go = new GameObject("Flow");
@@ -40,47 +38,8 @@ namespace KngChak.Tests
         {
             Object.DestroyImmediate(_go);
             Time.timeScale = 1f;
-            Progress.Clear();
             Cosmetics.Clear();
-            Progress.KeyPrefix = _savedPrefix;
             Cosmetics.KeyPrefix = _savedPrefix;
-        }
-
-        // ── Progress ────────────────────────────────────────────────
-
-        [Test]
-        public void Only_the_first_planet_starts_unlocked()
-        {
-            Assert.IsTrue(Progress.IsUnlocked(0));
-            Assert.IsFalse(Progress.IsUnlocked(1));
-            Assert.IsFalse(Progress.EndlessUnlocked);
-        }
-
-        [Test]
-        public void The_first_Ember_clear_unlocks_Glacier_and_endless_once()
-        {
-            CollectionAssert.AreEqual(new[] { "GLACIER", "ENDLESS" }, Progress.RecordClear());
-            Assert.IsTrue(Progress.IsUnlocked(1));
-            Assert.IsTrue(Progress.EndlessUnlocked);
-            Assert.IsEmpty(Progress.RecordClear());   // clearing Ember again unlocks nothing new
-        }
-
-        [Test]
-        public void Clearing_Glacier_unlocks_Foundry_and_the_last_planet_unlocks_nothing_more()
-        {
-            Progress.RecordClear();
-            Progress.Select(1);
-            CollectionAssert.AreEqual(new[] { "FOUNDRY" }, Progress.RecordClear());
-            Progress.Select(2);
-            Assert.IsEmpty(Progress.RecordClear());
-        }
-
-        [Test]
-        public void Locked_planets_and_endless_cannot_be_selected()
-        {
-            Assert.IsFalse(Progress.Select(1));
-            Assert.IsFalse(Progress.SelectEndless());
-            Assert.AreEqual(0, Progress.Selected);
         }
 
         // ── Run stats ───────────────────────────────────────────────
@@ -139,16 +98,6 @@ namespace KngChak.Tests
         // ── Screens ─────────────────────────────────────────────────
 
         [Test]
-        public void Title_shows_locked_planets_locked()
-        {
-            Assert.IsTrue(_title.IsShowing);
-            Assert.AreEqual("SELECTED", _title.PlanetStatus(0));
-            Assert.AreEqual("LOCKED", _title.PlanetStatus(1));
-            Assert.IsFalse(_title.PlanetInteractable(1));
-            Assert.IsFalse(_title.EndlessInteractable);
-        }
-
-        [Test]
         public void Failed_run_shows_its_stats()
         {
             _flow.Play();
@@ -176,35 +125,19 @@ namespace KngChak.Tests
             Call("HandleAllWavesCleared");
             Assert.IsTrue(_results.IsShowing);
             Assert.AreEqual("PLANET SAVED", _results.Headline);
-            const string line = "GLACIER + ENDLESS UNLOCKED   ·   NEW SKIN: GOLD NOSE";   // no planet hits: flawless
+            const string line = "NEW SKIN: GOLD NOSE";   // no planet hits: flawless
             Assert.AreEqual(line, _results.UnlockLine);
 
-            _results.Show(_flow.Current);   // shown again (e.g. re-enabled): still one unlock
+            _results.Show(_flow.Current);   // shown again (e.g. re-enabled): still earned once
             Assert.AreEqual(line, _results.UnlockLine);
 
             _flow.ToTitle();
             Assert.AreEqual(GameFlow.State.Start, _flow.Current);
             Assert.IsTrue(_title.IsShowing);
             Assert.IsFalse(_results.IsShowing);
-            Assert.IsTrue(_title.PlanetInteractable(1));
 
             _flow.Play();
             Assert.AreEqual(GameFlow.State.Playing, _flow.Current);
-        }
-
-        [Test]
-        public void Clearing_endless_does_not_earn_the_last_planets_skin()
-        {
-            Progress.RecordClear();   // Ember: opens Glacier and endless
-            Progress.Select(1);
-            Progress.SelectEndless();
-
-            _flow.Play();
-            Call("HandleAllWavesCleared");
-
-            Assert.AreEqual("PLANET SAVED", _results.Headline);
-            Assert.AreEqual("", _results.UnlockLine);
-            Assert.IsFalse(Cosmetics.IsUnlocked("body_frost"));
         }
 
         // the handlers GameFlow subscribes in OnEnable, which doesn't run in EditMode

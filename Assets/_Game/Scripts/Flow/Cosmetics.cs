@@ -16,9 +16,7 @@ namespace KngChak.Flow
     public enum Milestone
     {
         FirstPerfect = 0,    // break a rock with a PERFECT
-        FlawlessClear = 1,   // clear a planet without the planet being hit
-        ClearGlacier = 2,
-        ClearFoundry = 3
+        FlawlessClear = 1    // clear a run without the planet being hit
     }
 
     /// <summary>One ship skin and the milestone that earns it.</summary>
@@ -46,15 +44,10 @@ namespace KngChak.Flow
     {
         public const string Default = "default";
 
-        /// <summary>For RecordRun: the run was endless, not on a planet.</summary>
-        public const int NoPlanet = -1;
-
         public static readonly Skin[] Catalogue =
         {
             new Skin("flame_magenta", ShipPart.Flame, "MAGENTA FLAME", Milestone.FirstPerfect),
             new Skin("nose_gold", ShipPart.Nose, "GOLD NOSE", Milestone.FlawlessClear),
-            new Skin("body_frost", ShipPart.Body, "FROST BODY", Milestone.ClearGlacier),
-            new Skin("engine_forge", ShipPart.Engine, "FORGE ENGINE", Milestone.ClearFoundry),
         };
 
         /// <summary>Prefix for the saved keys. Tests change it so they never touch the player's save.</summary>
@@ -85,9 +78,8 @@ namespace KngChak.Flow
         /// <summary>
         /// Checks a finished run for milestones. Call once per run, from the results screen.
         /// </summary>
-        /// <param name="planet">The planet the run was on (Progress.Planets index), or NoPlanet for endless.</param>
         /// <returns>The names of the skins this run earned. Empty if none.</returns>
-        public static List<string> RecordRun(bool cleared, int planet, int perfects, int planetHits)
+        public static List<string> RecordRun(bool cleared, int perfects, int planetHits)
         {
             var earned = new List<string>();
             void Add(Milestone m)
@@ -96,9 +88,7 @@ namespace KngChak.Flow
                 if (name != null) earned.Add(name);
             }
             if (perfects > 0) Add(Milestone.FirstPerfect);
-            if (cleared && planet != NoPlanet && planetHits == 0) Add(Milestone.FlawlessClear);
-            if (cleared && planet == 1) Add(Milestone.ClearGlacier);
-            if (cleared && planet == 2) Add(Milestone.ClearFoundry);
+            if (cleared && planetHits == 0) Add(Milestone.FlawlessClear);
             return earned;
         }
 

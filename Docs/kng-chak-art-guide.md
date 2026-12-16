@@ -36,7 +36,7 @@ Agreed 2026-10-24. Reference for drawing assets and building the arena in Unity.
 | Primed rock | gold shifting to magenta |
 
 ## Tint, don't redraw
-Anything whose colour changes in play is drawn **white or greyscale** and tinted in Unity: heat stripes, the prime overlay on rocks, planet land and ocean per district, the shield ring. One sprite then covers every state and district.
+Anything whose colour changes in play is drawn **white or greyscale** and tinted in Unity: heat stripes, the prime overlay on rocks, planet land and ocean, the shield ring. One sprite then covers every state.
 
 ## Scale and export
 - 1 Unity unit = 1 prototype unit. Planet radius 10, orbit band up to 4.5 above the surface (radius 14.5), arena edge at radius 66.
@@ -47,14 +47,13 @@ Anything whose colour changes in play is drawn **white or greyscale** and tinted
 - In Unity: one Sprite Atlas per group (Gameplay, VFX, UI) and ASTC compression for mobile.
 
 ## Map: code plus data
-- One `Arena` scene. No Tilemap and no scene per planet.
-- Each planet is a `DistrictDefinition` asset: name, surface sprite, palette, nebula tint, spawn weights, drag. Ember (start, standard), Glacier (comets, low drag), Foundry (iron, 4-shard clusters).
+- One `Arena` scene with one planet, Ember. No Tilemap.
 - Rings (orbit band, edge) are drawn from code using `ArenaConfig` values, so tuning a number moves the art.
 
 ## Sorting layers (back to front)
 | Layer | Contents |
 |---|---|
-| Backdrop | Solid colour and district nebula, follows the camera |
+| Backdrop | Solid colour and nebula, follows the camera |
 | Stars | 2 parallax star layers (tiling texture, scrolled by camera position) |
 | ArenaFX | Orbit band, edge arc |
 | Planet | Spinning surface in a circle mask, shadow overlay, atmosphere rim |
@@ -79,4 +78,4 @@ Anything whose colour changes in play is drawn **white or greyscale** and tinted
 
 **Phase 3: UI.** TMP font assets (Atomic Age, Jost), HUD (HP %, combo, score), radar, upgrade card frame and Flame/Spear/Orbit icons, pause and results screens.
 
-**Phase 4: later.** Inferno boss (plates, core, burn VFX), Glacier and Foundry (a surface texture and nebula each), cosmetic part skins.
+**Phase 4: later.** Inferno boss (plates, core, burn VFX), cosmetic part skins.

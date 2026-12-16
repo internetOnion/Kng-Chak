@@ -6,9 +6,8 @@ using UnityEngine.UI;
 namespace KngChak.UI
 {
     /// <summary>
-    /// The results screen at the end of a run: cleared or failed, wave reached, score, PERFECT count, and what was unlocked.
+    /// The results screen at the end of a run: cleared or failed, wave reached, score, PERFECT count, and any skins earned.
     /// Shows on GameFlow's GameOver and WaveCleared states, with Play again and Title buttons.
-    /// A clear unlocks the next planet (or endless) through Progress.
     /// </summary>
     public class ResultsScreen : MonoBehaviour
     {
@@ -73,10 +72,7 @@ namespace KngChak.UI
 
             if (!_recorded)
             {
-                // endless keeps the last planet selected, but clearing it doesn't clear that planet
-                int planet = Progress.EndlessSelected ? Cosmetics.NoPlanet : Progress.Selected;
-                _unlocked = UnlockText(cleared ? Progress.RecordClear() : new List<string>(),
-                    Cosmetics.RecordRun(cleared, planet, _stats.Perfects, _stats.PlanetHits));
+                _unlocked = UnlockText(Cosmetics.RecordRun(cleared, _stats.Perfects, _stats.PlanetHits));
                 _recorded = true;
             }
             _headline.text = cleared ? "PLANET SAVED" : "PLANET LOST";
@@ -87,13 +83,11 @@ namespace KngChak.UI
             _unlockText.text = _unlocked;
         }
 
-        /// <summary>"GLACIER + ENDLESS UNLOCKED   ·   NEW SKIN: GOLD NOSE", or "" when nothing is new.</summary>
-        public static string UnlockText(List<string> planets, List<string> skins)
+        /// <summary>"NEW SKIN: GOLD NOSE", or "" when nothing is new.</summary>
+        public static string UnlockText(List<string> skins)
         {
-            var parts = new List<string>();
-            if (planets.Count > 0) parts.Add(string.Join(" + ", planets) + " UNLOCKED");
-            if (skins.Count > 0) parts.Add((skins.Count == 1 ? "NEW SKIN: " : "NEW SKINS: ") + string.Join(", ", skins));
-            return string.Join("   ·   ", parts);
+            if (skins.Count == 0) return "";
+            return (skins.Count == 1 ? "NEW SKIN: " : "NEW SKINS: ") + string.Join(", ", skins);
         }
 
         // ── Building the UI ─────────────────────────────────────────
