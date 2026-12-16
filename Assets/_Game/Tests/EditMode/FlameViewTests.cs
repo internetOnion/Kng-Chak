@@ -89,7 +89,9 @@ namespace KngChak.Tests
             SetShip(throttle, boosting);
             _view.Refresh();
 
-            Vector2 tip = Jet.transform.TransformPoint(new Vector3(0f, Jet.sprite.bounds.min.y, 0f));
+            // the middle of the sprite's bottom edge, so a pivot that isn't centred fails too
+            Bounds sprite = Jet.sprite.bounds;
+            Vector2 tip = Jet.transform.TransformPoint(new Vector3(sprite.center.x, sprite.min.y, 0f));
             Vector2 expected = (Vector2)_ship.transform.position - _ship.Facing * _flame.Reach;
             Assert.That(Vector2.Distance(tip, expected), Is.LessThan(0.01f));
         }
