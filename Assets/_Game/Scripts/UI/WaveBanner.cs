@@ -21,6 +21,12 @@ namespace KngChak.UI
         private float _t = float.MaxValue;
         private float _hold;
 
+        // a wave start that arrived while "WAVE n CLEAR" was up; shown once that has faded out
+        private bool _showingClear;
+        private int _nextWave;
+        private TMP_FontAsset _nextFont;
+        private float _nextSize;
+
         /// <summary>The banner's alpha <paramref name="t"/> seconds after it was shown.</summary>
         public static float Alpha(float t, float hold)
         {
@@ -51,12 +57,30 @@ namespace KngChak.UI
             Apply();
         }
 
-        public void ShowStart(int wave, TMP_FontAsset font, float size) => Show(StartText(wave), StartHold, font, size);
-        public void ShowClear(int wave, TMP_FontAsset font, float size) => Show(ClearText(wave), ClearHold, font, size);
+        /// <summary>Shows "WAVE n". After a clear banner it waits its turn; wave 1 is a new run, so it shows right away.</summary>
+        public void ShowStart(int wave, TMP_FontAsset font, float size)
+        {
+            if (_showingClear && IsShowing && wave > 1)
+            {
+                _nextWave = wave;
+                _nextFont = font;
+                _nextSize = size;
+                return;
+            }
+            _showingClear = false;
+            Show(StartText(wave), StartHold, font, size);
+        }
+
+        public void ShowClear(int wave, TMP_FontAsset font, float size)
+        {
+            _showingClear = true;
+            Show(ClearText(wave), ClearHold, font, size);
+        }
 
         public void Hide()
         {
             _t = float.MaxValue;
+            _nextWave = 0;
             Apply();
         }
 
@@ -70,14 +94,26 @@ namespace KngChak.UI
             }
             _hold = hold;
             _t = 0f;
+            _nextWave = 0;
             Apply();
         }
 
-        private void Update()
+        private void Update() => Tick(Time.deltaTime);
+
+        /// <summary>Moves the banner on by <paramref name="dt"/> seconds. Public so tests can drive it.</summary>
+        public void Tick(float dt)
         {
             if (_t == float.MaxValue) return;
-            _t += Time.deltaTime;
-            if (_t > FadeIn + _hold + FadeOut) _t = float.MaxValue;
+            _t += dt;
+            if (_t > FadeIn + _hold + FadeOut)
+            {
+                _t = float.MaxValue;
+                if (_nextWave > 0)
+                {
+                    ShowStart(_nextWave, _nextFont, _nextSize);
+                    return;
+                }
+            }
             Apply();
         }
 

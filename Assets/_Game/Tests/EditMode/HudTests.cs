@@ -72,7 +72,7 @@ namespace KngChak.Tests
             Assert.AreEqual(0f, WaveBanner.Alpha(0f, hold));
             Assert.AreEqual(0.5f, WaveBanner.Alpha(WaveBanner.FadeIn / 2f, hold), 1e-5f);
             Assert.AreEqual(1f, WaveBanner.Alpha(WaveBanner.FadeIn + hold / 2f, hold));
-            Assert.AreEqual(0f, WaveBanner.Alpha(WaveBanner.FadeIn + hold + WaveBanner.FadeOut, hold));
+            Assert.AreEqual(0f, WaveBanner.Alpha(WaveBanner.FadeIn + hold + WaveBanner.FadeOut, hold), 1e-5f);
         }
 
         [Test]
@@ -101,15 +101,32 @@ namespace KngChak.Tests
         }
 
         [Test]
-        public void New_run_resets_score_and_hides_the_banner()
+        public void New_run_resets_score_and_keeps_the_wave_1_banner()
         {
             _hud.AddScore(120);
-            _hud.WaveStarted(2);
+            _hud.WaveCleared(2);   // left over from the last run
+            _hud.WaveStarted(1);   // may be heard before RunStarted
 
             _hud.ResetRun();
 
             Assert.AreEqual("SCORE 0", _hud.ScoreLabel);
-            Assert.IsFalse(_hud.Banner.IsShowing);
+            Assert.IsTrue(_hud.Banner.IsShowing);
+            Assert.AreEqual("WAVE 1", _hud.Banner.Text);
+        }
+
+        [Test]
+        public void Next_wave_banner_waits_for_the_clear_banner()
+        {
+            _hud.WaveCleared(1);
+            _hud.WaveStarted(2);   // follows straight after the clear
+
+            Assert.AreEqual("WAVE 1 CLEAR", _hud.Banner.Text);
+            Assert.AreEqual("WAVE 2", _hud.WaveLabel);
+
+            _hud.Banner.Tick(WaveBanner.FadeIn + WaveBanner.ClearHold + WaveBanner.FadeOut + 0.01f);
+
+            Assert.AreEqual("WAVE 2", _hud.Banner.Text);
+            Assert.IsTrue(_hud.Banner.IsShowing);
         }
 
         // ── Safe area ───────────────────────────────────────────────

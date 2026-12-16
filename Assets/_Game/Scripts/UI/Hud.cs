@@ -31,6 +31,8 @@ namespace KngChak.UI
         private const float BannerSize = 150f;
         private const float ClearSize = 72f;
 
+        private GameObject _canvas;
+        private GameFlow _flow;
         private RectTransform _safeRoot;
         private Rect _lastSafeArea;
         private TMP_Text _waveText;
@@ -48,7 +50,11 @@ namespace KngChak.UI
         public string ShieldLabel => _shieldText != null && _shieldText.gameObject.activeSelf ? _shieldText.text : "";
         public string ScoreLabel => _scoreText != null ? _scoreText.text : null;
 
-        private void Awake() => Build();
+        private void Awake()
+        {
+            _flow = FindFirstObjectByType<GameFlow>();
+            Build();
+        }
 
         private void OnEnable()
         {
@@ -58,6 +64,9 @@ namespace KngChak.UI
             GameEvents.OnWaveCleared += WaveCleared;
             GameEvents.OnScoreAdded += AddScore;
             GameEvents.OnRunStarted += ResetRun;
+            if (_flow == null) return;
+            _flow.StateChanged += ShowFor;
+            ShowFor(_flow.Current);
         }
 
         private void OnDisable()
@@ -68,7 +77,11 @@ namespace KngChak.UI
             GameEvents.OnWaveCleared -= WaveCleared;
             GameEvents.OnScoreAdded -= AddScore;
             GameEvents.OnRunStarted -= ResetRun;
+            if (_flow != null) _flow.StateChanged -= ShowFor;
         }
+
+        // Off on the title, so the last run doesn't show through behind the logo
+        private void ShowFor(GameFlow.State state) => _canvas.SetActive(state != GameFlow.State.Start);
 
         private void LateUpdate()
         {
@@ -119,7 +132,8 @@ namespace KngChak.UI
             _score = 0;
             ShowScore();
             SetShield(0);
-            _banner.Hide();
+            // The banner is left alone: WaveDirector starts wave 1 from the same RunStarted event,
+            // so "WAVE 1" may already be showing. It replaces any banner from the last run.
         }
 
         private void ShowScore() => _scoreText.text = $"SCORE {_score}";
@@ -155,6 +169,7 @@ namespace KngChak.UI
 
             var canvasGo = new GameObject("HudCanvas", typeof(RectTransform));
             canvasGo.transform.SetParent(transform, false);
+            _canvas = canvasGo;
             var canvas = canvasGo.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 10;   // under the pause menu (100)
