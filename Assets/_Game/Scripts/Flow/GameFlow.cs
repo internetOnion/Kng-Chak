@@ -9,9 +9,10 @@ namespace KngChak.Flow
     /// Runs the game loop: Start → Playing → Game over or Wave cleared (all waves beaten) → (tap) → Playing again.
     /// Playing ↔ Paused through the pause button or Esc; from Paused the menu resumes, restarts or quits to Start.
     /// Between waves it stays in Playing and asks for the next wave.
-    /// Time is frozen outside Playing. A tap or click on the start, game over or wave cleared screen begins a run
-    /// and raises GameEvents.RunStarted, so every system can reset itself for wave 1.
-    /// The run starts when the finger or button is released, so the press never reaches the ship as a boost.
+    /// Time is frozen outside Playing. A run begins with GameEvents.RunStarted, so every system can reset itself for wave 1.
+    /// With the title and results screens (#74) in the scene, their buttons call Play and ToTitle.
+    /// Without them, a tap or click anywhere begins a run (TapToStart), released rather than pressed,
+    /// so the press never reaches the ship as a boost.
     /// Put one in the scene.
     /// </summary>
     public class GameFlow : MonoBehaviour
@@ -37,6 +38,12 @@ namespace KngChak.Flow
 
         [Tooltip("Seconds after entering the start, game over or wave cleared screen before a tap can begin a run, so a late boost click doesn't skip the screen.")]
         [SerializeField] private float _tapDelay = 0.5f;
+
+        /// <summary>
+        /// True: a tap anywhere on the start, game over or wave cleared screen begins a run.
+        /// The title and results screens turn this off and use their buttons instead.
+        /// </summary>
+        public bool TapToStart { get; set; } = true;
 
         private float _acceptPressAt; // unscaled time; presses before this are ignored
         private bool _pressArmed;     // a valid press started on this screen; the run begins on its release
@@ -75,7 +82,7 @@ namespace KngChak.Flow
             }
 
             // Playing needs no taps from here, and on the pause menu only its buttons count
-            if (Current == State.Playing || Current == State.Paused) return;
+            if (Current == State.Playing || Current == State.Paused || !TapToStart) return;
 
             // Pointer covers both touch and mouse, so the same code works on phone and in the editor
             Pointer pointer = Pointer.current;
@@ -130,6 +137,18 @@ namespace KngChak.Flow
         public void QuitToTitle()
         {
             if (Current == State.Paused) Enter(State.Start);
+        }
+
+        /// <summary>From the title or results screen: starts a new run at wave 1.</summary>
+        public void Play()
+        {
+            if (Current == State.Start || Current == State.GameOver || Current == State.WaveCleared) BeginRun();
+        }
+
+        /// <summary>From the results screen: back to the title.</summary>
+        public void ToTitle()
+        {
+            if (Current == State.GameOver || Current == State.WaveCleared) Enter(State.Start);
         }
 
         private void BeginRun()
