@@ -7,6 +7,7 @@ namespace KngChak.Flow
 {
     /// <summary>
     /// Runs the game loop: Start → Playing → Game over or Wave cleared (all waves beaten) → (tap) → Playing again.
+    /// Playing ↔ Paused through the pause button or Esc; from Paused the menu resumes, restarts or quits to Start.
     /// Between waves it stays in Playing and asks for the next wave.
     /// Time is frozen outside Playing. A tap or click on the start, game over or wave cleared screen begins a run
     /// and raises GameEvents.RunStarted, so every system can reset itself for wave 1.
@@ -21,6 +22,7 @@ namespace KngChak.Flow
             Playing,
             GameOver,
             WaveCleared,   // every wave is beaten; a tap starts a new run
+            Paused,        // the pause menu is open; only its buttons (or Esc) leave this state
         }
 
         /// <summary>The state the game is in now.</summary>
@@ -29,7 +31,7 @@ namespace KngChak.Flow
         /// <summary>
         /// Raised whenever the state changes.
         /// Parameter: the new state.
-        /// Consumers: start and game over screens.
+        /// Consumers: start and game over screens, PauseMenu.
         /// </summary>
         public event Action<State> StateChanged;
 
@@ -64,7 +66,16 @@ namespace KngChak.Flow
 
         void Update()
         {
-            if (Current == State.Playing) return;
+            // Esc on PC opens and closes the pause menu
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+            {
+                if (Current == State.Playing) Pause();
+                else if (Current == State.Paused) Resume();
+            }
+
+            // Playing needs no taps from here, and on the pause menu only its buttons count
+            if (Current == State.Playing || Current == State.Paused) return;
 
             // Pointer covers both touch and mouse, so the same code works on phone and in the editor
             Pointer pointer = Pointer.current;
@@ -89,6 +100,36 @@ namespace KngChak.Flow
         {
             // Don't leave time frozen when the scene unloads or Play mode stops
             Time.timeScale = 1f;
+        }
+
+        // A phone call or the home button mid-wave shouldn't cost the planet: pause when the app goes to the background
+        void OnApplicationPause(bool paused)
+        {
+            if (paused) Pause();
+        }
+
+        /// <summary>Opens the pause menu and freezes time. Only works while Playing.</summary>
+        public void Pause()
+        {
+            if (Current == State.Playing) Enter(State.Paused);
+        }
+
+        /// <summary>Closes the pause menu and carries on the run.</summary>
+        public void Resume()
+        {
+            if (Current == State.Paused) Enter(State.Playing);
+        }
+
+        /// <summary>From the pause menu: throws this run away and starts a new one at wave 1.</summary>
+        public void Restart()
+        {
+            if (Current == State.Paused) BeginRun();
+        }
+
+        /// <summary>From the pause menu: ends the run and goes back to the start screen. The next tap starts a new run.</summary>
+        public void QuitToTitle()
+        {
+            if (Current == State.Paused) Enter(State.Start);
         }
 
         private void BeginRun()

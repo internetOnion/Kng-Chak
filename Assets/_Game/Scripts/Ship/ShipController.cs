@@ -211,7 +211,7 @@ namespace KngChak.Ship
         }
 
         // Where the cursor wants the ship to go, and how hard (0–1).
-        // Returns false when there's no mouse or the cursor is on top of the ship.
+        // Returns false when there's no mouse, the cursor is on top of the ship, or it's over a UI button.
         private bool TryReadCursor(out Vector2 want, out float throttle)
         {
             want = default;
@@ -219,8 +219,10 @@ namespace KngChak.Ship
 
             var mouse = Mouse.current;
             if (mouse == null) return false;
+            Vector2 screen = mouse.position.ReadValue();
+            if (IsOverUI(screen)) return false;   // the cursor is on a button (e.g. pause): don't steer toward it
 
-            Vector2 cursor = _cam.ScreenToWorldPoint(mouse.position.ReadValue());
+            Vector2 cursor = _cam.ScreenToWorldPoint(screen);
             Vector2 toCursor = cursor - (Vector2)transform.position;
             float dist = toCursor.magnitude;
             if (dist < _config.CursorDeadzone) return false;
@@ -316,7 +318,9 @@ namespace KngChak.Ship
         private void ReadButtons(out bool boostPressed, out bool braking)
         {
             var mouse = Mouse.current;
-            boostPressed = mouse != null && mouse.leftButton.wasPressedThisFrame;
+            // a click on a button (e.g. pause) is for the button, not a boost
+            boostPressed = mouse != null && mouse.leftButton.wasPressedThisFrame
+                && !IsOverUI(mouse.position.ReadValue());
             braking = mouse != null && mouse.rightButton.isPressed;
         }
 
