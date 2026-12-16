@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8ff56eeeb574d39a2df60fc8d5c9986, type: 3}
+  m_Name: RunDefinition_Main
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.Data.RunDefinition
+  <Waves>k__BackingField:
+  - {fileID: 11400000, guid: bb9487bbcd3d487882525d34374a995d, type: 2}
+  - {fileID: 11400000, guid: 3572ff1068b04de3a846264d60b534ae, type: 2}
+  - {fileID: 11400000, guid: 13ff933339684454846eceecd0cd8f98, type: 2}

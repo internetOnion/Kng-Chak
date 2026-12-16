@@ -142,6 +142,7 @@ namespace KngChak.Rocks
             _spawned = 0;
             _timer = 0f;   // first rock right away
             _running = true;
+            GameEvents.WaveHint(wave.Hint);
             GameEvents.WaveStarted(_waveNumber);
         }
 
