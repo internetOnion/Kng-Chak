@@ -28,6 +28,7 @@ namespace KngChak.Tests
             SetField(combat, "<FlameBoostReach>k__BackingField", 12f);
             SetField(combat, "<FlameConeDeg>k__BackingField", 50f);
             SetField(combat, "<FlamePushSpeed>k__BackingField", 12f);
+            SetField(combat, "<PrimeDuration>k__BackingField", 5f);
 
             var go = Make(new GameObject("Ship"));
             _ship = go.AddComponent<ShipController>(); // faces +Y, so the flame points at -Y
@@ -65,6 +66,61 @@ namespace KngChak.Tests
             _flame.Push(rock, Dt);
 
             Assert.AreEqual(1, rock.GetComponents<PrimeGlow>().Length);
+        }
+
+        [Test]
+        public void Prime_wears_off_and_a_new_push_primes_again()
+        {
+            int primedEvents = 0;
+            var rock = MakeRock(new Vector2(0f, -5f));
+            rock.Primed += () => primedEvents++;
+
+            _flame.Push(rock, Dt);
+            rock.TickPrime(4.9f);
+            Assert.IsTrue(rock.IsPrimed);
+            rock.TickPrime(0.2f);
+            Assert.IsFalse(rock.IsPrimed);
+            Assert.AreEqual(0f, rock.PrimeTimeLeft);
+
+            _flame.Push(rock, Dt);
+            Assert.IsTrue(rock.IsPrimed);
+            Assert.AreEqual(2, primedEvents);
+            Assert.AreEqual(1, rock.GetComponents<PrimeGlow>().Length);
+        }
+
+        [Test]
+        public void Pushing_a_primed_rock_restarts_the_timer_without_a_second_event()
+        {
+            int primedEvents = 0;
+            var rock = MakeRock(new Vector2(0f, -5f));
+            rock.Primed += () => primedEvents++;
+
+            _flame.Push(rock, Dt);
+            rock.TickPrime(4f);
+            _flame.Push(rock, Dt);
+            rock.TickPrime(4f);
+
+            Assert.IsTrue(rock.IsPrimed);
+            Assert.AreEqual(1, primedEvents);
+        }
+
+        [Test]
+        public void Glow_puts_the_tint_back_when_the_prime_wears_off()
+        {
+            var rock = MakeRock(new Vector2(0f, -5f));
+            var sprite = rock.GetComponent<SpriteRenderer>();
+            sprite.color = Color.grey;
+            _flame.Push(rock, Dt);
+            var glow = rock.GetComponent<PrimeGlow>();
+            CallPrivate(glow, "Awake"); // doesn't run by itself in edit mode
+
+            CallPrivate(glow, "Update");
+            Assert.AreNotEqual(Color.grey, sprite.color);
+
+            rock.TickPrime(5f);
+            CallPrivate(glow, "Update");
+            Assert.AreEqual(Color.grey, sprite.color);
+            Assert.IsFalse(glow.enabled);
         }
 
         [TestCase(0f, 5f)]    // in front of the ship
@@ -139,7 +195,7 @@ namespace KngChak.Tests
             }
             Physics2D.SyncTransforms();
 
-            typeof(FlamePush).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_flame, null);
+            CallPrivate(_flame, "Update");
 
             Assert.IsTrue(behind.IsPrimed);
             Assert.IsFalse(inFront.IsPrimed);
@@ -165,6 +221,9 @@ namespace KngChak.Tests
             _made.Add(obj);
             return obj;
         }
+
+        private static void CallPrivate(object target, string name) =>
+            target.GetType().GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(target, null);
 
         // for runtime state that isn't serialized (throttle, boosting)
         private static void SetPrivate(object target, string name, object value)

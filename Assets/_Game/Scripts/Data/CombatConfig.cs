@@ -15,5 +15,6 @@ namespace KngChak.Data
         [field: SerializeField] public float FlameBoostReach { get; private set; } = 12f;   // reach while boosting
         [field: SerializeField] public float FlameConeDeg { get; private set; } = 50f;      // full width of the push cone behind the ship
         [field: SerializeField] public float FlamePushSpeed { get; private set; } = 12f;    // speed a rock with PushMass 1 is pushed away at
+        [field: SerializeField] public float PrimeDuration { get; private set; } = 6f;      // seconds a rock stays primed after the flame last touched it
     }
 }
