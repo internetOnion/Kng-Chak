@@ -34,6 +34,19 @@ namespace KngChak.Combat
             }
         }
 
+        /// <summary>True while the flame is at boost strength.</summary>
+        public bool IsBoosting
+        {
+            get
+            {
+                FindShip();
+                return _ship.IsBoosting;
+            }
+        }
+
+        /// <summary>Full width of the push cone behind the ship, in degrees.</summary>
+        public float ConeDeg => _config.FlameConeDeg;
+
         /// <summary>How far the flame reaches behind the ship, in world units.</summary>
         public float Reach
         {
@@ -103,7 +116,7 @@ namespace KngChak.Combat
             // inside the cone? The flame points out of the tail, the opposite of where the nose faces
             Vector2 tail = -_ship.Facing;
             float angle = Vector2.Angle(tail, shipToPoint);
-            float halfCone = _config.FlameConeDeg / 2f;
+            float halfCone = ConeDeg / 2f;
             return angle <= halfCone;
         }
 

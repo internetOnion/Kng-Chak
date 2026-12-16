@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 48945445096192543}
   - component: {fileID: 1420426484590844283}
   - component: {fileID: 7311904286350184417}
+  - component: {fileID: 3846120957731264458}
   m_Layer: 0
   m_Name: Ship
   m_TagString: Untagged
@@ -199,3 +200,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: KngChak.Runtime::KngChak.Combat.FlamePush
   _config: {fileID: 11400000, guid: 143aed6a689f8408baed8e896335bc07, type: 2}
+--- !u!114 &3846120957731264458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067227781233124634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f62e13695b7940918867ad9df92b4581, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.Combat.FlameView
+  _jetSprite: {fileID: 21300000, guid: efe10904215249e48e146c73b89f7295, type: 3}
+  _jetStart: 0.6
+  _jetWidth: 3
+  _normal: {r: 1, g: 0.5411765, b: 0.12156863, a: 1}
+  _boost: {r: 1, g: 0.8784314, b: 0.5411765, a: 1}
+  _jetAlpha: 0.9
+  _fanAlpha: 0.25
