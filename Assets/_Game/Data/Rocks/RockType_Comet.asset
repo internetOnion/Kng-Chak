@@ -20,4 +20,5 @@ MonoBehaviour:
   <PushMass>k__BackingField: 0.8
   <NeedsPrime>k__BackingField: 1
   <Tint>k__BackingField: {r: 0.7490196, g: 0.9647059, b: 1, a: 1}
-  <Sprites>k__BackingField: []
+  <Sprites>k__BackingField:
+  - {fileID: 21300000, guid: 879ca31de4224e7baef0f1a45ad819a7, type: 3}

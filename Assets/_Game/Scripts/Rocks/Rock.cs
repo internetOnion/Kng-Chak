@@ -78,6 +78,13 @@ namespace KngChak.Rocks
         {
             if (rockType == null) return;
             _rockType = rockType;
+            // a random look from the type's sprites, so a wave isn't one shape copied (#22)
+            Sprite[] looks = rockType.Sprites;
+            if (looks != null && looks.Length > 1)
+            {
+                if (_sr == null) _sr = GetComponent<SpriteRenderer>();
+                _sr.sprite = looks[UnityEngine.Random.Range(0, looks.Length)];
+            }
             ApplyDefinition();
         }
 
@@ -210,6 +217,12 @@ namespace KngChak.Rocks
             if (_rockType == null) return;
             if (_sr == null) _sr = GetComponent<SpriteRenderer>();
             _sr.color = _rockType.Tint;
+
+            // the type's own shape, so every type can be told apart by silhouette;
+            // keeps a look Init already picked from the same list
+            Sprite[] looks = _rockType.Sprites;
+            if (looks != null && looks.Length > 0 && Array.IndexOf(looks, _sr.sprite) < 0 && looks[0] != null)
+                _sr.sprite = looks[0];
 
             // Size is a radius: scale the sprite so its width = 2 × Size, whatever the sprite's own size
             float spriteWidth = _sr.sprite != null ? _sr.sprite.bounds.size.x : 1f;
