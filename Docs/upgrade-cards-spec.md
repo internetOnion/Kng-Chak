@@ -1,5 +1,7 @@
 # Upgrade cards: implementation spec
 
+> **Deferred.** Upgrade cards are on hold for now: a run has no upgrade picks, and each wave leads straight into the next. The card values below were balanced for 12 waves (11 picks), so rebalance them before picking this up again. With 3 waves there are only 2 picks.
+
 How we build the upgrade cards in Unity. The design (which upgrades exist and what they do) is in the [design doc](https://docs.google.com/document/d/1-vzbE6LcHQEDjmcx1szRkzakfpakmHI4E8A8iBscnC0/edit), under Design details → Upgrades. This file covers how the code works.
 
 Issues: #76 (system and data), #77 (card screen), #75 (run flow). Each mechanic issue adds its own card (see [Adding a card](#adding-a-card)).
