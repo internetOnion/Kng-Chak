@@ -1,0 +1,294 @@
+using System.Collections.Generic;
+using KngChak.Data;
+using KngChak.Flow;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace KngChak.UI
+{
+    /// <summary>
+    /// The combo counter (top centre, under the HUD) and a callout where each rock breaks: "BREAK", "PUSH BREAK",
+    /// "DIVE" or a big "PERFECT", with the planet's heal from that break (e.g. "+6%") when there is one.
+    /// The counter follows GameEvents.ComboChanged (#64); callouts follow GameEvents.RockBroken.
+    /// Builds its own canvas from code, so the prefab only needs this component and the fonts.
+    /// </summary>
+    public class BreakCallouts : MonoBehaviour
+    {
+        [SerializeField] private Camera _camera;
+        [Tooltip("Atomic Age (the .ttf): PERFECT and the combo. Empty or missing = Unity's built-in font.")]
+        [SerializeField] private Font _displayFont;
+        [Tooltip("Jost (the .ttf): the other callouts. Empty or missing = Unity's built-in font.")]
+        [SerializeField] private Font _uiFont;
+
+        public const float Life = 0.9f;        // seconds a callout stays up
+        public const float FadeFrom = 0.55f;   // it fades out after this
+        public const float Rise = 70f;         // reference pixels it floats up over its life
+        public const float Punch = 1.35f;      // starting scale, settles to 1
+        public const int MaxCallouts = 8;      // the oldest is reused when a cluster breaks all at once
+
+        public static readonly Color PushColor = new Color32(0xff, 0xe0, 0x8a, 0xff);    // boost white-gold
+        public static readonly Color DiveColor = new Color32(0x7f, 0xe6, 0xff, 0xff);    // slingshot blue
+        public static readonly Color PerfectColor = new Color32(0xff, 0xff, 0xff, 0xff);
+        public static readonly Color PerfectGlow = new Color32(0xff, 0x6a, 0xd5, 0xc0);  // primed magenta
+        public static readonly Color RamColor = new Color32(0xdf, 0xee, 0xf5, 0xd0);     // ice, quieter
+        public static readonly Color HealColor = new Color32(0x6b, 0xe0, 0x7a, 0xff);    // green: HP back
+
+        private class Callout
+        {
+            public RectTransform Rect;
+            public Text Text;
+            public Outline Glow;
+            public Vector2 World;
+            public float Born = float.NegativeInfinity;
+            public int Frame = -1;
+            public string Label;
+        }
+
+        private readonly List<Callout> _pool = new List<Callout>();
+        private RectTransform _canvas;
+        private GameFlow _flow;
+        private Text _combo;
+        private float _comboPunchAt = float.NegativeInfinity;
+        private int _lastHP = -1;
+        private int _pendingHeal;       // a heal raised this frame before its break
+        private int _pendingHealFrame = -1;
+
+        public int Combo { get; private set; }
+        public string ComboLabel => _combo != null ? _combo.text : null;
+
+        // ── The rules (static so they can be tested without a scene) ─
+
+        public static string Label(BreakKind kind)
+        {
+            switch (kind)
+            {
+                case BreakKind.PushBreak: return "PUSH BREAK";
+                case BreakKind.DiveBreak: return "DIVE";
+                case BreakKind.Perfect: return "PERFECT";
+                default: return "BREAK";
+            }
+        }
+
+        public static int FontSize(BreakKind kind) => kind == BreakKind.Perfect ? 96 : kind == BreakKind.Ram ? 34 : 48;
+
+        public static Color ColorFor(BreakKind kind)
+        {
+            switch (kind)
+            {
+                case BreakKind.PushBreak: return PushColor;
+                case BreakKind.DiveBreak: return DiveColor;
+                case BreakKind.Perfect: return PerfectColor;
+                default: return RamColor;
+            }
+        }
+
+        /// <summary>The counter's text: nothing below a chain of 2.</summary>
+        public static string ComboText(int count) => count >= 2 ? $"×{count} COMBO" : "";
+
+        /// <summary>A callout's alpha <paramref name="age"/> seconds after it appeared.</summary>
+        public static float Alpha(float age) =>
+            age < 0f || age >= Life ? 0f : age < FadeFrom ? 1f : 1f - (age - FadeFrom) / (Life - FadeFrom);
+
+        /// <summary>A callout's scale <paramref name="age"/> seconds after it appeared: a punch that settles in 0.12 s.</summary>
+        public static float Scale(float age) => Mathf.Lerp(Punch, 1f, Mathf.Clamp01(age / 0.12f));
+
+        // ── Events (public so tests can drive them) ─────────────────
+
+        public void RockBroken(BreakKind kind, RockTypeDefinition type, Vector2 position)
+        {
+            Build();
+            var c = NextCallout();
+            c.World = position;
+            c.Born = Time.unscaledTime;
+            c.Frame = Time.frameCount;
+            c.Label = Label(kind);
+            c.Text.text = c.Label;
+            c.Text.font = UiBuildFont(kind == BreakKind.Perfect ? _displayFont : _uiFont);
+            c.Text.fontSize = FontSize(kind);
+            c.Text.color = ColorFor(kind);
+            c.Glow.enabled = kind == BreakKind.Perfect;
+            if (_pendingHealFrame == Time.frameCount && _pendingHeal > 0)
+            {
+                AddHeal(c, _pendingHeal);
+                _pendingHeal = 0;
+            }
+            Place(c);
+        }
+
+        /// <summary>
+        /// A rise in HP during the same frame as a break is that break's heal, shown on its callout.
+        /// </summary>
+        public void PlanetHPChanged(int hp)
+        {
+            int gained = _lastHP >= 0 ? hp - _lastHP : 0;
+            _lastHP = hp;
+            if (gained <= 0) return;
+            var latest = Latest();
+            if (latest != null && latest.Frame == Time.frameCount) AddHeal(latest, gained);
+            else
+            {
+                _pendingHeal = gained;
+                _pendingHealFrame = Time.frameCount;
+            }
+        }
+
+        public void ComboChanged(int count)
+        {
+            Build();
+            if (count > Combo) _comboPunchAt = Time.unscaledTime;
+            Combo = count;
+            _combo.text = ComboText(count);
+        }
+
+        public void ResetRun()
+        {
+            _lastHP = -1;
+            ComboChanged(0);
+            foreach (var c in _pool) c.Born = float.NegativeInfinity;
+        }
+
+        /// <summary>The text of every callout still on screen, newest last.</summary>
+        public List<string> ActiveLabels()
+        {
+            var list = new List<(float, string)>();
+            foreach (var c in _pool)
+                if (Alpha(Time.unscaledTime - c.Born) > 0f) list.Add((c.Born, c.Text.text));
+            list.Sort((a, b) => a.Item1.CompareTo(b.Item1));
+            return list.ConvertAll(x => x.Item2);
+        }
+
+        // ── Unity ───────────────────────────────────────────────────
+
+        private void Awake()
+        {
+            _flow = FindFirstObjectByType<GameFlow>();
+            Build();
+        }
+
+        private void OnEnable()
+        {
+            GameEvents.OnRockBroken += RockBroken;
+            GameEvents.OnComboChanged += ComboChanged;
+            GameEvents.OnPlanetHPChanged += PlanetHPChanged;
+            GameEvents.OnRunStarted += ResetRun;
+            if (_flow == null) return;
+            _flow.StateChanged += ShowFor;
+            ShowFor(_flow.Current);
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.OnRockBroken -= RockBroken;
+            GameEvents.OnComboChanged -= ComboChanged;
+            GameEvents.OnPlanetHPChanged -= PlanetHPChanged;
+            GameEvents.OnRunStarted -= ResetRun;
+            if (_flow != null) _flow.StateChanged -= ShowFor;
+        }
+
+        // Off on the title, so the last run doesn't show through behind the logo
+        private void ShowFor(GameFlow.State state) => _canvas.gameObject.SetActive(state != GameFlow.State.Start);
+
+        private void LateUpdate()
+        {
+            float now = Time.unscaledTime;
+            foreach (var c in _pool)
+            {
+                float a = Alpha(now - c.Born);
+                c.Rect.gameObject.SetActive(a > 0f);
+                if (a <= 0f) continue;
+                c.Text.color = new Color(c.Text.color.r, c.Text.color.g, c.Text.color.b, a);
+                Place(c);
+            }
+            float pa = now - _comboPunchAt;
+            _combo.rectTransform.localScale = Vector3.one * Mathf.Lerp(1.3f, 1f, Mathf.Clamp01(pa / 0.15f));
+        }
+
+        // ── Building and placing ────────────────────────────────────
+
+        private void Build()
+        {
+            if (_canvas != null) return;
+            var go = new GameObject("CalloutCanvas", typeof(RectTransform));
+            go.transform.SetParent(transform, false);
+            var canvas = go.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 5;   // under the HUD (10)
+            var scaler = go.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.matchWidthOrHeight = 0.5f;
+            _canvas = (RectTransform)go.transform;
+
+            // combo counter: top centre, under the HUD's wave, HP bar and score
+            _combo = MakeText("Combo", UiBuildFont(_displayFont), 56, PushColor);
+            var rt = _combo.rectTransform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 1f);
+            rt.anchoredPosition = new Vector2(0f, -205f);
+            rt.sizeDelta = new Vector2(600f, 70f);
+            _combo.text = "";
+        }
+
+        private Callout NextCallout()
+        {
+            Callout oldest = null;
+            foreach (var c in _pool)
+            {
+                if (Alpha(Time.unscaledTime - c.Born) <= 0f) return c;
+                if (oldest == null || c.Born < oldest.Born) oldest = c;
+            }
+            if (_pool.Count >= MaxCallouts) return oldest;
+
+            var text = MakeText("Callout", UiBuildFont(_uiFont), 48, Color.white);
+            text.rectTransform.sizeDelta = new Vector2(700f, 120f);
+            var glow = text.gameObject.AddComponent<Outline>();
+            glow.effectColor = PerfectGlow;
+            glow.effectDistance = new Vector2(3f, -3f);
+            var callout = new Callout { Rect = text.rectTransform, Text = text, Glow = glow };
+            _pool.Add(callout);
+            return callout;
+        }
+
+        private Callout Latest()
+        {
+            Callout latest = null;
+            foreach (var c in _pool) if (latest == null || c.Born > latest.Born) latest = c;
+            return latest;
+        }
+
+        private static void AddHeal(Callout c, int amount)
+        {
+            string hex = ColorUtility.ToHtmlStringRGB(HealColor);
+            c.Text.supportRichText = true;
+            c.Text.text = $"{c.Label}  <color=#{hex}>+{amount}%</color>";
+        }
+
+        private void Place(Callout c)
+        {
+            var cam = _camera != null ? _camera : Camera.main;
+            float age = Time.unscaledTime - c.Born;
+            Vector2 screen = cam != null ? (Vector2)cam.WorldToScreenPoint(c.World) : Vector2.zero;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvas, screen, null, out var local);
+            c.Rect.anchoredPosition = local + new Vector2(0f, 40f + Rise * Mathf.Clamp01(age / Life));
+            c.Rect.localScale = Vector3.one * Scale(age);
+            c.Rect.gameObject.SetActive(Alpha(age) > 0f);
+        }
+
+        private Text MakeText(string name, Font font, int size, Color color)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(_canvas, false);
+            var t = go.AddComponent<Text>();
+            t.font = font;
+            t.fontSize = size;
+            t.fontStyle = FontStyle.Bold;
+            t.alignment = TextAnchor.MiddleCenter;
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            t.verticalOverflow = VerticalWrapMode.Overflow;
+            t.color = color;
+            t.raycastTarget = false;
+            return t;
+        }
+
+        private static Font UiBuildFont(Font font) => font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+    }
+}
