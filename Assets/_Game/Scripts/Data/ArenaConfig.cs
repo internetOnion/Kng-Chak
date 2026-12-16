@@ -14,7 +14,7 @@ namespace KngChak.Data
         [field: SerializeField] public float EdgeShowDist { get; private set; } = 8f;
 
         [Header("Camera")]
-        [field: SerializeField] public float CamView { get; private set; } = 50f;
+        [field: SerializeField] public float CamView { get; private set; } = 35f;
         [field: SerializeField] public float CamNear { get; private set; } = 15f; // ship closer than this to the planet's centre: camera stays on the planet
         [field: SerializeField] public float CamFar { get; private set; } = 30f; // ship farther than this: camera centres on the ship
         [field: SerializeField] public float CamPlanetShow { get; private set; } = 0.35f; // at least this fraction of the planet's width always stays on screen

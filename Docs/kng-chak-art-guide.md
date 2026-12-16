@@ -40,7 +40,7 @@ Anything whose colour changes in play is drawn **white or greyscale** and tinted
 
 ## Scale and export
 - 1 Unity unit = 1 prototype unit. Planet radius 10, orbit band up to 4.5 above the surface (radius 14.5), arena edge at radius 66.
-- Camera: the game is **landscape**. `camView` is the distance from screen centre to the nearer (top/bottom) edge. At `camView` 50 a 1080 px tall phone shows about 11 px per unit, so the ship (~3 units) is only ~32 px. **Proposed in the style tile: `camView` 35**, about 15.4 px per unit and a ~46 px ship. `ArenaConfig.CamView` still says 50 until the team agrees.
+- Camera: the game is **landscape**. `camView` is the distance from screen centre to the nearer (top/bottom) edge. **`camView` is 35**: a 1080 px tall phone shows about 15.4 px per unit, so the ship (~3 units) is ~46 px.
 - Export at **32 pixels per unit** (planets at 64). Rock `Size` is a radius, so a rock of size 1.4 is 2.8 units, about 90 px across in the PNG, and the planet is 1280 px.
 - Keep vector source files; export PNG with transparent edges and 2 px of padding.
 - Names: `kc_<group>_<name>_<variant>.png`, e.g. `kc_rock_iron_a.png`, `kc_ship_nose_hard.png`, `kc_planet_ember_surface.png`.

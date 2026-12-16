@@ -11,7 +11,7 @@ Flat vector, following [the art guide](../kng-chak-art-guide.md): 2–3 cel tone
 
 ## What the tile proposes
 
-- **Zoom `camView` 35** (landscape: 35 units from centre to the top edge). That's about 15.4 px per unit: ship ≈ 46 px long, shard ≈ 26 px, iron ≈ 56 px. At 50 the ship is ≈ 32 px. `ArenaConfig.CamView` belongs to area 1 and still says 50.
+- **Zoom `camView` 35** (landscape: 35 units from centre to the top edge). That's about 15.4 px per unit: ship ≈ 46 px long, shard ≈ 26 px, iron ≈ 56 px. At 50 the ship is ≈ 32 px. `ArenaConfig.CamView` is now 35.
 - **The rocket hull is lit from its centre line**, not the top left: a light strip down the middle and shadow on both edges. The ship turns all the time, so baked top-left light would flip to the wrong side. Rocks and the planet don't rotate their lighting, so they keep top-left light.
 - **Rocket parts are separate sprites**: helmet nose (soft), halberd nose (hard), body with porthole, fins, engine grille and the stripe mask. Skins (#80) can swap any part.
 - **The comet tail is its own sprite**, so it can point away from the planet while the head spins.
@@ -34,5 +34,5 @@ Use `--window-size=2340,1080` for the phone screen.
 
 ## Still open
 
-- Team sign-off on the look and the `camView` 35 zoom.
+- Team sign-off on the look.
 - Checking `kc_styletile_ember_phone.png` on a real phone.
