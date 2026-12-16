@@ -31,7 +31,7 @@ Wave cleared ─► GameFlow enters UpgradePick (time frozen)
                      ▼
               GameFlow back to Playing ─► wave director starts the next wave (#49)
 
-Any gameplay script:  value = Upgrades.Stats.Apply(StatId.FlameReach, _config.FlameReach)
+Any gameplay script:  value = UpgradeManager.Stats.Apply(StatId.FlameReach, _config.FlameReach)
 ```
 
 ## Every upgrade changes a stat
@@ -146,10 +146,10 @@ public void Reset();
 
 The caller passes in the base value, so `RunUpgrades` doesn't need to know about any config asset.
 
-### `CardDrawer` (plain C# class)
+### `CardDrawer` (static class)
 
 ```csharp
-public List<UpgradeDefinition> Draw(UpgradePool pool, RunUpgrades owned, int count, System.Random random);
+public static List<UpgradeDefinition> Draw(UpgradePool pool, RunUpgrades owned, int count, System.Random random);
 ```
 
 Rules, for each card slot:
@@ -167,9 +167,11 @@ The `System.Random` is created once per run from a seed. The seed is logged on `
 - On `RunStarted`: resets the upgrades and makes a new seed.
 - `DrawOffer()`: returns the cards to show.
 - `Take(card)`: adds a stack and raises `GameEvents.UpgradeTaken(card)`.
-- **Static access for gameplay code:** `Upgrades.Stats` returns the scene's `RunUpgrades`. When there's no `UpgradeManager` in the scene, it returns an empty `RunUpgrades`, so every `Apply` gives the base value. Sandboxes keep working.
+- **Static access for gameplay code:** the static property `UpgradeManager.Stats` returns the scene's `RunUpgrades`. When there's no `UpgradeManager` in the scene, it returns an empty `RunUpgrades`, so every `Apply` gives the base value. Sandboxes keep working.
 
-Rocks are prefabs spawned at runtime and can't hold a reference to a scene object, so gameplay code uses the static `Upgrades.Stats` instead of a serialized reference. It works the same way as `GameEvents`.
+Rocks are prefabs spawned at runtime and can't hold a reference to a scene object, so gameplay code uses the static `UpgradeManager.Stats` instead of a serialized reference. It works the same way as `GameEvents`.
+
+It lives on `UpgradeManager` rather than a class named `Upgrades`, because a class with the same name as the `KngChak.Upgrades` namespace can't be reached as `Upgrades.Stats` from other `KngChak.*` namespaces: the compiler finds the namespace first.
 
 ### Reading a stat in gameplay code
 
@@ -177,7 +179,7 @@ Rocks are prefabs spawned at runtime and can't hold a reference to a scene objec
 // before
 float reach = _config.FlameReach;
 // after
-float reach = Upgrades.Stats.Apply(StatId.FlameReach, _config.FlameReach);
+float reach = UpgradeManager.Stats.Apply(StatId.FlameReach, _config.FlameReach);
 ```
 
 Read the value when you use it. The lookup is a small dictionary, so reading it every frame is fine. If a script caches a value, refresh it on `GameEvents.OnUpgradeTaken`.
@@ -231,7 +233,7 @@ Read the value when you use it. The lookup is a small dictionary, so reading it 
 When you build a mechanic that has an upgrade (#19, #47, #59, #61, #62, #63):
 
 1. If the stat is new, add it to the end of `StatId` with the next number.
-2. Read the value through `Upgrades.Stats.Apply(StatId.X, _config.X)` instead of `_config.X`.
+2. Read the value through `UpgradeManager.Stats.Apply(StatId.X, _config.X)` instead of `_config.X`.
 3. Create the asset `Data/Upgrades/Upgrade_<Name>` with its family, stacks and modifiers from the table above.
 4. Add it to `UpgradePool_Main`.
 5. Add a test that taking the upgrade changes the value you read.
@@ -258,7 +260,7 @@ When you build a mechanic that has an upgrade (#19, #47, #59, #61, #62, #63):
 | File | Issue |
 |---|---|
 | `Scripts/Data/StatId.cs`, `StatModifier.cs`, `UpgradeDefinition.cs`, `UpgradePool.cs` | #76 |
-| `Scripts/Upgrades/RunUpgrades.cs`, `CardDrawer.cs`, `UpgradeManager.cs`, `Upgrades.cs` (static access) | #76 |
+| `Scripts/Upgrades/RunUpgrades.cs`, `CardDrawer.cs`, `UpgradeManager.cs` (holds the static `Stats`) | #76 |
 | `Scripts/Flow/GameEvents.cs`: `UpgradeTaken` | #76 |
 | `Scripts/Flow/GameFlow.cs`: `UpgradePick` state | #75 |
 | `Scripts/UI/UpgradeCardScreen.cs`, `UpgradeCardView.cs`, card prefab | #77 |
