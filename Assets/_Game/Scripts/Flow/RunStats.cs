@@ -34,9 +34,11 @@ namespace KngChak.Flow
             GameEvents.OnPlanetHit -= PlanetHit;
         }
 
+        // Wave is left alone: WaveDirector starts wave 1 from the same RunStarted event,
+        // so WaveStarted(1) may already have arrived.
         public void Reset()
         {
-            Wave = Score = Breaks = Perfects = PlanetHits = 0;
+            Score = Breaks = Perfects = PlanetHits = 0;
         }
 
         public void WaveStarted(int wave) => Wave = wave;

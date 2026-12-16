@@ -101,7 +101,19 @@ namespace KngChak.Tests
             Assert.AreEqual(1, stats.Perfects);
 
             stats.Reset();
-            Assert.AreEqual(0, stats.Score + stats.Wave + stats.Breaks + stats.Perfects);
+            Assert.AreEqual(0, stats.Score + stats.Breaks + stats.Perfects);
+        }
+
+        [Test]
+        public void Wave_survives_a_reset_that_arrives_after_wave_1_started()
+        {
+            var stats = new RunStats();
+            stats.WaveStarted(3);   // last run
+
+            stats.WaveStarted(1);   // the new run, heard before its RunStarted
+            stats.Reset();
+
+            Assert.AreEqual(1, stats.Wave);
         }
 
         // ── GameFlow ────────────────────────────────────────────────
