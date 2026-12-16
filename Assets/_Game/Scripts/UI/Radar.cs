@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using KngChak.Data;
+using KngChak.Flow;
 using KngChak.Rocks;
 using KngChak.Ship;
 using UnityEngine;
@@ -11,6 +12,7 @@ namespace KngChak.UI
     /// The radar minimap in the top-right corner (the boost thumb covers the bottom-right):
     /// the planet, a dot per rock in its type's colour, the ship, and the camera's view rectangle.
     /// The rock that will hit soonest pulses. Reads RockSpawner.ActiveRocks and SoonestImpact every frame.
+    /// Hidden on the title screen, like the HUD.
     /// Builds its own canvas from code; the radar frame art comes with #94.
     /// </summary>
     public class Radar : MonoBehaviour
@@ -34,6 +36,8 @@ namespace KngChak.UI
         [SerializeField] private Color _view = new Color(1f, 1f, 1f, 0.35f);
         [SerializeField] private Color _threat = new Color32(0xff, 0x5a, 0x1f, 0xff);       // heat mid
 
+        private GameObject _canvas;
+        private GameFlow _flow;
         private RectTransform _content;   // radar space: (0,0) is the planet, radius = _diameter / 2
         private Image _planetDot;
         private RectTransform _shipDot;
@@ -49,8 +53,24 @@ namespace KngChak.UI
             if (_spawner == null) _spawner = FindFirstObjectByType<RockSpawner>();
             if (_ship == null) _ship = FindFirstObjectByType<ShipController>();
             if (_camera == null) _camera = Camera.main;
+            _flow = FindFirstObjectByType<GameFlow>();
             Build();
         }
+
+        private void OnEnable()
+        {
+            if (_flow == null) return;
+            _flow.StateChanged += ShowFor;
+            ShowFor(_flow.Current);
+        }
+
+        private void OnDisable()
+        {
+            if (_flow != null) _flow.StateChanged -= ShowFor;
+        }
+
+        // Off on the title, where it would sit behind the SETTINGS button
+        private void ShowFor(GameFlow.State state) => _canvas.SetActive(state != GameFlow.State.Start);
 
         /// <summary>
         /// Where a world point goes on the radar, in pixels from its centre. Points past the radar's
@@ -139,6 +159,7 @@ namespace KngChak.UI
         {
             var canvasGo = new GameObject("RadarCanvas", typeof(RectTransform));
             canvasGo.transform.SetParent(transform, false);
+            _canvas = canvasGo;
             var canvas = canvasGo.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 10;   // HUD level, under the pause menu
