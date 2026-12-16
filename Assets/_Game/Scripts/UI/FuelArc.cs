@@ -17,10 +17,10 @@ namespace KngChak.UI
         [SerializeField] private ShipController _ship;
 
         [Header("Shape")]
-        [SerializeField] private float _radius = 2.6f;                 // from the ship's centre, in world units
+        [SerializeField] private float _radius = 3.4f;                 // from the ship's centre, in world units
         [SerializeField, Range(30f, 300f)] private float _spanDeg = 110f; // arc width, centred under the ship
-        [SerializeField] private float _width = 0.22f;
-        [SerializeField] private float _tickLength = 0.45f;
+        [SerializeField] private float _width = 0.35f;
+        [SerializeField] private float _tickLength = 0.7f;
 
         [Header("Colours")]
         [SerializeField] private Color _track = new Color(1f, 1f, 1f, 0.18f);

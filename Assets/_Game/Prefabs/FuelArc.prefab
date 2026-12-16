@@ -45,10 +45,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: KngChak.Runtime::KngChak.UI.FuelArc
   _ship: {fileID: 0}
-  _radius: 2.6
+  _radius: 3.4
   _spanDeg: 110
-  _width: 0.22
-  _tickLength: 0.45
+  _width: 0.35
+  _tickLength: 0.7
   _track: {r: 1, g: 1, b: 1, a: 0.18}
   _ready: {r: 1, g: 0.8784314, b: 0.5411765, a: 1}
   _empty: {r: 0.7529412, g: 0.14901961, b: 0.05882353, a: 1}
