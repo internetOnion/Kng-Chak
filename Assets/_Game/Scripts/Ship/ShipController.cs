@@ -71,12 +71,22 @@ namespace KngChak.Ship
         /// <summary>
         /// Fuel as 0–1 (0 = empty, 1 = full), for bars and arcs.
         /// </summary>
-        public float Fuel01 => _config.FuelMax > 0f ? Fuel / _config.FuelMax : 0f;
+        public float Fuel01 => MaxFuel > 0f ? Fuel / MaxFuel : 0f;
+
+        /// <summary>
+        /// How much fuel a full tank holds.
+        /// </summary>
+        public float MaxFuel => _config.FuelMax;
 
         /// <summary>
         /// True when there's enough fuel for one boost burst.
         /// </summary>
         public bool CanBoost => Fuel >= _config.BoostCost;
+
+        /// <summary>
+        /// Fuel one boost burst uses: one segment of the fuel arc.
+        /// </summary>
+        public float BoostCost => _config.BoostCost;
 
         private void Awake()
         {
