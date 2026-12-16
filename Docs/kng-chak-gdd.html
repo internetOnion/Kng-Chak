@@ -70,7 +70,7 @@
 </nav>
 
 <h2 id="summary">Summary</h2>
-<p>Kng Chak is a 2D arcade defence game built in Unity 6 for Android phones. The player flies a fire-brigade rocket around a home planet and uses its flame to push and break falling rocks before they hit. One run is 3 waves ending in a boss, the Inferno. The game has a Main Menu and a Gameplay scene, UI, audio and win/lose conditions, and uses only original or free assets.</p>
+<p>Kng Chak is a 2D arcade defence game built in Unity 6 for Android phones. The player flies a fire-brigade rocket around a home planet and uses its flame to push and break falling rocks before they hit. One run is 3 waves ending in a boss, the Inferno; after that, the player can keep going in endless mode. The game has a Main Menu and a Gameplay scene, UI, audio and win/lose conditions, and uses only original or free assets.</p>
 
 <h2 id="team">Team</h2>
 <table>
@@ -88,13 +88,13 @@
   <tr><td>Genre</td><td>2D arcade action / planet defence</td></tr>
   <tr><td>Platform</td><td>Android phones in landscape (main), Windows PC (testing and demo)</td></tr>
   <tr><td>Target audience</td><td>Casual players aged 10+, short mobile sessions of 5–10 minutes</td></tr>
-  <tr><td>Game goal</td><td>Protect the planet through 3 waves of falling rocks and defeat the Inferno boss</td></tr>
-  <tr><td>Session length</td><td>One run ("emergency call") of about 8–10 minutes: 3 waves of about 2 minutes each, then the Inferno (2–3 minutes)</td></tr>
+  <tr><td>Game goal</td><td>Protect the planet through 3 waves of falling rocks and defeat the Inferno boss, then go for a high score in endless mode</td></tr>
+  <tr><td>Session length</td><td>One run ("emergency call") of about 8–10 minutes: 3 waves of about 2 minutes each, then the Inferno (2–3 minutes). Endless mode after that lasts as long as the planet does</td></tr>
 </table>
 
 <h2 id="2-story-and-setting">2. Story &amp; Setting</h2>
 <p>A small home planet sits in a busy rock belt, and the player is the pilot of its space fire brigade. Each run is an emergency call: rocks are falling, and the brigade's rocket must stop them before they crash into the surface.</p>
-<p>There is one planet, <strong>Ember</strong>, and one mode: every run is the same 3-wave call. There is no planet select and no endless mode.</p>
+<p>There is one planet, <strong>Ember</strong>, and no planet select. Every run starts with the same 3-wave call, and endless mode carries on from there.</p>
 <p>The main challenge is the Inferno, a burning boss rock that arrives after wave 3.</p>
 
 <h2 id="3-core-gameplay">3. Core Gameplay</h2>
@@ -120,9 +120,16 @@
 </table>
 <h3>Win and lose</h3>
 <ul>
-  <li><strong>Win:</strong> clear all 3 waves and break the Inferno.</li>
+  <li><strong>Win:</strong> clear all 3 waves and break the Inferno. The win counts straight away, whatever happens in endless mode afterwards.</li>
   <li><strong>Lose:</strong> the planet's HP reaches 0 from rock impacts.</li>
   <li><strong>Score:</strong> points per rock broken, multiplied by the current combo.</li>
+</ul>
+<h3>Endless mode</h3>
+<ul>
+  <li>After a win, the player chooses <strong>Keep going</strong> or finishes the run.</li>
+  <li>Keep going carries on the same run: planet HP, score and the wave number stay as they are.</li>
+  <li>Endless waves have no end and no boss. Each one is a bit harder than the last (more rocks, faster spawning, a tougher mix), up to a limit on how many rocks are in flight at once.</li>
+  <li>It ends when the planet's HP reaches 0. The result is the final score and the wave reached.</li>
 </ul>
 
 <h2 id="4-gameplay-flow">4. Gameplay Flow</h2>
@@ -132,7 +139,9 @@
   <li><strong>Start of run</strong> (Arena scene): short countdown, then wave 1 begins.</li>
   <li><strong>Waves 1–3</strong> (about 2 minutes each): rocks spawn from all sides; the HUD shows planet HP, wave number, score, combo and fuel. A short break between waves shows "Wave cleared".</li>
   <li><strong>Boss:</strong> after wave 3 the Inferno arrives.</li>
-  <li><strong>Result screen:</strong> Victory (boss broken) or Game Over (planet HP 0), with final score and best score.</li>
+  <li><strong>Win screen:</strong> "Planet saved" once the boss is broken, with the score so far. The player picks <strong>Keep going</strong> or finishes.</li>
+  <li><strong>Endless mode</strong> (after Keep going): waves 4, 5, 6 and so on, until the planet's HP reaches 0.</li>
+  <li><strong>Result screen:</strong> Victory (boss broken) or Game Over (planet HP 0 before the win), with final score, wave reached and best score. A run lost in endless mode still shows as a Victory.</li>
   <li>From the result screen the player can <strong>Retry</strong> (reload Arena) or go back to the <strong>Main Menu</strong>.</li>
 </ol>
 <p>Pause is available at any time during play: Resume, Restart, Main Menu.</p>
@@ -152,7 +161,7 @@
 <p>AI tools are used for moodboards only, never for shipped art.</p>
 
 <h2 id="6-audio">6. Audio</h2>
-<p>Music: upbeat synth / electronic. A calm loop plays in the menu, a driving loop plays during waves, and a heavier track plays for the Inferno boss. All tracks come from free, licensed sources (CC0 or CC-BY, credited in the README).</p>
+<p>Music: upbeat synth / electronic. A calm loop plays in the menu, a driving loop plays during waves (endless ones too), and a heavier track plays for the Inferno boss. All tracks come from free, licensed sources (CC0 or CC-BY, credited in the README).</p>
 <h3>Required SFX</h3>
 <ul>
   <li>Rocket thrust and boost</li>
@@ -178,7 +187,7 @@
 <ul>
   <li><code>ShipController</code>: flight, boost fuel, brake (slingshot planned)</li>
   <li><code>Rock</code>, <code>RockSpawner</code>: rock types, prime and break, spawning from all sides</li>
-  <li><code>WaveDirector</code> (planned): runs the 3 waves and the boss from <code>WaveDefinition</code> data</li>
+  <li><code>WaveDirector</code> (planned): runs the 3 waves and the boss from <code>WaveDefinition</code> data, then makes the endless waves</li>
   <li><code>PlanetHealth</code>, <code>HealthComponent</code>: planet HP and damage</li>
   <li><code>GameFlow</code>, <code>GameEvents</code>: start, playing, game-over states and game-wide events</li>
   <li><code>ArenaCamera</code>, <code>ArenaRings</code>: camera follow, orbit band and arena edge</li>
@@ -190,9 +199,9 @@
 <table>
   <tr><th>Priority</th><th>Features</th></tr>
   <tr><td>Must have</td><td>2 scenes, ship flight and boost, flame push and break, 5 rock types, 3 waves, planet HP, HUD, win and lose screens, music and core SFX</td></tr>
-  <tr><td>Should have</td><td>Combos, slingshot, Inferno boss, pause menu, best score saved on the device</td></tr>
+  <tr><td>Should have</td><td>Combos, slingshot, Inferno boss, endless mode after the boss, pause menu, best score saved on the device</td></tr>
   <tr><td>Stretch</td><td>Upgrades between waves (deferred for now), radar for off-screen rocks, extra polish effects</td></tr>
-  <tr><td>Out of scope</td><td>More planets, endless mode, online play, in-app purchases or chance-based rewards, accounts</td></tr>
+  <tr><td>Out of scope</td><td>More planets, online play, in-app purchases or chance-based rewards, accounts</td></tr>
 </table>
 <p>All assets are original or free and legally usable; sources are credited in the README.</p>
 

@@ -1,6 +1,6 @@
 # Kng Chak
 
-Kng Chak is a 2D mobile arcade game. A space fire brigade defends its home planet from falling rocks: fly the rocket, push rocks with its flame, break them before they hit, and chain combos. One run is an "emergency call" of 3 long waves that ends with the Inferno boss.
+Kng Chak is a 2D mobile arcade game. A space fire brigade defends its home planet from falling rocks: fly the rocket, push rocks with its flame, break them before they hit, and chain combos. One run is an "emergency call" of 3 long waves that ends with the Inferno boss. After beating it, you can keep going in endless mode until the planet is lost.
 
 - **Platform:** phones in landscape (main target), PC for testing
 - **Engine:** Unity 6, Universal 2D (URP)
