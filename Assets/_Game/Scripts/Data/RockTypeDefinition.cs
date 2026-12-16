@@ -21,5 +21,6 @@ namespace KngChak.Data
         [field: SerializeField, Min(0)] public int SplitCount { get; private set; }
         [field: SerializeField, Min(0f)] public float SplitSpeed { get; private set; }      // how fast the pieces fly apart at first
         [field: SerializeField, Min(0f)] public float SplitTime { get; private set; }       // seconds until they only fall
+        [field: SerializeField, Min(0f)] public float SplitSafeTime { get; private set; }   // seconds before the ship can touch them
     }
 }

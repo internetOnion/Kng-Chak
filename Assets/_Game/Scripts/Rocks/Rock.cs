@@ -26,6 +26,8 @@ namespace KngChak.Rocks
         private float _flingTime;
         private float _flingLeft;
 
+        private float _safeTimeLeft; // counts down while nothing can touch the rock (see MakeSafe)
+
         private SpriteRenderer _sr;
 
         /// <summary>The data this rock was made from (fall speed, damage, score...).</summary>
@@ -91,6 +93,30 @@ namespace KngChak.Rocks
         }
 
         /// <summary>
+        /// Switches the hit circle off for <paramref name="duration"/> seconds, so neither the ship nor its flame
+        /// can touch the rock. If the ship is still on the rock when the circle comes back, that counts as a new touch.
+        /// </summary>
+        public void MakeSafe(float duration)
+        {
+            if (duration <= 0f) return;
+            _safeTimeLeft = duration;
+            SetHitCircle(false);
+        }
+
+        /// <summary>Counts the safe time down by <paramref name="dt"/> seconds and switches the hit circle back on at 0.</summary>
+        public void TickSafe(float dt)
+        {
+            if (_safeTimeLeft <= 0f) return;
+            _safeTimeLeft -= dt;
+            if (_safeTimeLeft <= 0f) SetHitCircle(true);
+        }
+
+        private void SetHitCircle(bool on)
+        {
+            if (TryGetComponent(out CircleCollider2D hitCircle)) hitCircle.enabled = on;
+        }
+
+        /// <summary>
         /// Primes the rock for <paramref name="duration"/> seconds (forever when left out).
         /// On a rock that is already primed it only restarts the timer.
         /// </summary>
@@ -130,6 +156,7 @@ namespace KngChak.Rocks
         void Update()
         {
             TickPrime(Time.deltaTime);
+            TickSafe(Time.deltaTime);
             if (_arena == null || _rockType == null || IsBroken || _landed) return;
             PlanetHealth planet = FindPlanet();
             if (planet == null) return;

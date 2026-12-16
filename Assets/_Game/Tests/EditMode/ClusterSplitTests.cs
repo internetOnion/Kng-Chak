@@ -73,6 +73,32 @@ namespace KngChak.Tests
         }
 
         [Test]
+        public void Shards_cannot_be_touched_until_the_safe_time_ends()
+        {
+            Rock cluster = SpawnOnly("RockType_Cluster");
+            float safeTime = cluster.RockType.SplitSafeTime;
+            Assert.Greater(safeTime, 0f);
+
+            cluster.Break(BreakKind.Ram);
+
+            foreach (Rock shard in _spawner.ActiveRocks.ToArray())
+            {
+                var hitCircle = shard.GetComponent<CircleCollider2D>();
+                Assert.IsFalse(hitCircle.enabled);
+                shard.TickSafe(safeTime * 0.5f);
+                Assert.IsFalse(hitCircle.enabled);
+                shard.TickSafe(safeTime * 0.6f);
+                Assert.IsTrue(hitCircle.enabled);
+            }
+        }
+
+        [Test]
+        public void Spawned_rocks_can_be_touched_at_once()
+        {
+            Assert.IsTrue(SpawnOnly("RockType_Cluster").GetComponent<CircleCollider2D>().enabled);
+        }
+
+        [Test]
         public void Other_rocks_do_not_split()
         {
             SpawnOnly("RockType_Rock").Break(BreakKind.Ram);
