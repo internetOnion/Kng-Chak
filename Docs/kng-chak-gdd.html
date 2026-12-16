@@ -94,12 +94,7 @@
 
 <h2 id="2-story-and-setting">2. Story &amp; Setting</h2>
 <p>A small home planet sits in a busy rock belt, and the player is the pilot of its space fire brigade. Each run is an emergency call: rocks are falling, and the brigade's rocket must stop them before they crash into the surface.</p>
-<p>The call passes through three districts of the planet, each with its own look and rock mix:</p>
-<ul>
-  <li><strong>Ember</strong> (start): standard rocks, warm surface.</li>
-  <li><strong>Glacier</strong>: fast comets and low drag.</li>
-  <li><strong>Foundry</strong>: heavy iron rocks and clusters that split into 4 shards.</li>
-</ul>
+<p>There is one planet, <strong>Ember</strong>, and one mode: every run is the same 3-wave call. There is no planet select and no endless mode.</p>
 <p>The main challenge is the Inferno, a burning boss rock that arrives after wave 3.</p>
 
 <h2 id="3-core-gameplay">3. Core Gameplay</h2>
@@ -149,7 +144,7 @@
   <tr><th>Group</th><th>Assets</th><th>Source</th></tr>
   <tr><td>Ship</td><td>Rocket body, nose, flame</td><td>Drawn by the team (vector)</td></tr>
   <tr><td>Rocks</td><td>Rock, Shard, Comet, Iron, Cluster, Inferno</td><td>Drawn by the team (vector)</td></tr>
-  <tr><td>Planets</td><td>Ember, Glacier, Foundry surfaces, atmosphere rim</td><td>Drawn by the team (vector)</td></tr>
+  <tr><td>Planet</td><td>Ember surface, atmosphere rim</td><td>Drawn by the team (vector)</td></tr>
   <tr><td>Backgrounds</td><td>Space colour, nebula, 2 parallax star layers</td><td>Free CC0 packs or team-made</td></tr>
   <tr><td>VFX</td><td>Flame, sparks, debris, impact rings, orbit band</td><td>Unity particles and Shader Graph</td></tr>
   <tr><td>UI</td><td>HUD, menus, icons, logo; fonts Atomic Age and Jost</td><td>Team-made; free fonts (OFL)</td></tr>
@@ -176,7 +171,7 @@
   <tr><td>Engine</td><td>Unity 6 (6000.3.8f1), Universal 2D (URP)</td></tr>
   <tr><td>Platform</td><td>Android (APK, landscape); Windows (.exe) for testing</td></tr>
   <tr><td>Controls</td><td>Phone: on-screen joystick to steer, button to boost. PC: the rocket flies toward the mouse cursor, left click to boost, hold right click to brake</td></tr>
-  <tr><td>Data</td><td>ScriptableObjects for tuning: ArenaConfig, ShipConfig, RockTypeDefinition, WaveDefinition, DistrictDefinition</td></tr>
+  <tr><td>Data</td><td>ScriptableObjects for tuning: ArenaConfig, ShipConfig, RockTypeDefinition, WaveDefinition</td></tr>
   <tr><td>Version control</td><td>GitHub with Git LFS for images and audio; one branch per feature, merged by pull request</td></tr>
 </table>
 <h3>Key scripts</h3>
@@ -195,9 +190,9 @@
 <table>
   <tr><th>Priority</th><th>Features</th></tr>
   <tr><td>Must have</td><td>2 scenes, ship flight and boost, flame push and break, 5 rock types, 3 waves, planet HP, HUD, win and lose screens, music and core SFX</td></tr>
-  <tr><td>Should have</td><td>Combos, slingshot, Inferno boss, 3 districts, pause menu, best score saved on the device</td></tr>
+  <tr><td>Should have</td><td>Combos, slingshot, Inferno boss, pause menu, best score saved on the device</td></tr>
   <tr><td>Stretch</td><td>Upgrades between waves (deferred for now), radar for off-screen rocks, extra polish effects</td></tr>
-  <tr><td>Out of scope</td><td>Online play, in-app purchases or chance-based rewards, accounts</td></tr>
+  <tr><td>Out of scope</td><td>More planets, endless mode, online play, in-app purchases or chance-based rewards, accounts</td></tr>
 </table>
 <p>All assets are original or free and legally usable; sources are credited in the README.</p>
 

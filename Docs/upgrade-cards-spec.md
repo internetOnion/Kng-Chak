@@ -125,8 +125,6 @@ Menu: **Kng Chak → Upgrade Pool**. One asset for now: `Data/Upgrades/UpgradePo
 | `LastPickAfterWave` | `int` | 2 | No pick after wave 3: the Inferno starts straight away |
 | `EmptyPoolHeal` | `int` | 5 | Planet heal (%) instead of a pick when every card is maxed |
 
-Each district can get its own pool later if we want planet-specific cards.
-
 ## Runtime (`Scripts/Upgrades`, namespace `KngChak.Upgrades`)
 
 This is a new folder owned by area 4. Add it to the areas table in CONTRIBUTING.md.
@@ -198,7 +196,6 @@ Read the value when you use it. The lookup is a small dictionary, so reading it 
   - **One or more cards:** show the card screen.
   - **No cards** (every card maxed): heal the planet by `EmptyPoolHeal`, show a short "Fully upgraded +5%" message, then go straight back to `Playing`.
 - **After the player picks:** `Take(card)` → `Playing` → tell the wave director to start the next wave.
-- **Endless mode** follows the same rules: a pick after every wave, and a heal once everything is maxed.
 - **Version 1 has no skip and no reroll.** Add them later only if the playtest asks for them.
 
 ## Card screen (#77, `Scripts/UI`)
