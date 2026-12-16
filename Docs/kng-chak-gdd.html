@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kng Chak – Game Design Document (GDD)</title>
+<style>
+  :root {
+    --navy: #141a33;      /* space background, used for text */
+    --flame: #ff5a1f;     /* heat: soft, mid */
+    --tint: #fdeee6;      /* pale flame for table headers */
+    --rule: #dcdde3;
+    --muted: #6b6f80;
+    --text: #22253a;
+  }
+  @page { size: A4; margin: 18mm 18mm 18mm 18mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 10.5pt; line-height: 1.5; color: var(--text);
+    max-width: 780px; margin: 32px auto; padding: 0 24px;
+  }
+  @media print { body { margin: 0; padding: 0; max-width: none; } }
+  h1 { font-size: 24pt; color: var(--navy); margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  h2 {
+    font-size: 15pt; color: var(--navy); margin: 26px 0 12px; padding-bottom: 6px;
+    border-bottom: 2px solid var(--flame); break-after: avoid;
+  }
+  h3 { font-size: 11pt; color: var(--navy); margin: 16px 0 8px; break-after: avoid; }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 0 0 10px; padding-left: 22px; }
+  li { margin-bottom: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 14px; break-inside: auto; }
+  tr { break-inside: avoid; }
+  th {
+    background: var(--tint); color: var(--navy); text-align: left; font-weight: 700;
+    padding: 7px 10px; border-bottom: 1px solid var(--rule);
+  }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  td:first-child { font-weight: 700; color: var(--navy); white-space: nowrap; }
+  code {
+    font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt;
+    background: #f1f2f5; padding: 1px 5px; border-radius: 3px;
+  }
+  a { color: var(--navy); }
+  .toc { margin: 4px 0 8px; padding: 12px 16px; background: var(--tint); border-left: 3px solid var(--flame); }
+  .toc-title { margin: 0 0 6px; font-weight: 700; font-size: 11pt; color: var(--navy); }
+  .toc ul { list-style: none; padding: 0; margin: 0; columns: 2; }
+  .toc li { margin: 2px 0; }
+  .toc a { color: var(--navy); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<h1>Kng Chak – Game Design Document (GDD)</h1>
+<nav class="toc">
+<p class="toc-title">Table of Contents</p>
+<ul>
+  <li><a href="#summary">Summary</a></li>
+  <li><a href="#team">Team</a></li>
+  <li><a href="#1-game-overview">1. Game Overview</a></li>
+  <li><a href="#2-story-and-setting">2. Story &amp; Setting</a></li>
+  <li><a href="#3-core-gameplay">3. Core Gameplay</a></li>
+  <li><a href="#4-gameplay-flow">4. Gameplay Flow</a></li>
+  <li><a href="#5-art-direction">5. Art Direction</a></li>
+  <li><a href="#6-audio">6. Audio</a></li>
+  <li><a href="#7-technical-requirements">7. Technical Requirements</a></li>
+  <li><a href="#8-scope">8. Scope</a></li>
+</ul>
+</nav>
+
+<h2 id="summary">Summary</h2>
+<p>Kng Chak is a 2D arcade defence game built in Unity 6 for Android phones. The player flies a fire-brigade rocket around a home planet and uses its flame to push and break falling rocks before they hit. One run is 3 waves ending in a boss, the Inferno. The game has a Main Menu and a Gameplay scene, UI, audio and win/lose conditions, and uses only original or free assets.</p>
+
+<h2 id="team">Team</h2>
+<table>
+  <tr><th>No.</th><th>Name</th></tr>
+  <tr><td>1</td><td>Chum Kimhak</td></tr>
+  <tr><td>2</td><td>Leu Leaphour</td></tr>
+  <tr><td>3</td><td>Nou Reaksmey</td></tr>
+  <tr><td>4</td><td>Rith Sereyrathanak</td></tr>
+</table>
+
+<h2 id="1-game-overview">1. Game Overview</h2>
+<table>
+  <tr><th>Item</th><th>Detail</th></tr>
+  <tr><td>Title</td><td>Kng Chak</td></tr>
+  <tr><td>Genre</td><td>2D arcade action / planet defence</td></tr>
+  <tr><td>Platform</td><td>Android phones in landscape (main), Windows PC (testing and demo)</td></tr>
+  <tr><td>Target audience</td><td>Casual players aged 10+, short mobile sessions of 5–10 minutes</td></tr>
+  <tr><td>Game goal</td><td>Protect the planet through 3 waves of falling rocks and defeat the Inferno boss</td></tr>
+  <tr><td>Session length</td><td>One run ("emergency call") of about 8–10 minutes</td></tr>
+</table>
+
+<h2 id="2-story-and-setting">2. Story &amp; Setting</h2>
+<p>A small home planet sits in a busy rock belt, and the player is the pilot of its space fire brigade. Each run is an emergency call: rocks are falling, and the brigade's rocket must stop them before they crash into the surface.</p>
+<p>The call passes through three districts of the planet, each with its own look and rock mix:</p>
+<ul>
+  <li><strong>Ember</strong> (start): standard rocks, warm surface.</li>
+  <li><strong>Glacier</strong>: fast comets and low drag.</li>
+  <li><strong>Foundry</strong>: heavy iron rocks and clusters that split into 4 shards.</li>
+</ul>
+<p>The main challenge is the Inferno, a burning boss rock that arrives after wave 3.</p>
+
+<h2 id="3-core-gameplay">3. Core Gameplay</h2>
+<p>The player never shoots: the rocket's flame pushes rocks and breaks them. Light rocks break straight away; Comets and Iron rocks must first be heated (primed) by the flame, then hit again to break. Breaking rocks in quick succession builds a combo for a higher score.</p>
+<h3>Player abilities</h3>
+<ul>
+  <li><strong>Fly:</strong> steer the rocket anywhere inside the arena edge.</li>
+  <li><strong>Flame push:</strong> the exhaust pushes rocks away and heats tough rocks until they are primed.</li>
+  <li><strong>Break:</strong> hit a rock (or a primed tough rock) to break it; Clusters split into shards.</li>
+  <li><strong>Boost:</strong> a short burst of speed that costs 30 of 100 fuel; fuel refills at 7 per second.</li>
+  <li><strong>Brake:</strong> slow the rocket down quickly.</li>
+  <li><strong>Slingshot:</strong> dive through the orbit band around the planet to gain speed and a hotter flame.</li>
+</ul>
+<h3>Rocks (obstacles)</h3>
+<table>
+  <tr><th>Rock</th><th>Behaviour</th><th>Planet damage</th><th>Score</th></tr>
+  <tr><td>Rock</td><td>Standard size and speed; breaks directly</td><td>8%</td><td>100</td></tr>
+  <tr><td>Shard</td><td>Small and quick; comes from split Clusters</td><td>4%</td><td>50</td></tr>
+  <tr><td>Comet</td><td>Small and very fast, glowing trail; must be primed</td><td>8%</td><td>150</td></tr>
+  <tr><td>Iron</td><td>Heavy and slow; must be primed</td><td>15%</td><td>200</td></tr>
+  <tr><td>Cluster</td><td>Largest rock; splits into 4 shards when broken</td><td>10%</td><td>100</td></tr>
+  <tr><td>Inferno (boss)</td><td>Large burning rock after wave 3; must be cooled and broken in stages</td><td></td><td></td></tr>
+</table>
+<h3>Win and lose</h3>
+<ul>
+  <li><strong>Win:</strong> clear all 3 waves and break the Inferno.</li>
+  <li><strong>Lose:</strong> the planet's HP reaches 0 from rock impacts.</li>
+  <li><strong>Score:</strong> points per rock broken, multiplied by the current combo.</li>
+</ul>
+
+<h2 id="4-gameplay-flow">4. Gameplay Flow</h2>
+<p>The game uses two scenes: <strong>MainMenu</strong> and <strong>Arena</strong> (gameplay).</p>
+<ol>
+  <li><strong>Main Menu</strong> (MainMenu scene): Play, How to Play, Settings (music and SFX volume), Quit.</li>
+  <li><strong>Start of run</strong> (Arena scene): short countdown, then wave 1 begins.</li>
+  <li><strong>Waves 1–3:</strong> rocks spawn from all sides; the HUD shows planet HP, wave number, score, combo and fuel. A short break between waves shows "Wave cleared".</li>
+  <li><strong>Boss:</strong> after wave 3 the Inferno arrives.</li>
+  <li><strong>Result screen:</strong> Victory (boss broken) or Game Over (planet HP 0), with final score and best score.</li>
+  <li>From the result screen the player can <strong>Retry</strong> (reload Arena) or go back to the <strong>Main Menu</strong>.</li>
+</ol>
+<p>Pause is available at any time during play: Resume, Restart, Main Menu.</p>
+
+<h2 id="5-art-direction">5. Art Direction</h2>
+<p>Style: <strong>flat vector with glow</strong>. Shapes use 2–3 tones of cel shading, no outlines, light from the top left. Only energy glows (flame, primed rocks, orbit band, combo text), so the player can read what matters at phone size. Each rock type is recognisable by shape alone, which keeps the game colour-blind safe.</p>
+<h3>Key assets</h3>
+<table>
+  <tr><th>Group</th><th>Assets</th><th>Source</th></tr>
+  <tr><td>Ship</td><td>Rocket body, nose, flame</td><td>Drawn by the team (vector)</td></tr>
+  <tr><td>Rocks</td><td>Rock, Shard, Comet, Iron, Cluster, Inferno</td><td>Drawn by the team (vector)</td></tr>
+  <tr><td>Planets</td><td>Ember, Glacier, Foundry surfaces, atmosphere rim</td><td>Drawn by the team (vector)</td></tr>
+  <tr><td>Backgrounds</td><td>Space colour, nebula, 2 parallax star layers</td><td>Free CC0 packs or team-made</td></tr>
+  <tr><td>VFX</td><td>Flame, sparks, debris, impact rings, orbit band</td><td>Unity particles and Shader Graph</td></tr>
+  <tr><td>UI</td><td>HUD, menus, icons, logo; fonts Atomic Age and Jost</td><td>Team-made; free fonts (OFL)</td></tr>
+</table>
+<p>AI tools are used for moodboards only, never for shipped art.</p>
+
+<h2 id="6-audio">6. Audio</h2>
+<p>Music: upbeat synth / electronic. A calm loop plays in the menu, a driving loop plays during waves, and a heavier track plays for the Inferno boss. All tracks come from free, licensed sources (CC0 or CC-BY, credited in the README).</p>
+<h3>Required SFX</h3>
+<ul>
+  <li>Rocket thrust and boost</li>
+  <li>Flame hitting a rock, rock primed</li>
+  <li>Rock break and shard split</li>
+  <li>Planet hit and low-HP warning</li>
+  <li>Combo up and combo lost</li>
+  <li>Wave start, wave cleared</li>
+  <li>Victory and game over stingers</li>
+  <li>UI button click</li>
+</ul>
+
+<h2 id="7-technical-requirements">7. Technical Requirements</h2>
+<table>
+  <tr><th>Item</th><th>Detail</th></tr>
+  <tr><td>Engine</td><td>Unity 6 (6000.3.8f1), Universal 2D (URP)</td></tr>
+  <tr><td>Platform</td><td>Android (APK, landscape); Windows (.exe) for testing</td></tr>
+  <tr><td>Controls</td><td>Phone: on-screen joystick to steer, button to boost. PC: the rocket flies toward the mouse cursor, left click to boost, hold right click to brake</td></tr>
+  <tr><td>Data</td><td>ScriptableObjects for tuning: ArenaConfig, ShipConfig, RockTypeDefinition, WaveDefinition, DistrictDefinition</td></tr>
+  <tr><td>Version control</td><td>GitHub with Git LFS for images and audio; one branch per feature, merged by pull request</td></tr>
+</table>
+<h3>Key scripts</h3>
+<ul>
+  <li><code>ShipController</code>: flight, boost fuel, brake (slingshot planned)</li>
+  <li><code>Rock</code>, <code>RockSpawner</code>: rock types, prime and break, spawning from all sides</li>
+  <li><code>WaveDirector</code> (planned): runs the 3 waves and the boss from <code>WaveDefinition</code> data</li>
+  <li><code>PlanetHealth</code>, <code>HealthComponent</code>: planet HP and damage</li>
+  <li><code>GameFlow</code>, <code>GameEvents</code>: start, playing, game-over states and game-wide events</li>
+  <li><code>ArenaCamera</code>, <code>ArenaRings</code>: camera follow, orbit band and arena edge</li>
+  <li><code>Hud</code>: planet HP, wave number and score; menu and result screens planned</li>
+</ul>
+
+<h2 id="8-scope">8. Scope</h2>
+<p>The minimum build is 2 scenes (MainMenu, Arena) with one full 3-wave run; everything else is a stretch goal.</p>
+<table>
+  <tr><th>Priority</th><th>Features</th></tr>
+  <tr><td>Must have</td><td>2 scenes, ship flight and boost, flame push and break, 5 rock types, 3 waves, planet HP, HUD, win and lose screens, music and core SFX</td></tr>
+  <tr><td>Should have</td><td>Combos, slingshot, Inferno boss, 3 districts, pause menu, best score saved on the device</td></tr>
+  <tr><td>Stretch</td><td>Upgrades between waves, radar for off-screen rocks, extra polish effects</td></tr>
+  <tr><td>Out of scope</td><td>Online play, in-app purchases or chance-based rewards, accounts</td></tr>
+</table>
+<p>All assets are original or free and legally usable; sources are credited in the README.</p>
+
+</body>
+</html>

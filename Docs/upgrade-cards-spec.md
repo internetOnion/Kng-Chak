@@ -120,7 +120,7 @@ Menu: **Kng Chak → Upgrade Pool**. One asset for now: `Data/Upgrades/UpgradePo
 |---|---|---|---|
 | `Upgrades` | `UpgradeDefinition[]` | | Cards that can be drawn |
 | `CardsPerPick` | `int` | 3 | |
-| `LastPickAfterWave` | `int` | 11 | No pick after wave 12: the Inferno starts straight away |
+| `LastPickAfterWave` | `int` | 2 | No pick after wave 3: the Inferno starts straight away |
 | `EmptyPoolHeal` | `int` | 5 | Planet heal (%) instead of a pick when every card is maxed |
 
 Each district can get its own pool later if we want planet-specific cards.
@@ -190,8 +190,8 @@ Read the value when you use it. The lookup is a small dictionary, so reading it 
 
 - **New state:** `GameFlow.State.UpgradePick`. Time is frozen, like the other non-playing states (`Time.timeScale = 0`).
 - **After a wave is cleared:**
-  - Wave ≤ `LastPickAfterWave` (1–11) → `UpgradePick`.
-  - Wave 12 → the Inferno (#54). No pick.
+  - Wave ≤ `LastPickAfterWave` (1–2) → `UpgradePick`.
+  - Wave 3 → the Inferno (#54). No pick.
 - **Entering `UpgradePick`:** call `DrawOffer()`.
   - **One or more cards:** show the card screen.
   - **No cards** (every card maxed): heal the planet by `EmptyPoolHeal`, show a short "Fully upgraded +5%" message, then go straight back to `Playing`.
@@ -269,7 +269,7 @@ These are the defaults this spec uses. Change them here if the team decides othe
 
 | Question | Default here |
 |---|---|
-| A pick after wave 12, before the Inferno? | No: picks after waves 1–11 only |
+| A pick after wave 3, before the Inferno? | No: picks after waves 1–2 only |
 | Percent stacks: add up or multiply? | Add up |
 | Shield Plating's chance | The same as any other card |
 | Skip or reroll? | Neither in version 1 |
