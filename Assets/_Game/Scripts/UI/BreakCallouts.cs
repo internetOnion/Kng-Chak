@@ -46,6 +46,7 @@ namespace KngChak.UI
 
         private readonly List<Callout> _pool = new List<Callout>();
         private RectTransform _canvas;
+        private GameFlow _flow;
         private Text _combo;
         private float _comboPunchAt = float.NegativeInfinity;
         private int _lastHP = -1;
@@ -158,7 +159,11 @@ namespace KngChak.UI
 
         // ── Unity ───────────────────────────────────────────────────
 
-        private void Awake() => Build();
+        private void Awake()
+        {
+            _flow = FindFirstObjectByType<GameFlow>();
+            Build();
+        }
 
         private void OnEnable()
         {
@@ -166,6 +171,9 @@ namespace KngChak.UI
             GameEvents.OnComboChanged += ComboChanged;
             GameEvents.OnPlanetHPChanged += PlanetHPChanged;
             GameEvents.OnRunStarted += ResetRun;
+            if (_flow == null) return;
+            _flow.StateChanged += ShowFor;
+            ShowFor(_flow.Current);
         }
 
         private void OnDisable()
@@ -174,7 +182,11 @@ namespace KngChak.UI
             GameEvents.OnComboChanged -= ComboChanged;
             GameEvents.OnPlanetHPChanged -= PlanetHPChanged;
             GameEvents.OnRunStarted -= ResetRun;
+            if (_flow != null) _flow.StateChanged -= ShowFor;
         }
+
+        // Off on the title, so the last run doesn't show through behind the logo
+        private void ShowFor(GameFlow.State state) => _canvas.gameObject.SetActive(state != GameFlow.State.Start);
 
         private void LateUpdate()
         {
