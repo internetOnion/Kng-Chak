@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using KngChak.Flow;
 using KngChak.Ship;
 using UnityEngine;
 
@@ -7,7 +8,7 @@ namespace KngChak.UI
     /// <summary>
     /// The fuel gauge: an arc under the ship instead of a number on the HUD, so the player never looks away.
     /// A mark every BoostCost splits it into boost segments (Extra Tank adds one). The fill turns red while
-    /// there isn't enough fuel to boost, and the arc fades back when the tank is full.
+    /// there isn't enough fuel to boost, and the arc fades back when the tank is full. Hidden on the title screen, like the HUD.
     /// Drawn from code with LineRenderers on the WorldUI layer. Drop the FuelArc prefab in the scene;
     /// it finds the ship by itself if none is assigned.
     /// </summary>
@@ -31,6 +32,7 @@ namespace KngChak.UI
         private const int Points = 48;
         private const string Layer = "WorldUI";
 
+        private GameFlow _flow;   // null in a sandbox without one: the arc always shows there
         private LineRenderer _trackLine;
         private LineRenderer _fillLine;
         private readonly List<LineRenderer> _ticks = new List<LineRenderer>();
@@ -42,6 +44,7 @@ namespace KngChak.UI
         private void Awake()
         {
             if (_ship == null) _ship = FindFirstObjectByType<ShipController>();
+            _flow = FindFirstObjectByType<GameFlow>();
             _material = new Material(Shader.Find("Sprites/Default"));
             _trackLine = MakeLine("Track", 0);
             _fillLine = MakeLine("Fill", 1);
@@ -55,7 +58,8 @@ namespace KngChak.UI
 
         private void LateUpdate()
         {
-            if (_ship == null) { SetVisible(false); return; }
+            bool onTitle = _flow != null && _flow.Current == GameFlow.State.Start;
+            if (_ship == null || onTitle) { SetVisible(false); return; }
 
             // follow the ship, but never turn with it: the gauge always sits below
             transform.SetPositionAndRotation(_ship.transform.position, Quaternion.identity);
