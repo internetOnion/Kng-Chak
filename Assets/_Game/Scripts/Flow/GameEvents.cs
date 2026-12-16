@@ -15,7 +15,7 @@ namespace KngChak.Flow
         /// Fired once when the player breaks a rock.
         /// Parameters: how it was broken, the rock's type, and where it broke (world position).
         /// Producers: Rock
-        /// Consumers: WaveManager, HUD, Audio, BreakCallouts
+        /// Consumers: WaveManager, HUD, Audio, Haptics, BreakCallouts
         /// </summary>
         public static event Action<BreakKind, RockTypeDefinition, Vector2> OnRockBroken;
         public static void RockBroken(BreakKind kind, RockTypeDefinition rockType, Vector2 position) => OnRockBroken?.Invoke(kind, rockType, position);
@@ -47,6 +47,14 @@ namespace KngChak.Flow
         public static void RockLanded() => OnRockLanded?.Invoke();
 
         /// <summary>
+        /// Fired when the ship rams an iron rock without breaking it and bounces off.
+        /// Producers: ShipRam (#60, not raised yet)
+        /// Consumers: Haptics, Audio
+        /// </summary>
+        public static event Action OnRockClanged;
+        public static void RockClanged() => OnRockClanged?.Invoke();
+
+        /// <summary>
         /// Fired when the player earns score.
         /// Parameter: points added.
         /// Producers: ShipRam
@@ -59,7 +67,7 @@ namespace KngChak.Flow
         /// Fired when a rock collides with and damages the planet.
         /// Parameter: damage dealt, in HP percent.
         /// Producers: PlanetHealth
-        /// Consumers: HUD (HP bar), Audio, Camera shake
+        /// Consumers: HUD (HP bar), Audio, Camera shake, Haptics
         /// </summary>
         public static event Action<int> OnPlanetHit;
         public static void PlanetHit(int damage) => OnPlanetHit?.Invoke(damage);
@@ -95,7 +103,7 @@ namespace KngChak.Flow
         /// Fired once, when the last wave of the run is cleared. The boss or the end of the run starts here.
         /// WaveCleared is fired for the last wave too.
         /// Producers: WaveDirector
-        /// Consumers: GameFlow (ends the run until the boss exists)
+        /// Consumers: GameFlow (starts the Inferno, or ends the run until the boss exists)
         /// </summary>
         public static event Action OnAllWavesCleared;
         public static void AllWavesCleared() => OnAllWavesCleared?.Invoke();
@@ -125,5 +133,33 @@ namespace KngChak.Flow
         /// </summary>
         public static event Action<int> OnPlanetHPChanged;
         public static void PlanetHPChanged(int hp) => OnPlanetHPChanged?.Invoke(hp);
+
+        /// <summary>
+        /// Asks the planet to heal, e.g. instead of an upgrade pick when every card is maxed.
+        /// Parameter: the heal, in percent of max HP.
+        /// Producers: GameFlow
+        /// Consumers: PlanetHealth
+        /// </summary>
+        public static event Action<int> OnPlanetHealRequested;
+        public static void PlanetHealRequested(int amount) => OnPlanetHealRequested?.Invoke(amount);
+
+        /// <summary>
+        /// Fired when the last wave is cleared and the Inferno boss should enter.
+        /// Producers: GameFlow
+        /// Consumers: the Inferno (#54), Music
+        /// </summary>
+        public static event Action OnInfernoStarted;
+        public static void InfernoStarted() => OnInfernoStarted?.Invoke();
+
+        /// <summary>True when something (the Inferno, #54) listens for InfernoStarted. Without it, the last wave ends the run.</summary>
+        public static bool HasInferno => OnInfernoStarted != null;
+
+        /// <summary>
+        /// Fired when the Inferno is beaten. The run ends with a clear.
+        /// Producers: the Inferno (#54)
+        /// Consumers: GameFlow, Audio
+        /// </summary>
+        public static event Action OnInfernoBeaten;
+        public static void InfernoBeaten() => OnInfernoBeaten?.Invoke();
     }
 }

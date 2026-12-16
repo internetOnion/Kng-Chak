@@ -1,5 +1,7 @@
 # Upgrade cards: implementation spec
 
+> **Deferred.** Upgrade cards are on hold for now: a run has no upgrade picks, and each wave leads straight into the next. The card values below were balanced for 12 waves (11 picks), so rebalance them before picking this up again. With 3 waves there are only 2 picks.
+
 How we build the upgrade cards in Unity. The design (which upgrades exist and what they do) is in the [design doc](https://docs.google.com/document/d/1-vzbE6LcHQEDjmcx1szRkzakfpakmHI4E8A8iBscnC0/edit), under Design details → Upgrades. This file covers how the code works.
 
 Issues: #76 (system and data), #77 (card screen), #75 (run flow). Each mechanic issue adds its own card (see [Adding a card](#adding-a-card)).
@@ -120,7 +122,7 @@ Menu: **Kng Chak → Upgrade Pool**. One asset for now: `Data/Upgrades/UpgradePo
 |---|---|---|---|
 | `Upgrades` | `UpgradeDefinition[]` | | Cards that can be drawn |
 | `CardsPerPick` | `int` | 3 | |
-| `LastPickAfterWave` | `int` | 11 | No pick after wave 12: the Inferno starts straight away |
+| `LastPickAfterWave` | `int` | 2 | No pick after wave 3: the Inferno starts straight away |
 | `EmptyPoolHeal` | `int` | 5 | Planet heal (%) instead of a pick when every card is maxed |
 
 Each district can get its own pool later if we want planet-specific cards.
@@ -190,8 +192,8 @@ Read the value when you use it. The lookup is a small dictionary, so reading it 
 
 - **New state:** `GameFlow.State.UpgradePick`. Time is frozen, like the other non-playing states (`Time.timeScale = 0`).
 - **After a wave is cleared:**
-  - Wave ≤ `LastPickAfterWave` (1–11) → `UpgradePick`.
-  - Wave 12 → the Inferno (#54). No pick.
+  - Wave ≤ `LastPickAfterWave` (1–2) → `UpgradePick`.
+  - Wave 3 → the Inferno (#54). No pick.
 - **Entering `UpgradePick`:** call `DrawOffer()`.
   - **One or more cards:** show the card screen.
   - **No cards** (every card maxed): heal the planet by `EmptyPoolHeal`, show a short "Fully upgraded +5%" message, then go straight back to `Playing`.
@@ -269,7 +271,7 @@ These are the defaults this spec uses. Change them here if the team decides othe
 
 | Question | Default here |
 |---|---|
-| A pick after wave 12, before the Inferno? | No: picks after waves 1–11 only |
+| A pick after wave 3, before the Inferno? | No: picks after waves 1–2 only |
 | Percent stacks: add up or multiply? | Add up |
 | Shield Plating's chance | The same as any other card |
 | Skip or reroll? | Neither in version 1 |

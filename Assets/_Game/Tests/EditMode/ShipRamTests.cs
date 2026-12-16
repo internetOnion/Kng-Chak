@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection;
 using KngChak.Combat;
 using KngChak.Data;
 using KngChak.Flow;
@@ -22,6 +23,9 @@ namespace KngChak.Tests
             var combat = Make(ScriptableObject.CreateInstance<CombatConfig>());
             SetField(combat, "<RamScore>k__BackingField", 1);
             SetField(combat, "<RamBumpStrength>k__BackingField", 10f);
+            SetField(combat, "<SpearWindow>k__BackingField", 0.6f);
+            SetField(combat, "<RockBumpSpeed>k__BackingField", 12f);
+            SetField(combat, "<RockBumpTime>k__BackingField", 0.25f);
 
             var go = Make(new GameObject("Ship"));
             _ship = go.AddComponent<ShipController>(); // faces +Y (transform.up)
@@ -37,8 +41,9 @@ namespace KngChak.Tests
         }
 
         [Test]
-        public void Rock_in_front_of_the_ship_breaks()
+        public void Rock_in_front_of_the_spear_breaks()
         {
+            StartBoost();
             var rock = MakeRock(new Vector2(0f, 1f));
 
             _ram.Ram(rock);
@@ -49,6 +54,7 @@ namespace KngChak.Tests
         [Test]
         public void Front_break_raises_RockBroken_and_scores_one()
         {
+            StartBoost();
             var rock = MakeRock(new Vector2(0.5f, 1f));
             int broken = 0;
             var scores = new List<int>();
@@ -73,6 +79,7 @@ namespace KngChak.Tests
         [Test]
         public void Rock_behind_the_ship_bumps_it_away_and_survives()
         {
+            StartBoost();
             var rock = MakeRock(new Vector2(0f, -1f));
 
             _ram.Ram(rock);
@@ -85,6 +92,7 @@ namespace KngChak.Tests
         [Test]
         public void Unprimed_armored_rock_in_front_bumps_the_ship_back()
         {
+            StartBoost();
             var rock = MakeRock(new Vector2(0f, 1f), needsPrime: true);
 
             _ram.Ram(rock);
@@ -96,6 +104,7 @@ namespace KngChak.Tests
         [Test]
         public void Primed_armored_rock_in_front_breaks()
         {
+            StartBoost();
             var rock = MakeRock(new Vector2(0f, 1f), needsPrime: true);
             rock.Prime();
 
@@ -129,6 +138,7 @@ namespace KngChak.Tests
         [TestCase(true, BreakKind.PushBreak)]
         public void Break_reports_kind_type_and_position(bool primed, BreakKind expected)
         {
+            StartBoost();
             var rock = MakeRock(new Vector2(0.5f, 1f));
             if (primed) rock.Prime();
             var events = new List<(BreakKind, RockTypeDefinition, Vector2)>();
@@ -146,10 +156,91 @@ namespace KngChak.Tests
             CollectionAssert.AreEqual(new[] { (expected, rock.RockType, new Vector2(0.5f, 1f)) }, events);
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void Soft_nose_bumps_ship_and_rock_apart(bool primed)
+        {
+            var rock = MakeRock(new Vector2(0f, 1f));
+            if (primed) rock.Prime();
+
+            _ram.Ram(rock);
+
+            Assert.IsFalse(rock.IsBroken);
+            Assert.That(_ship.Velocity.y, Is.EqualTo(-10f).Within(1e-4f));
+            var slide = (Vector2)typeof(Rock).GetMethod("FlingStep", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(rock, new object[] { 0.1f });
+            Assert.That(slide.y, Is.EqualTo(1.2f).Within(1e-4f)); // away from the ship at RockBumpSpeed
+        }
+
+        [Test]
+        public void Fast_ship_bounces_back_instead_of_sliding_through()
+        {
+            SetShip(nameof(ShipController.Velocity), new Vector2(3f, 22f));
+
+            _ram.Ram(MakeRock(new Vector2(0f, 1f)));
+
+            Assert.That(_ship.Velocity.x, Is.EqualTo(3f).Within(1e-4f)); // sideways speed is kept
+            Assert.That(_ship.Velocity.y, Is.EqualTo(-10f).Within(1e-4f));
+        }
+
+        [Test]
+        public void Spear_lasts_the_window_then_goes_soft_until_the_next_boost()
+        {
+            Assert.IsFalse(_ram.IsSpearOut);
+
+            StartBoost();
+            Assert.IsTrue(_ram.IsSpearOut);
+
+            _ram.TickSpear(0.5f);
+            Assert.IsTrue(_ram.IsSpearOut);
+            _ram.TickSpear(0.2f); // still boosting, but the window is over
+            Assert.IsFalse(_ram.IsSpearOut);
+
+            SetShip(nameof(ShipController.IsBoosting), false);
+            _ram.TickSpear(0.1f);
+            StartBoost();
+            Assert.IsTrue(_ram.IsSpearOut);
+        }
+
+        [Test]
+        public void Boost_right_after_a_bump_restarts_the_window()
+        {
+            StartBoost();
+            _ram.TickSpear(0.5f);
+            _ram.Ram(MakeRock(new Vector2(0f, -1f))); // back hit ends the boost
+
+            StartBoost();
+            _ram.TickSpear(0.5f);
+
+            Assert.IsTrue(_ram.IsSpearOut);
+        }
+
+        [Test]
+        public void New_run_starts_with_the_soft_nose()
+        {
+            StartBoost();
+
+            // OnEnable doesn't run in edit-mode tests, so call the RunStarted handler directly
+            typeof(ShipRam).GetMethod("ResetForRun", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_ram, null);
+
+            Assert.IsFalse(_ram.IsSpearOut);
+        }
+
+        private void StartBoost()
+        {
+            SetShip(nameof(ShipController.IsBoosting), true);
+            _ram.TickSpear(0f);
+        }
+
+        // these have private setters
+        private void SetShip(string property, object value) =>
+            typeof(ShipController).GetProperty(property).SetValue(_ship, value);
+
         private Rock MakeRock(Vector2 position, bool needsPrime = false)
         {
             var type = Make(ScriptableObject.CreateInstance<RockTypeDefinition>());
             SetField(type, "<NeedsPrime>k__BackingField", needsPrime);
+            SetField(type, "<PushMass>k__BackingField", 1f);
 
             var go = Make(new GameObject("Rock"));
             go.transform.position = position;
