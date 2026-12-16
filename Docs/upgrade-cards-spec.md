@@ -192,6 +192,7 @@ Read the value when you use it. The lookup is a small dictionary, so reading it 
 - **After a wave is cleared:**
   - Wave ≤ `LastPickAfterWave` (1–2) → `UpgradePick`.
   - Wave 3 → the Inferno (#54). No pick.
+  - Endless waves after the Inferno (#55) → straight on to the next wave. No pick.
 - **Entering `UpgradePick`:** call `DrawOffer()`.
   - **One or more cards:** show the card screen.
   - **No cards** (every card maxed): heal the planet by `EmptyPoolHeal`, show a short "Fully upgraded +5%" message, then go straight back to `Playing`.
@@ -269,6 +270,7 @@ These are the defaults this spec uses. Change them here if the team decides othe
 | Question | Default here |
 |---|---|
 | A pick after wave 3, before the Inferno? | No: picks after waves 1–2 only |
+| Picks between endless waves (#55)? | No |
 | Percent stacks: add up or multiply? | Add up |
 | Shield Plating's chance | The same as any other card |
 | Skip or reroll? | Neither in version 1 |
