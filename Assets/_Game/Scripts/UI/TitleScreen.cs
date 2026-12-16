@@ -132,6 +132,11 @@ namespace KngChak.UI
 
             var play = UiBuild.Button(root, "Play", "PLAY", _uiFont, 64, () => { if (_flow != null) _flow.Play(); });
             UiBuild.Place((RectTransform)play.transform, new Vector2(0.5f, 0.17f), new Vector2(460f, 130f));
+
+            // settings: top-right, out of the way of the thumbs
+            var settings = UiBuild.Button(root, "Settings", "SETTINGS", _uiFont, 36, SettingsPanel.OpenInScene);
+            var s = UiBuild.Place((RectTransform)settings.transform, new Vector2(1f, 1f), new Vector2(280f, 96f));
+            s.anchoredPosition = new Vector2(-40f - 140f, -40f - 48f);
         }
 
         private Button MakeCard(RectTransform root, string name, UnityEngine.Events.UnityAction onClick, float x, out Text status, out Image rim)
