@@ -43,6 +43,11 @@ namespace KngChak.Ship
         public bool IsBoosting { get; private set; }
 
         /// <summary>
+        /// True while a clang has stunned the ship: no steering, thrust, brake or boost, and it shows grey.
+        /// </summary>
+        public bool IsStunned => _stunTimeLeft > 0f;
+
+        /// <summary>
         /// Raised after the ship is bumped. The value is the impulse:
         /// the direction the ship is pushed, with its length as the strength.
         /// </summary>
@@ -57,6 +62,11 @@ namespace KngChak.Ship
         private float _throttle;
 
         private float _boostTimeLeft;   // counts down while boosting; ≤ 0 = not boosting
+        private float _stunTimeLeft;    // counts down while stunned; ≤ 0 = not stunned
+
+        private static readonly Color StunGrey = new Color(0.5f, 0.5f, 0.5f);
+        private SpriteRenderer _sprite;
+        private Color _spriteColor;     // the ship's own tint, put back when the stun ends
 
         private bool _touchMode;        // true once a finger touched the screen, until the mouse is clicked again
         private int _stickTouchId = -1; // the finger holding the stick; -1 = none
@@ -94,6 +104,8 @@ namespace KngChak.Ship
             Fuel = _config.FuelMax;
             _startPosition = transform.position;
             _startRotation = transform.rotation;
+            _sprite = GetComponent<SpriteRenderer>();
+            if (_sprite != null) _spriteColor = _sprite.color;
         }
 
         // EnhancedTouch reports a touch's Began phase even when it goes down and up within one frame
@@ -122,6 +134,14 @@ namespace KngChak.Ship
             {
                 hasWant = TryReadCursor(out want, out wantThrottle);
                 ReadButtons(out boostPressed, out braking);
+            }
+
+            // stunned: the ship drifts on its bounce, ignoring every control
+            if (IsStunned)
+            {
+                hasWant = boostPressed = braking = false;
+                _stunTimeLeft -= dt;
+                if (!IsStunned && _sprite != null) _sprite.color = _spriteColor; // only touch the tint when the stun ends
             }
 
             // turn the nose toward the cursor
@@ -209,6 +229,16 @@ namespace KngChak.Ship
             Bumped?.Invoke(impulse);
         }
 
+        /// <summary>
+        /// Stuns the ship for <paramref name="seconds"/>: it can't steer, thrust, brake or boost, and shows grey.
+        /// A longer stun already running is kept.
+        /// </summary>
+        public void Stun(float seconds)
+        {
+            _stunTimeLeft = Mathf.Max(_stunTimeLeft, seconds);
+            if (IsStunned && _sprite != null) _sprite.color = StunGrey;
+        }
+
         // A new run: back to the start spot, full tank, standing still. Called on GameEvents.RunStarted.
         private void ResetForRun()
         {
@@ -218,6 +248,8 @@ namespace KngChak.Ship
             Fuel = _config.FuelMax;
             _boostTimeLeft = 0f;
             IsBoosting = false;
+            _stunTimeLeft = 0f;
+            if (_sprite != null) _sprite.color = _spriteColor;
         }
 
         // Where the cursor wants the ship to go, and how hard (0–1).

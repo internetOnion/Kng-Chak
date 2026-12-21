@@ -17,6 +17,8 @@ MonoBehaviour:
   <SpearWindow>k__BackingField: 0.6
   <RockBumpSpeed>k__BackingField: 12
   <RockBumpTime>k__BackingField: 0.25
+  <ClangBumpStrength>k__BackingField: 20
+  <ClangStunTime>k__BackingField: 0.6
   <FlameReachMin>k__BackingField: 5
   <FlameReachMax>k__BackingField: 10
   <FlameBoostReach>k__BackingField: 12
