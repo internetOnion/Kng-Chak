@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using KngChak.Data;
 using KngChak.Flow;
 using KngChak.Rocks;
@@ -17,6 +18,7 @@ namespace KngChak.Combat
         [SerializeField] private CombatConfig _config;
 
         private ShipController _ship;
+        private RockSpawner _spawner; // the rocks the aim assist can turn toward
         // shortcut: the window comes straight from CombatConfig; read it from the run values once #76 lands (Tempered Tip)
         private float _spearTimeLeft; // counts down while the spear is out
         private bool _wasBoosting;
@@ -27,6 +29,7 @@ namespace KngChak.Combat
         private void Awake()
         {
             _ship = GetComponent<ShipController>();
+            _spawner = FindFirstObjectByType<RockSpawner>();
         }
 
         private void OnEnable()
@@ -42,6 +45,36 @@ namespace KngChak.Combat
         private void Update()
         {
             TickSpear(Time.deltaTime);
+            if (_spawner != null) AssistAim(_spawner.ActiveRocks, Time.deltaTime);
+        }
+
+        /// <summary>
+        /// Light aim assist: while the spear is out, turns the nose toward the nearest rock inside a small cone
+        /// in front of it, at most AimAssistTurnRate degrees per second. The boost follows the nose, so the ram
+        /// bends toward the rock. Off when the player turns Aim Assist off in the settings.
+        /// </summary>
+        public void AssistAim(IReadOnlyList<Rock> rocks, float dt)
+        {
+            if (!IsSpearOut || !Settings.AimAssist) return;
+            FindShip();
+
+            float halfCone = _config.AimAssistConeDeg * 0.5f;
+            float nearest = _config.AimAssistRange;
+            Vector2 target = Vector2.zero;
+            foreach (Rock rock in rocks)
+            {
+                if (rock == null || rock.IsBroken) continue;
+                Vector2 toRock = rock.transform.position - transform.position;
+                float distance = toRock.magnitude;
+                if (distance > nearest || Mathf.Abs(Vector2.SignedAngle(_ship.Facing, toRock)) > halfCone) continue;
+                nearest = distance;
+                target = toRock;
+            }
+            if (target == Vector2.zero) return;
+
+            float turn = Vector2.SignedAngle(_ship.Facing, target);
+            float maxStep = _config.AimAssistTurnRate * dt;
+            transform.Rotate(0f, 0f, Mathf.Clamp(turn, -maxStep, maxStep));
         }
 
         /// <summary>Puts the spear out when a boost starts, otherwise counts its window down by <paramref name="dt"/> seconds.</summary>

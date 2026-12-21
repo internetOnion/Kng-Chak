@@ -17,6 +17,9 @@ MonoBehaviour:
   <SpearWindow>k__BackingField: 0.6
   <RockBumpSpeed>k__BackingField: 12
   <RockBumpTime>k__BackingField: 0.25
+  <AimAssistConeDeg>k__BackingField: 30
+  <AimAssistRange>k__BackingField: 10
+  <AimAssistTurnRate>k__BackingField: 120
   <PushBreakScore>k__BackingField: 3
   <DiveBreakScore>k__BackingField: 3
   <PerfectScore>k__BackingField: 6
