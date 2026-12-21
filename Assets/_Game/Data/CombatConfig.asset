@@ -17,6 +17,12 @@ MonoBehaviour:
   <SpearWindow>k__BackingField: 0.6
   <RockBumpSpeed>k__BackingField: 12
   <RockBumpTime>k__BackingField: 0.25
+  <PushBreakScore>k__BackingField: 3
+  <DiveBreakScore>k__BackingField: 3
+  <PerfectScore>k__BackingField: 6
+  <PushBreakHeal>k__BackingField: 3
+  <DiveBreakHeal>k__BackingField: 2
+  <PerfectHeal>k__BackingField: 6
   <ClangBumpStrength>k__BackingField: 20
   <ClangStunTime>k__BackingField: 0.6
   <FlameReachMin>k__BackingField: 5

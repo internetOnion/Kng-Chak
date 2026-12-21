@@ -144,9 +144,9 @@ namespace KngChak.Flow
         public static void PlanetHPChanged(int hp) => OnPlanetHPChanged?.Invoke(hp);
 
         /// <summary>
-        /// Asks the planet to heal, e.g. instead of an upgrade pick when every card is maxed.
+        /// Asks the planet to heal: a combo break, or instead of an upgrade pick when every card is maxed.
         /// Parameter: the heal, in percent of max HP.
-        /// Producers: GameFlow
+        /// Producers: GameFlow, ShipRam (combo breaks)
         /// Consumers: PlanetHealth
         /// </summary>
         public static event Action<int> OnPlanetHealRequested;
