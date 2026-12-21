@@ -159,6 +159,7 @@ namespace KngChak.Tests
         public void New_run_clears_the_stun()
         {
             _ship.Stun(0.6f);
+            SetField(_ship, "_config", Make(ScriptableObject.CreateInstance<ShipConfig>())); // the reset refills fuel from it
 
             // OnEnable doesn't run in edit-mode tests, so call the RunStarted handler directly
             typeof(ShipController).GetMethod("ResetForRun", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_ship, null);
