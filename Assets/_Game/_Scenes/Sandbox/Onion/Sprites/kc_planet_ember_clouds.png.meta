@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: 79601e5d79bce45f982b5c061a9717ac
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6681724757278885434
+    second: kc_planet_ember_clouds_0
+  - first:
+      213: 7768860929090420062
+    second: kc_planet_ember_clouds_1
+  - first:
+      213: -6874166603799033898
+    second: kc_planet_ember_clouds_2
+  - first:
+      213: 4339510297063841448
+    second: kc_planet_ember_clouds_3
+  - first:
+      213: -6085815395645816307
+    second: kc_planet_ember_clouds_4
+  - first:
+      213: -7814669956036695572
+    second: kc_planet_ember_clouds_5
+  - first:
+      213: -5685755413689330536
+    second: kc_planet_ember_clouds_6
+  - first:
+      213: -1823096025692181143
+    second: kc_planet_ember_clouds_7
+  - first:
+      213: -2453342008512319536
+    second: kc_planet_ember_clouds_8
+  - first:
+      213: 8739475650230460149
+    second: kc_planet_ember_clouds_9
+  - first:
+      213: -3710532121630338189
+    second: kc_planet_ember_clouds_10
+  - first:
+      213: -3271127926132017346
+    second: kc_planet_ember_clouds_11
+  - first:
+      213: 4759985749166517989
+    second: kc_planet_ember_clouds_12
+  - first:
+      213: -7007404653843267232
+    second: kc_planet_ember_clouds_13
+  - first:
+      213: -1179737830729911502
+    second: kc_planet_ember_clouds_14
+  - first:
+      213: -7239294289439029797
+    second: kc_planet_ember_clouds_15
+  - first:
+      213: -6583480109739265742
+    second: kc_planet_ember_clouds_16
+  - first:
+      213: 1013547485668514407
+    second: kc_planet_ember_clouds_17
+  - first:
+      213: -6681244389562953112
+    second: kc_planet_ember_clouds_18
+  - first:
+      213: 3716912958576660921
+    second: kc_planet_ember_clouds_19
+  - first:
+      213: -1428790356605869257
+    second: kc_planet_ember_clouds_20
+  - first:
+      213: -6831207572303045539
+    second: kc_planet_ember_clouds_21
+  - first:
+      213: 7326309034219806763
+    second: kc_planet_ember_clouds_22
+  - first:
+      213: -3729082412822333100
+    second: kc_planet_ember_clouds_23
+  - first:
+      213: -8136066682701943249
+    second: kc_planet_ember_clouds_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_0
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 1237
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c9757b0cbeb543a0800000000000000
+      internalID: -6681724757278885434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_1
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 1023
+        width: 466
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5d78d39ad980db60800000000000000
+      internalID: 7768860929090420062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_2
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 1034
+        width: 119
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d784bd05ed0a90a0800000000000000
+      internalID: -6874166603799033898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_3
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 869
+        width: 56
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aed3ab9f99093c30800000000000000
+      internalID: 4339510297063841448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_4
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 462
+        width: 219
+        height: 249
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d028de54427da8ba0800000000000000
+      internalID: -6085815395645816307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_5
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 686
+        width: 27
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce9e3813417bc8390800000000000000
+      internalID: -7814669956036695572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_6
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 706
+        width: 24
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8941b4f53932811b0800000000000000
+      internalID: -5685755413689330536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_7
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 205
+        width: 244
+        height: 602
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96de035e2df03b6e0800000000000000
+      internalID: -1823096025692181143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_8
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 539
+        width: 69
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0df641e017af3fdd0800000000000000
+      internalID: -2453342008512319536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_9
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 537
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fe9927dccad84970800000000000000
+      internalID: 8739475650230460149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_10
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 552
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3731c82d1ba818cc0800000000000000
+      internalID: -3710532121630338189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_11
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 546
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e377a0c7b7e9a92d0800000000000000
+      internalID: -3271127926132017346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_12
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 500
+        width: 7
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eeedf2c1ddde0240800000000000000
+      internalID: 4759985749166517989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_13
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 469
+        width: 15
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 061c04a1892b0ce90800000000000000
+      internalID: -7007404653843267232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_14
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 222
+        width: 102
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 233f04781bab0afe0800000000000000
+      internalID: -1179737830729911502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_15
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 237
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd5097df23cd88b90800000000000000
+      internalID: -7239294289439029797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_16
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 208
+        width: 18
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 231342198b7c2a4a0800000000000000
+      internalID: -6583480109739265742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_17
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 215
+        width: 29
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76a13467118d01e00800000000000000
+      internalID: 1013547485668514407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_18
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 169
+        width: 52
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 862578e50a37743a0800000000000000
+      internalID: -6681244389562953112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_19
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 196
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1120d84a0259330800000000000000
+      internalID: 3716912958576660921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_20
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 178
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 733e000adbaeb2ce0800000000000000
+      internalID: -1428790356605869257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_21
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 53
+        width: 218
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5c1be108eca231a0800000000000000
+      internalID: -6831207572303045539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_22
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 161
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b20286b00474ca560800000000000000
+      internalID: 7326309034219806763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_23
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 51
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45971959d43af3cc0800000000000000
+      internalID: -3729082412822333100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_clouds_24
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 4
+        width: 117
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2ee8a47572e61f80800000000000000
+      internalID: -8136066682701943249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      kc_planet_ember_clouds_0: -6681724757278885434
+      kc_planet_ember_clouds_1: 7768860929090420062
+      kc_planet_ember_clouds_10: -3710532121630338189
+      kc_planet_ember_clouds_11: -3271127926132017346
+      kc_planet_ember_clouds_12: 4759985749166517989
+      kc_planet_ember_clouds_13: -7007404653843267232
+      kc_planet_ember_clouds_14: -1179737830729911502
+      kc_planet_ember_clouds_15: -7239294289439029797
+      kc_planet_ember_clouds_16: -6583480109739265742
+      kc_planet_ember_clouds_17: 1013547485668514407
+      kc_planet_ember_clouds_18: -6681244389562953112
+      kc_planet_ember_clouds_19: 3716912958576660921
+      kc_planet_ember_clouds_2: -6874166603799033898
+      kc_planet_ember_clouds_20: -1428790356605869257
+      kc_planet_ember_clouds_21: -6831207572303045539
+      kc_planet_ember_clouds_22: 7326309034219806763
+      kc_planet_ember_clouds_23: -3729082412822333100
+      kc_planet_ember_clouds_24: -8136066682701943249
+      kc_planet_ember_clouds_3: 4339510297063841448
+      kc_planet_ember_clouds_4: -6085815395645816307
+      kc_planet_ember_clouds_5: -7814669956036695572
+      kc_planet_ember_clouds_6: -5685755413689330536
+      kc_planet_ember_clouds_7: -1823096025692181143
+      kc_planet_ember_clouds_8: -2453342008512319536
+      kc_planet_ember_clouds_9: 8739475650230460149
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
