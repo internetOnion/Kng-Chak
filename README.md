@@ -36,7 +36,7 @@ Everything we make lives in `Assets/_Game/`. Don't put files directly in `Assets
 | Folder            | What goes in it                                                             |
 | ----------------- | --------------------------------------------------------------------------- |
 | `Art/`            | Sprites, split into `Backgrounds`, `Planets`, `Rocks`, `Ships`, `UI`, `VFX` |
-| `Data/`           | Data assets (ScriptableObjects): `ArenaConfig`, `Rocks/`, `Waves/`          |
+| `Data/`           | Data assets: `ArenaConfig`, `Rocks/`, `Waves/`, the ship controls (`Ship`)  |
 | `Fonts/`          | Font files and TextMeshPro font assets                                      |
 | `Prefabs/`        | Every object in the game is a prefab (Planet, Ship, rocks, …)               |
 | `_Scenes/`        | `Arena` (the shared game scene) and `Sandbox/` (one test scene per person)  |
