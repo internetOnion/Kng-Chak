@@ -383,6 +383,36 @@ namespace KngChak.Tests
             CollectionAssert.AreEqual(heals, healed);
         }
 
+        [TestCase(false, false, BreakKind.Ram)]
+        [TestCase(true, false, BreakKind.PushBreak)]
+        [TestCase(false, true, BreakKind.DiveBreak)]
+        [TestCase(true, true, BreakKind.Perfect)]
+        public void Late_hit_after_the_burst_keeps_the_kind_the_spear_came_out_for(bool primed, bool diving, BreakKind expected)
+        {
+            StartBoost(!diving); // an earlier burst of the other sort must not leak into this one
+            SetShip(nameof(ShipController.IsBoosting), false);
+            _ram.TickSpear(0.1f);
+            StartBoost(diving);
+            SetShip(nameof(ShipController.IsBoosting), false); // the burst is over, the spear is still out
+            _ram.TickSpear(0.55f);
+            Assert.IsTrue(_ram.IsSpearOut);
+            var rock = MakeRock(new Vector2(0f, 1f));
+            if (primed) rock.Prime();
+            var kinds = new List<BreakKind>();
+            System.Action<BreakKind, RockTypeDefinition, Vector2> onBroken = (k, _, _) => kinds.Add(k);
+            GameEvents.OnRockBroken += onBroken;
+            try
+            {
+                _ram.Ram(rock);
+            }
+            finally
+            {
+                GameEvents.OnRockBroken -= onBroken;
+            }
+
+            CollectionAssert.AreEqual(new[] { expected }, kinds);
+        }
+
         [TestCase(BreakKind.Ram, 1, 0)]
         [TestCase(BreakKind.PushBreak, 3, 3)]
         [TestCase(BreakKind.DiveBreak, 3, 2)]
