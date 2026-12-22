@@ -4,6 +4,7 @@ Agreed 2026-10-24. Reference for drawing assets and building the arena in Unity.
 
 ## Style: flat vector + glow
 - Flat shapes with 2–3 tones of cel shading: base, shadow and an optional highlight. No outlines and no gradients on solid objects.
+- **The ship is the exception:** it's a 3D dragon with scales, leather wings and real shading, so it can roll in a dash. Its flame stays flat cel fire. See [Docs/ship/dragon](ship/dragon/README.md).
 - Light comes from the **top left** on every object, so shadows sit bottom right.
 - **Glow means "this matters".** Only energy glows: the flame, heat stripes, primed rocks, the orbit band, PERFECT and combo callouts. Rocks, the hull and the planet never glow on their own.
 - Readability beats detail. Every rock type must be recognisable by **shape alone** (colour-blind safe) at phone size, about 15–40 px on screen.
@@ -12,7 +13,8 @@ Agreed 2026-10-24. Reference for drawing assets and building the arena in Unity.
 ## Who makes what
 | Source | Assets |
 |---|---|
-| You (vector tool: Figma, Affinity or Inkscape) | Rocket parts, rocks, planet surfaces, upgrade icons, logo |
+| You (vector tool: Figma, Affinity or Inkscape) | Rocks, planet surfaces, upgrade icons, logo |
+| Blender | The dragon ship: model, rig and animation |
 | Packs (CC0 or bought, e.g. Kenney) | Particle textures, SFX, star and nebula backdrops if they fit the style |
 | Shaders and particles in Unity | Flame, orbit band, edge ripple, atmosphere rim, sparks, debris, impact rings |
 | Code | Fuel arc, threat ring, chevron, radar |
@@ -40,10 +42,10 @@ Anything whose colour changes in play is drawn **white or greyscale** and tinted
 
 ## Scale and export
 - 1 Unity unit = 1 prototype unit. Planet radius 10, orbit band up to 4.5 above the surface (radius 14.5), arena edge at radius 66.
-- Camera: the game is **landscape**. `camView` is the distance from screen centre to the nearer (top/bottom) edge. **`camView` is 35**: a 1080 px tall phone shows about 15.4 px per unit, so the ship (~3 units) is ~46 px.
+- Camera: the game is **landscape**. `camView` is the distance from screen centre to the nearer (top/bottom) edge. **`camView` is 35**: a 1080 px tall phone shows about 15.4 px per unit, so the dragon ship (~4 units long, 4.4 across the open wings) is ~60 px long.
 - Export at **32 pixels per unit** (planets at 64). Rock `Size` is a radius, so a rock of size 1.4 is 2.8 units, about 90 px across in the PNG, and the planet is 1280 px.
 - Keep vector source files; export PNG with transparent edges and 2 px of padding.
-- Names: `kc_<group>_<name>_<variant>.png`, e.g. `kc_rock_iron_a.png`, `kc_ship_nose_hard.png`, `kc_planet_ember_surface.png`.
+- Names: `kc_<group>_<name>_<variant>.png`, e.g. `kc_rock_iron_a.png`, `kc_planet_ember_surface.png`.
 - In Unity: one Sprite Atlas per group (Gameplay, VFX, UI) and ASTC compression for mobile.
 
 ## Map: code plus data
@@ -58,7 +60,7 @@ Anything whose colour changes in play is drawn **white or greyscale** and tinted
 | ArenaFX | Orbit band, edge arc |
 | Planet | Spinning surface in a circle mask, shadow overlay, atmosphere rim |
 | Rocks | Rocks, debris |
-| Ship | Rocket parts |
+| Ship | Dragon ship |
 | VFX | Flame, sparks, impacts, shield |
 | WorldUI | Fuel arc, threat ring, chevron |
 | (UI canvas) | HUD, radar, cards, menus |
@@ -66,10 +68,10 @@ Anything whose colour changes in play is drawn **white or greyscale** and tinted
 ## Asset checklist in production order
 **Phase 0: greybox.** Placeholder circle, triangle and ring sprites. Arena scene, data assets, phone zoom check.
 
-**Phase 1: style tile.** One mock at real phone size: the Ember planet, the rocket in its soft and hard states, all 5 rock types and the flame. Check it on a phone before making the rest. See [Docs/style-tile](style-tile/README.md).
+**Phase 1: style tile.** One mock at real phone size: the Ember planet, the ship, all 5 rock types and the flame. Check it on a phone before making the rest. See [Docs/style-tile](style-tile/README.md).
 
 **Phase 2: Ember gameplay**
-- [ ] Rocket: helmet nose (soft), halberd nose (hard), body, engine grille, fins, stripe mask (greyscale)
+- [ ] Dragon ship: body, head, horns, wings, spine fins, cruise and dash roll animation, baked textures, a cue for when the spear is out
 - [ ] Rocks: shard, rock, comet (+ tail), iron, cluster, 2–3 shape variants each, a prime mask, 3–4 debris chunks
 - [ ] Ember planet: surface texture, shadow overlay
 - [ ] Backdrop: Ember nebula, 2 star layers
