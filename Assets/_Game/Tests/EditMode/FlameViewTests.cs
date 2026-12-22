@@ -54,9 +54,10 @@ namespace KngChak.Tests
         [TestCase(0.1f, false)]
         [TestCase(1f, false)]
         [TestCase(1f, true)]
-        public void Fan_covers_exactly_the_area_that_pushes(float throttle, bool boosting)
+        [TestCase(0f, false, true)]
+        public void Fan_covers_exactly_the_area_that_pushes(float throttle, bool boosting, bool inOrbit = false)
         {
-            SetShip(throttle, boosting);
+            SetShip(throttle, boosting, inOrbit);
             _view.Refresh();
 
             Transform fan = Fan.transform;
@@ -73,7 +74,7 @@ namespace KngChak.Tests
             }
 
             // the two sides sit on the cone's limits
-            Vector2 tail = -_ship.Facing;
+            Vector2 tail = inOrbit ? ship.normalized : -_ship.Facing; // in orbit: away from the planet at (0,0)
             foreach (int i in new[] { 1, vertices.Length - 1 })
             {
                 Vector2 side = (Vector2)fan.TransformPoint(vertices[i]) - ship;
@@ -84,15 +85,17 @@ namespace KngChak.Tests
         [TestCase(0.1f, false)]
         [TestCase(1f, false)]
         [TestCase(1f, true)]
-        public void Jet_tip_ends_at_the_reach(float throttle, bool boosting)
+        [TestCase(0f, false, true)]
+        public void Jet_tip_ends_at_the_reach(float throttle, bool boosting, bool inOrbit = false)
         {
-            SetShip(throttle, boosting);
+            SetShip(throttle, boosting, inOrbit);
             _view.Refresh();
 
             // the middle of the sprite's bottom edge, so a pivot that isn't centred fails too
             Bounds sprite = Jet.sprite.bounds;
             Vector2 tip = Jet.transform.TransformPoint(new Vector3(sprite.center.x, sprite.min.y, 0f));
-            Vector2 expected = (Vector2)_ship.transform.position - _ship.Facing * _flame.Reach;
+            Vector2 ship = _ship.transform.position;
+            Vector2 expected = ship + (inOrbit ? ship.normalized : -_ship.Facing) * _flame.Reach;
             Assert.That(Vector2.Distance(tip, expected), Is.LessThan(0.01f));
         }
 
@@ -112,10 +115,11 @@ namespace KngChak.Tests
         private SpriteRenderer Jet => _go.transform.Find("Flame/Jet").GetComponent<SpriteRenderer>();
         private MeshFilter Fan => _go.transform.Find("Flame/PushArea").GetComponent<MeshFilter>();
 
-        private void SetShip(float throttle, bool boosting)
+        private void SetShip(float throttle, bool boosting, bool inOrbit = false)
         {
             SetPrivate("_throttle", throttle);
             SetPrivate("<IsBoosting>k__BackingField", boosting);
+            SetPrivate("<IsInOrbit>k__BackingField", inOrbit);
         }
 
         private void SetPrivate(string name, object value)

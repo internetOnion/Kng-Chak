@@ -291,8 +291,7 @@ namespace KngChak.Ship
         // One frame of circling the planet: eases onto the track and up (or down) to orbit speed.
         private void FollowOrbit(float dt)
         {
-            // the orbit carries the ship, so the engine and its flame are off
-            // shortcut: the flame that fans outward in orbit comes with the orbit flare (#65)
+            // the orbit carries the ship, so the engine is off; FlamePush fans the flame outward instead
             Throttle = 0f;
 
             Vector2 pos = transform.position;

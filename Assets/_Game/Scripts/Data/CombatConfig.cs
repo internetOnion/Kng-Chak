@@ -40,6 +40,11 @@ namespace KngChak.Data
         [field: SerializeField] public float FlamePushSpeed { get; private set; } = 12f;    // speed a rock with PushMass 1 is pushed away at
         [field: SerializeField] public float PrimeDuration { get; private set; } = 6f;      // seconds a rock stays primed after the flame last touched it
 
+        [Header("Orbit flare")]
+        [field: SerializeField] public float FlareConeDeg { get; private set; } = 100f;     // full width of the fan that opens away from the planet while in orbit
+        [field: SerializeField] public float FlareReach { get; private set; } = 8f;         // how far the fan reaches from the ship
+        [field: SerializeField] public float FlareHangTime { get; private set; } = 2f;      // seconds a rock hangs still after the fan last touched it; keep it well under one lap (about 4.4 s), or circling holds rocks up forever
+
         /// <summary>Score for breaking a rock this way.</summary>
         public int ScoreFor(BreakKind kind) => kind switch
         {

@@ -9,6 +9,8 @@ namespace KngChak.Combat
     /// <summary>
     /// Lives on the Ship. While the engine burns, the flame behind the ship pushes rocks
     /// in its cone away from the ship and primes them. Its reach grows with throttle.
+    /// In orbit it becomes the orbit flare: a wide fan away from the planet that primes rocks
+    /// and makes them hang still instead of pushing them.
     /// </summary>
     [RequireComponent(typeof(ShipController))]
     public class FlamePush : MonoBehaviour
@@ -24,13 +26,13 @@ namespace KngChak.Combat
             _ship = GetComponent<ShipController>();
         }
 
-        /// <summary>True while the flame is lit: thrusting or boosting.</summary>
+        /// <summary>True while the flame is lit: thrusting, boosting or in orbit.</summary>
         public bool IsOn
         {
             get
             {
                 FindShip();
-                return _ship.IsBoosting || _ship.Throttle > 0f;
+                return _ship.IsInOrbit || _ship.IsBoosting || _ship.Throttle > 0f;
             }
         }
 
@@ -44,15 +46,34 @@ namespace KngChak.Combat
             }
         }
 
-        /// <summary>Full width of the push cone behind the ship, in degrees.</summary>
-        public float ConeDeg => _config.FlameConeDeg;
+        /// <summary>Which way the flame points, length 1: out of the tail, or away from the planet in orbit.</summary>
+        public Vector2 Direction
+        {
+            get
+            {
+                FindShip();
+                // the planet sits at (0,0)
+                return _ship.IsInOrbit ? ((Vector2)transform.position).normalized : -_ship.Facing;
+            }
+        }
 
-        /// <summary>How far the flame reaches behind the ship, in world units.</summary>
+        /// <summary>Full width of the flame's cone, in degrees.</summary>
+        public float ConeDeg
+        {
+            get
+            {
+                FindShip();
+                return _ship.IsInOrbit ? _config.FlareConeDeg : _config.FlameConeDeg;
+            }
+        }
+
+        /// <summary>How far the flame reaches from the ship, in world units.</summary>
         public float Reach
         {
             get
             {
                 FindShip();
+                if (_ship.IsInOrbit) return _config.FlareReach;
                 if (_ship.IsBoosting) return _config.FlameBoostReach;
 
                 // throttle 0 = shortest reach, throttle 1 = longest reach
@@ -79,6 +100,7 @@ namespace KngChak.Combat
         /// <summary>
         /// Pushes <paramref name="rock"/> for <paramref name="dt"/> seconds if it is in the flame,
         /// and primes it, or restarts its prime timer. Heavier rocks (lower PushMass) move less.
+        /// The orbit flare makes the rock hang still instead of pushing it.
         /// </summary>
         public void Push(Rock rock, float dt)
         {
@@ -86,6 +108,17 @@ namespace KngChak.Combat
             if (!IsOn) return;
             if (!InFlame(rock.transform.position)) return;
 
+            if (_ship.IsInOrbit) rock.Hang(_config.FlareHangTime);
+            else MoveAway(rock, dt);
+
+            // every push restarts the prime timer; the glow turns itself off when the prime wears off
+            rock.Prime(_config.PrimeDuration);
+            if (!rock.TryGetComponent(out PrimeGlow glow)) glow = rock.gameObject.AddComponent<PrimeGlow>();
+            glow.enabled = true;
+        }
+
+        private void MoveAway(Rock rock, float dt)
+        {
             // direction: straight away from the ship, length 1
             Vector2 shipToRock = rock.transform.position - transform.position;
             Vector2 away = shipToRock.normalized;
@@ -96,14 +129,9 @@ namespace KngChak.Combat
             float distance = _config.FlamePushSpeed * pushMass * dt;
 
             rock.transform.position += (Vector3)(away * distance);
-
-            // every push restarts the prime timer; the glow turns itself off when the prime wears off
-            rock.Prime(_config.PrimeDuration);
-            if (!rock.TryGetComponent(out PrimeGlow glow)) glow = rock.gameObject.AddComponent<PrimeGlow>();
-            glow.enabled = true;
         }
 
-        /// <summary>True when <paramref name="point"/> is within reach and inside the cone behind the ship.</summary>
+        /// <summary>True when <paramref name="point"/> is within reach and inside the flame's cone.</summary>
         public bool InFlame(Vector2 point)
         {
             FindShip();
@@ -113,9 +141,8 @@ namespace KngChak.Combat
             float distance = shipToPoint.magnitude;
             if (distance > Reach) return false;
 
-            // inside the cone? The flame points out of the tail, the opposite of where the nose faces
-            Vector2 tail = -_ship.Facing;
-            float angle = Vector2.Angle(tail, shipToPoint);
+            // inside the cone?
+            float angle = Vector2.Angle(Direction, shipToPoint);
             float halfCone = ConeDeg / 2f;
             return angle <= halfCone;
         }
