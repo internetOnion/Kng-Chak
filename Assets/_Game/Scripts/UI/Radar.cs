@@ -13,7 +13,7 @@ namespace KngChak.UI
     /// the planet, a dot per rock in its type's colour, the ship, and the camera's view rectangle.
     /// The rock that will hit soonest pulses. Reads RockSpawner.ActiveRocks and SoonestImpact every frame.
     /// Hidden on the title screen, like the HUD.
-    /// Builds its own canvas from code; the radar frame art comes with #94.
+    /// Builds its own canvas from code, with the frame from UiArt.
     /// </summary>
     public class Radar : MonoBehaviour
     {
@@ -177,13 +177,23 @@ namespace KngChak.UI
             prt.sizeDelta = Vector2.one * _diameter;
             panel.gameObject.AddComponent<Mask>().showMaskGraphic = true;
 
+            // the frame lies over the panel's edge, outside its Mask
+            Sprite frame = UiArt.Current.RadarFrame;
+            if (frame != null)
+            {
+                var f = UiBuild.Sprite((RectTransform)canvasGo.transform, "Frame", frame).rectTransform;
+                f.anchorMin = f.anchorMax = new Vector2(1f, 1f);
+                f.anchoredPosition = new Vector2(-_margin - RadiusPx, -_margin - RadiusPx);
+                f.sizeDelta *= _diameter / 300f;   // drawn for a 300 px radar
+            }
+
             _content = new GameObject("Content", typeof(RectTransform)).GetComponent<RectTransform>();
             _content.SetParent(prt, false);
             _content.anchorMin = _content.anchorMax = new Vector2(0.5f, 0.5f);
             _content.sizeDelta = Vector2.zero;
 
             // arena edge
-            var edge = MakeImage(_content, "ArenaEdge", UiShapes.Ring, _edge);
+            var edge = MakeImage(_content, "ArenaEdge", UiShapes.ThinRing, _edge);
             float edgeD = 2f * (_arena != null ? _arena.ArenaRadius : 66f) / WorldRange * RadiusPx;
             edge.rectTransform.sizeDelta = Vector2.one * edgeD;
 

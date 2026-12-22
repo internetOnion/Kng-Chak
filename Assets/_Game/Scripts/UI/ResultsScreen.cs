@@ -109,7 +109,7 @@ namespace KngChak.UI
             _perfectText = Line(root, "Perfect", 0.42f, 44, UiBuild.Muted);
             _unlockText = Line(root, "Unlocked", 0.33f, 44, UiBuild.Atmos);
 
-            var again = UiBuild.Button(root, "PlayAgain", "PLAY AGAIN", _uiFont, 52, () => { if (_flow != null) _flow.Play(); });
+            var again = UiBuild.Button(root, "PlayAgain", "PLAY AGAIN", _uiFont, 52, () => { if (_flow != null) _flow.Play(); }, main: true);
             var a = UiBuild.Place((RectTransform)again.transform, new Vector2(0.5f, 0.15f), new Vector2(440f, 120f));
             a.anchoredPosition = new Vector2(-250f, 0f);
             var title = UiBuild.Button(root, "Title", "TITLE", _uiFont, 52, () => { if (_flow != null) _flow.ToTitle(); });

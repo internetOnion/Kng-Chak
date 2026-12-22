@@ -18,7 +18,7 @@ All in `sprites/`, at twice the UI size: 2 px = 1 unit of the 1920 x 1080 canvas
 | Sprite | Use |
 |---|---|
 | `kc_ui_logo_eye`, `_blade`, `_fire`, `_name` | The logo in layers, back to front. Spin the blade; it turns round its own middle |
-| `kc_ui_button`, `kc_ui_button_main` | Every button, and the orange one for Play. Image Type **Sliced**, border 80 px on all sides, smallest size 96 x 96 |
+| `kc_ui_button`, `kc_ui_button_main` | Every button, and the orange one for each screen's main action (Play, Resume, Play again). Image Type **Sliced**, border 80 px on all sides, smallest size 96 x 96 |
 | `kc_ui_play`, `kc_ui_settings` | The icons for the Play and Settings buttons, in place of the words. They go in the middle of a `kc_ui_button_main` and a `kc_ui_button` |
 | `kc_ui_plus`, `kc_ui_minus` | The volume steps in Settings, in place of the typed + and −, which sit too low |
 | `kc_ui_pause`, `kc_ui_pause_pressed` | The pause button |
@@ -34,14 +34,16 @@ All in `sprites/`, at twice the UI size: 2 px = 1 unit of the 1920 x 1080 canvas
 - **Logo:** the middle of the blade. On the title screen that is 448 from the left and 204 from the top.
 - **HP bar:** the top left of the fill.
 - **Pause:** the top left of the button.
-- **Play, Settings, plus and minus icons:** the middle of their button.
+- **Play, Settings, plus and minus icons:** the middle of their button, with Play 3 units to the right so it looks centred.
 - **Radar:** the middle of the radar.
 
-## Small changes to make in the code
-- **Healthy HP colour:** `#5cb85a` instead of `#3f7d4a`. The old green is hard to see on the dark bar.
-- **HP numbers:** move the HP and shield numbers 12 to 20 units right, to clear the frame.
-- **Title buttons:** Play is 300 x 130 with the play icon. Settings is 120 x 120 with the gear, the same size as the pause button.
-- **Logo:** the four layers replace the "KNG CHAK" text.
+## In the game
+![The title, game, pause and settings screens in Unity](preview_in_unity.png)
+
+- The game's copies are in `Assets/_Game/Art/UI`. The asset `Assets/_Game/Resources/UiArt` lists them, and every screen takes its art from there. To swap a sprite, change it in `UiArt`.
+- The four logo sprites are imported uncompressed: compression draws faint lines around them.
+- If a sprite is missing, that screen falls back to its flat shapes and words.
+- The app icon isn't set in the Player Settings yet.
 
 ## Good to know
 - The light on the scales is painted in from the top left, so the shadows turn with the blade. Fast spins hide it.

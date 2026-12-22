@@ -7,7 +7,7 @@ namespace KngChak.UI
 {
     /// <summary>
     /// Small helpers for screens that build their uGUI from code (title, results).
-    /// Placeholder look until the final UI art (#94): flat dark panels and ice-white text.
+    /// Takes its sprites from UiArt (#94), and falls back to flat dark panels and ice-white text without them.
     /// </summary>
     public static class UiBuild
     {
@@ -82,10 +82,35 @@ namespace KngChak.UI
             return t;
         }
 
-        /// <summary>A flat button with a centred label. Its Image is the button's graphic.</summary>
-        public static Button Button(RectTransform parent, string name, string label, Font font, int size, UnityEngine.Events.UnityAction onClick)
+        /// <summary>An image at its sprite's own size, moved from the middle of its parent. It never takes taps.</summary>
+        public static Image Sprite(RectTransform parent, string name, Sprite sprite, Vector2 offset = default)
         {
-            var image = Image(parent, name, Panel);
+            var image = Image(parent, name, Color.white);
+            image.sprite = sprite;
+            image.raycastTarget = false;
+            image.SetNativeSize();
+            Place(image.rectTransform, new Vector2(0.5f, 0.5f), image.rectTransform.sizeDelta).anchoredPosition = offset;
+            return image;
+        }
+
+        /// <summary>A button with an icon in the middle, or <paramref name="label"/> when there is no icon art.</summary>
+        public static Button IconButton(RectTransform parent, string name, Sprite icon, string label, Font font, int size, UnityEngine.Events.UnityAction onClick, bool main = false)
+        {
+            var button = Button(parent, name, icon != null ? null : label, font, size, onClick, main);
+            if (icon != null) Sprite((RectTransform)button.transform, "Icon", icon);
+            return button;
+        }
+
+        /// <summary>A button with a centred label. Its Image is the button's graphic. <paramref name="main"/> = the orange one, for the screen's main action.</summary>
+        public static Button Button(RectTransform parent, string name, string label, Font font, int size, UnityEngine.Events.UnityAction onClick, bool main = false)
+        {
+            Sprite frame = main ? UiArt.Current.ButtonMain : UiArt.Current.Button;
+            var image = Image(parent, name, frame != null ? Color.white : Panel);
+            if (frame != null)
+            {
+                image.sprite = frame;
+                image.type = UnityEngine.UI.Image.Type.Sliced;
+            }
             var button = image.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
             var colors = button.colors;

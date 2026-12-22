@@ -13,7 +13,7 @@ namespace KngChak.UI
         public const int LowHP = 30;          // at or below this the bar turns ember red
         public const float FlashTime = 0.15f; // a hit flashes the fill white this long
 
-        public static readonly Color Healthy = new Color32(0x3f, 0x7d, 0x4a, 0xff); // Ember land
+        public static readonly Color Healthy = new Color32(0x5c, 0xb8, 0x5a, 0xff); // Ember land, brighter to read on the dark bar
         public static readonly Color Low = new Color32(0xff, 0x5a, 0x1f, 0xff);     // heat soft
         public static readonly Color Shield = new Color32(0x4f, 0xd8, 0xe8, 0xff);  // atmosphere
         public static readonly Color Track = new Color(1f, 1f, 1f, 0.15f);
