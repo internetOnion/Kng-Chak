@@ -27,6 +27,7 @@ namespace KngChak.Data
         [field: SerializeField] public int DiveBreakHeal { get; private set; } = 2;         // planet heal in percent
         // shortcut: PERFECT heal comes straight from here; read it from the run values once #76 lands (Firebreak adds 2%)
         [field: SerializeField] public int PerfectHeal { get; private set; } = 6;           // planet heal in percent
+        [field: SerializeField] public float ComboWindow { get; private set; } = 6f;        // seconds without a combo break until the combo chain resets
 
         [Header("Clang")]
         [field: SerializeField] public float ClangBumpStrength { get; private set; } = 20f; // speed the ship bounces off an unprimed iron at (harder than a plain bump)

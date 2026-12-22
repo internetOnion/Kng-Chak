@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 1420426484590844283}
   - component: {fileID: 7311904286350184417}
   - component: {fileID: 3846120957731264458}
+  - component: {fileID: 6402518837190264731}
   m_Layer: 0
   m_Name: Ship
   m_TagString: Untagged
@@ -235,3 +236,16 @@ MonoBehaviour:
   _boost: {r: 1, g: 0.8784314, b: 0.5411765, a: 1}
   _jetAlpha: 0.9
   _fanAlpha: 0.25
+--- !u!114 &6402518837190264731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067227781233124634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07353f793e9f45fda17772350d2d50ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.Combat.ComboChain
+  _config: {fileID: 11400000, guid: 143aed6a689f8408baed8e896335bc07, type: 2}
