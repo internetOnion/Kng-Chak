@@ -15,6 +15,7 @@ MonoBehaviour:
   <DisplayName>k__BackingField: Comet
   <Size>k__BackingField: 1.1
   <FallSpeed>k__BackingField: 7.5
+  <PrimedSpeedFactor>k__BackingField: 0.5
   <DamagePercent>k__BackingField: 8
   <Score>k__BackingField: 150
   <PushMass>k__BackingField: 0.8

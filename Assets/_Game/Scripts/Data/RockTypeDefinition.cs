@@ -8,6 +8,7 @@ namespace KngChak.Data
         [field: SerializeField] public string DisplayName { get; private set; }
         [field: SerializeField] public float Size { get; private set; }   // radius in world units (the prototype's "size")
         [field: SerializeField] public float FallSpeed { get; private set; }
+        [field: SerializeField, Range(0f, 1f)] public float PrimedSpeedFactor { get; private set; } = 1f;   // fall speed while primed, as a share of FallSpeed (1: no slowdown)
         [field: SerializeField] public int DamagePercent { get; private set; }
         [field: SerializeField] public int Score { get; private set; }
         [field: SerializeField] public float PushMass { get; private set; }
