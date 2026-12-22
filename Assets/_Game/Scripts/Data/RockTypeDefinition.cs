@@ -23,5 +23,19 @@ namespace KngChak.Data
         [field: SerializeField, Min(0f)] public float SplitSpeed { get; private set; }      // how fast the pieces fly apart at first
         [field: SerializeField, Min(0f)] public float SplitTime { get; private set; }       // seconds until they only fall
         [field: SerializeField, Min(0f)] public float SplitSafeTime { get; private set; }   // seconds before the ship can touch them
+
+        [Header("Art")]
+        [field: SerializeField] public RockLook[] Looks { get; private set; }   // one per sprite in Sprites, in the same order
+        [field: SerializeField] public Sprite Tail { get; private set; }        // empty: no tail. Points up
+        [field: SerializeField] public Color TailTint { get; private set; } = Color.white;
+        [field: SerializeField] public float TailOffset { get; private set; }   // from the rock's centre to the middle of the tail, in units
+
+        /// <summary>The crack glow and break pieces that go with <paramref name="sprite"/>, or null when it has none.</summary>
+        public RockLook LookFor(Sprite sprite)
+        {
+            if (sprite == null || Sprites == null || Looks == null) return null;
+            int i = System.Array.IndexOf(Sprites, sprite);
+            return i >= 0 && i < Looks.Length ? Looks[i] : null;
+        }
     }
 }

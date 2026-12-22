@@ -22,4 +22,34 @@ MonoBehaviour:
   <Clangs>k__BackingField: 1
   <Tint>k__BackingField: {r: 0.3647059, g: 0.41960785, b: 0.49019608, a: 1}
   <Sprites>k__BackingField:
-  - {fileID: 21300000, guid: 9b8a9e1baedc4d82ba1841b56b081f07, type: 3}
+  - {fileID: 21300000, guid: 00551ef606525084ae61882a099a9490, type: 3}
+  - {fileID: 21300000, guid: 1b4e71c42f0650b2a744c1c263a8d6ff, type: 3}
+  - {fileID: 21300000, guid: 1a2f15325f3c50d9880a26425e8d5b40, type: 3}
+  <Looks>k__BackingField:
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 94ad72b5a7e7510faa796fcf46d91a7b, type: 3}
+    <Pieces>k__BackingField:
+    - {fileID: 21300000, guid: 04f20d4921e7566eac8b688da8faf91d, type: 3}
+    - {fileID: 21300000, guid: 859e8b45f2e159ecbf37a43b14904ed7, type: 3}
+    - {fileID: 21300000, guid: 7b6c8bf390575e4ebb15ccb09229d29f, type: 3}
+    <PieceOffsets>k__BackingField:
+    - {x: -0.734, y: 0.578}
+    - {x: 0.078, y: -0.656}
+    - {x: 0.578, y: 0.766}
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 85a6c3c1f64d5e6299293aeca7cba748, type: 3}
+    <Pieces>k__BackingField:
+    - {fileID: 21300000, guid: 2748a27c05465f6398092ff3fcd0abac, type: 3}
+    - {fileID: 21300000, guid: dbb6da6b1c5056209baa5b1c9b4d9f6d, type: 3}
+    - {fileID: 21300000, guid: 7b74043ddc755abcbfac4e3714df5b80, type: 3}
+    <PieceOffsets>k__BackingField:
+    - {x: -0.203, y: 0.188}
+    - {x: 0.062, y: -0.656}
+    - {x: 0.859, y: 0.0}
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 95487cd6611056debe245234820d8ff9, type: 3}
+    <Pieces>k__BackingField:
+    - {fileID: 21300000, guid: b717b78e07005a6ca154792328202118, type: 3}
+    - {fileID: 21300000, guid: dbf6461d4a395286afffbd11096785c8, type: 3}
+    - {fileID: 21300000, guid: 82a47e4b1a7c52719e842f746395bab6, type: 3}
+    <PieceOffsets>k__BackingField:
+    - {x: -0.859, y: 0.25}
+    - {x: 0.203, y: -0.766}
+    - {x: 0.625, y: 0.609}

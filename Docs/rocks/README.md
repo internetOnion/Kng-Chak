@@ -25,8 +25,12 @@ To see every variant normal, primed and broken, open `preview.html` in a browser
 - `sprites/kc_rock_comet_tail.png`: a separate sprite, so it can turn with the flight direction. It points up; tint it `#2a8fa0`.
 - `preview_*.png`: the rocks in game colours.
 
-## For the Unity step
-- There is no `RockType_Golden` yet (#52). The golden rock assumes `Size` 1.4 and tint `#ffc42e`. If the size changes, change it in `build_rocks.py` and export again.
-- Each canvas is 2 Ã— `Size` wide at 32 px per unit, because `Rock.cs` fits the sprite's width to the hit circle. Don't trim it.
+## In Unity
+![Every type in Unity: normal, primed gold, primed magenta, broken](preview_unity.png)
+
+- The sprites are in `Assets/_Game/Art/Rocks/`. Each `RockType_*` asset lists its 3 sprites in `Sprites`, and the prime mask and pieces for each one in `Looks`, in the same order.
+- `RockArt` on `Rock.prefab` adds the cracks, the comet's tail and the break pieces. `PrimeGlow` colours the cracks.
+- After exporting again, copy the PNGs over the ones in `Art/Rocks/` and update the piece offsets in `Looks` from `rocks_pieces.json`.
+- There is no `RockType_Golden` yet (#52), but its sprites are imported. They assume `Size` 1.4 and tint `#ffc42e`. If the size changes, change it in `build_rocks.py` and export again.
+- Each canvas is 2 × `Size` wide at 32 px per unit, because `Rock.cs` fits the sprite's width to the hit circle. Don't trim it.
 - The light is baked from the top left, so the rocks shouldn't spin. Pieces can.
-- `Rock.cs` picks a random sprite, so the prime mask and the pieces have to follow the variant it picked.

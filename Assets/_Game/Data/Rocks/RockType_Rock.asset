@@ -21,4 +21,40 @@ MonoBehaviour:
   <NeedsPrime>k__BackingField: 0
   <Tint>k__BackingField: {r: 0.6901961, g: 0.5411765, b: 0.40784314, a: 1}
   <Sprites>k__BackingField:
-  - {fileID: 21300000, guid: 119831cd125b4a888378644a19c66b47, type: 3}
+  - {fileID: 21300000, guid: ff12582d013e54eda78590dd2fa6c429, type: 3}
+  - {fileID: 21300000, guid: 3b7bcf2fafe555f3afc788eb13540372, type: 3}
+  - {fileID: 21300000, guid: 1d925512b11f53c3ae7026808fdb6f8a, type: 3}
+  <Looks>k__BackingField:
+  - <Prime>k__BackingField: {fileID: 21300000, guid: db7871e0dd325bf493c515f6de409c6d, type: 3}
+    <Pieces>k__BackingField:
+    - {fileID: 21300000, guid: 5b15176568a65d15a38e807c8d4940af, type: 3}
+    - {fileID: 21300000, guid: abc012e0327c5365b66884344bff8598, type: 3}
+    - {fileID: 21300000, guid: 1ce8453d95735babae8c03ea69b744f6, type: 3}
+    - {fileID: 21300000, guid: e5632dca3e1b503baca284979e184e45, type: 3}
+    <PieceOffsets>k__BackingField:
+    - {x: -0.406, y: 0.562}
+    - {x: 0.531, y: 0.297}
+    - {x: -0.5, y: -0.453}
+    - {x: 0.672, y: -0.531}
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 4943ea07d481519c8eb06af77b2ffb68, type: 3}
+    <Pieces>k__BackingField:
+    - {fileID: 21300000, guid: f2237590c3295ee0ac1ef4995fed5eec, type: 3}
+    - {fileID: 21300000, guid: 4193d9987ce35f55987fefa8c43f0fc3, type: 3}
+    - {fileID: 21300000, guid: 09a1beb4be0a5e31907ca78502a24819, type: 3}
+    - {fileID: 21300000, guid: 41abcdf2d45251608f20b95f8bb22f7c, type: 3}
+    <PieceOffsets>k__BackingField:
+    - {x: -0.375, y: -0.109}
+    - {x: 0.0, y: 0.594}
+    - {x: -0.234, y: -0.594}
+    - {x: 0.688, y: -0.172}
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 3609f4f4811c5b508b0acb029d0336ae, type: 3}
+    <Pieces>k__BackingField:
+    - {fileID: 21300000, guid: 3ef0450b53e75ec39d2acec630c4f977, type: 3}
+    - {fileID: 21300000, guid: d9b4d11f4f76586b934ec4b0d827a09d, type: 3}
+    - {fileID: 21300000, guid: dfa1f57ad0c8582c8fb51a2f5383e622, type: 3}
+    - {fileID: 21300000, guid: d6ae5cc4169f58b1907e9d5723a5a9d5, type: 3}
+    <PieceOffsets>k__BackingField:
+    - {x: 0.516, y: 0.594}
+    - {x: -0.219, y: 0.594}
+    - {x: -0.359, y: -0.156}
+    - {x: 0.75, y: -0.391}

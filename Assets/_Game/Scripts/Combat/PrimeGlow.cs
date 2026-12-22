@@ -4,10 +4,10 @@ using UnityEngine;
 namespace KngChak.Combat
 {
     /// <summary>
-    /// Added to a rock when the flame primes it. Tints the rock's sprite gold shifting to magenta,
-    /// blinks when the prime is about to wear off, then puts the rock's own tint back.
+    /// Added to a rock when the flame primes it. Lights the rock's cracks gold shifting to magenta,
+    /// blinks when the prime is about to wear off, then turns them off.
+    /// A rock without crack art gets its whole sprite tinted instead.
     /// </summary>
-    // shortcut: tints the whole sprite as a placeholder; swap for the prime mask overlay when area 4's art lands
     public class PrimeGlow : MonoBehaviour
     {
         private static readonly Color Gold = new Color(1f, 0.78f, 0.2f);
@@ -18,12 +18,14 @@ namespace KngChak.Combat
 
         private Rock _rock;
         private SpriteRenderer _sr;
+        private RockArt _art;  // null: no crack art
         private Color _normal; // the rock's tint before the glow
 
         private void Awake()
         {
             _rock = GetComponent<Rock>();
             _sr = GetComponent<SpriteRenderer>();
+            _art = GetComponent<RockArt>();
             if (_sr != null) _normal = _sr.color;
         }
 
@@ -33,8 +35,15 @@ namespace KngChak.Combat
 
             float left = _rock.PrimeTimeLeft;
             bool blinkedOff = left < BlinkWindow && Mathf.Repeat(left, 2f * BlinkSeconds) < BlinkSeconds;
-            _sr.color = blinkedOff ? _normal : Color.Lerp(Gold, Magenta, Mathf.PingPong(Time.time / ShiftSeconds, 1f));
-            if (!_rock.IsPrimed) enabled = false; // left is 0 here, so the normal tint is already back
+            Color glow = Color.Lerp(Gold, Magenta, Mathf.PingPong(Time.time / ShiftSeconds, 1f));
+            SpriteRenderer cracks = _art != null ? _art.Cracks : null;
+            if (cracks != null)
+            {
+                cracks.enabled = !blinkedOff;
+                cracks.color = glow;
+            }
+            else _sr.color = blinkedOff ? _normal : glow;
+            if (!_rock.IsPrimed) enabled = false; // left is 0 here, so the glow is already off
         }
     }
 }

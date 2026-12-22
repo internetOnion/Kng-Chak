@@ -21,4 +21,37 @@ MonoBehaviour:
   <NeedsPrime>k__BackingField: 1
   <Tint>k__BackingField: {r: 0.7490196, g: 0.9647059, b: 1, a: 1}
   <Sprites>k__BackingField:
-  - {fileID: 21300000, guid: 879ca31de4224e7baef0f1a45ad819a7, type: 3}
+  - {fileID: 21300000, guid: a84d8a9ced635f72adf865dc2380f9b4, type: 3}
+  - {fileID: 21300000, guid: 4d743978c29b556e8519e4291948a3e3, type: 3}
+  - {fileID: 21300000, guid: e2b57bf68de55a75aecf28c1723128eb, type: 3}
+  <Looks>k__BackingField:
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 789c3997cc1d5b4ba3d6979b2e499949, type: 3}
+    <Pieces>k__BackingField:
+    - {fileID: 21300000, guid: 2936d193b90658cf92cb7e712bd7611f, type: 3}
+    - {fileID: 21300000, guid: 66f8d9f7b4025c35a773d25ff85315bc, type: 3}
+    - {fileID: 21300000, guid: 7be00d73500954ed8fd7db4d9e466962, type: 3}
+    <PieceOffsets>k__BackingField:
+    - {x: -0.125, y: 0.375}
+    - {x: 0.531, y: -0.031}
+    - {x: -0.188, y: -0.438}
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 9616564acb885c949a979a3429d7906f, type: 3}
+    <Pieces>k__BackingField:
+    - {fileID: 21300000, guid: a3eb6d3043d351b781191af402dfb300, type: 3}
+    - {fileID: 21300000, guid: 0d06fdbf8b9755a281dcf295db69eb35, type: 3}
+    - {fileID: 21300000, guid: a46226d5ea9055c48d2fff87ff8ed0ce, type: 3}
+    <PieceOffsets>k__BackingField:
+    - {x: -0.328, y: 0.109}
+    - {x: 0.578, y: 0.312}
+    - {x: 0.172, y: -0.5}
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 5a9d22508b4e542ba1fb5de9f01de131, type: 3}
+    <Pieces>k__BackingField:
+    - {fileID: 21300000, guid: 4c201a2f5c6c5b5d977b221c2bfbd802, type: 3}
+    - {fileID: 21300000, guid: 05de752e543d5f53bd4791af71dc1790, type: 3}
+    - {fileID: 21300000, guid: 9c90aab579005167922a5fa896c52f1a, type: 3}
+    <PieceOffsets>k__BackingField:
+    - {x: -0.359, y: 0.0}
+    - {x: 0.375, y: -0.375}
+    - {x: 0.359, y: 0.469}
+  <Tail>k__BackingField: {fileID: 21300000, guid: e681525ba17655d8a12161947ce2a1af, type: 3}
+  <TailTint>k__BackingField: {r: 0.16470589, g: 0.56078434, b: 0.627451, a: 1}
+  <TailOffset>k__BackingField: 2.31

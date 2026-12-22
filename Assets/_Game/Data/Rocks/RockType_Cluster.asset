@@ -21,9 +21,21 @@ MonoBehaviour:
   <NeedsPrime>k__BackingField: 0
   <Tint>k__BackingField: {r: 0.5411765, g: 0.3529412, b: 0.47843137, a: 1}
   <Sprites>k__BackingField:
-  - {fileID: 21300000, guid: 32901f2caa364295a08b7fb106fa942e, type: 3}
+  - {fileID: 21300000, guid: a2e12dae3e7e53fbb35dc92169cb06ec, type: 3}
+  - {fileID: 21300000, guid: 321c2c2bef05566bafd3aed92f26eb81, type: 3}
+  - {fileID: 21300000, guid: 5c8d60493cb254dfa56a7f5b939b28ac, type: 3}
   <SplitInto>k__BackingField: {fileID: 11400000, guid: 9d2c6627affe14574b727e0500795f58, type: 2}
   <SplitCount>k__BackingField: 3
   <SplitSpeed>k__BackingField: 12
   <SplitTime>k__BackingField: 0.6
   <SplitSafeTime>k__BackingField: 0.2
+  <Looks>k__BackingField:
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 650d35ba01465b6a98844e6cabfd66ad, type: 3}
+    <Pieces>k__BackingField: []
+    <PieceOffsets>k__BackingField: []
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 18c17de598525a61a3b0b0b77340dfcf, type: 3}
+    <Pieces>k__BackingField: []
+    <PieceOffsets>k__BackingField: []
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 9498ab3d3ec75e37bdff7fed34dbd05f, type: 3}
+    <Pieces>k__BackingField: []
+    <PieceOffsets>k__BackingField: []
