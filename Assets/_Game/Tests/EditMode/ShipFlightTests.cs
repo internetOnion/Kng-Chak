@@ -156,6 +156,7 @@ namespace KngChak.Tests
         [TestCase(-1f, OrbitTrack)]   // straight at it
         public void Boosting_never_crosses_a_limit(float outward, float limit)
         {
+            SetField(_ship, "_slingshotCooldownLeft", float.MaxValue); // plain boosts only: a slingshot would launch it back out of the orbit band
             Vector2 want = new Vector2(0.3f, outward).normalized; // a little off straight, so it also slides
             bool reached = false;
             for (int i = 0; i < 60 * 5; i++)
