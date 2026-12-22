@@ -32,6 +32,7 @@ namespace KngChak.Data
         [field: SerializeField] public float FuelMax { get; private set; } = 100f;
         [field: SerializeField] public float BoostCost { get; private set; } = 30f;   // one "segment": the fuel one boost burst uses
         [field: SerializeField] public float FuelRegen { get; private set; } = 7f;    // fuel per second, refilled while not boosting
+        [field: SerializeField] public float PrimedBreakFuel { get; private set; } = 30f; // fuel given back for breaking a primed rock: one boost's worth
 
         [Header("Orbit")]
         [field: SerializeField] public float OrbitSpeed { get; private set; } = 18f;          // speed along the track; reached at ThrustAccel

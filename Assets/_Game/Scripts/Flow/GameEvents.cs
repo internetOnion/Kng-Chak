@@ -15,7 +15,7 @@ namespace KngChak.Flow
         /// Fired once when the player breaks a rock.
         /// Parameters: how it was broken, the rock's type, and where it broke (world position).
         /// Producers: Rock
-        /// Consumers: WaveManager, HUD, Audio, Haptics, BreakCallouts
+        /// Consumers: WaveManager, HUD, Audio, Haptics, BreakCallouts, ShipController (fuel back)
         /// </summary>
         public static event Action<BreakKind, RockTypeDefinition, Vector2> OnRockBroken;
         public static void RockBroken(BreakKind kind, RockTypeDefinition rockType, Vector2 position) => OnRockBroken?.Invoke(kind, rockType, position);

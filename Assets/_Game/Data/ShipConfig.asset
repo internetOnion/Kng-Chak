@@ -26,6 +26,7 @@ MonoBehaviour:
   <FuelMax>k__BackingField: 100
   <BoostCost>k__BackingField: 30
   <FuelRegen>k__BackingField: 7
+  <PrimedBreakFuel>k__BackingField: 30
   <OrbitSpeed>k__BackingField: 18
   <OrbitSettle>k__BackingField: 3.5
   <OrbitExitConeDeg>k__BackingField: 72

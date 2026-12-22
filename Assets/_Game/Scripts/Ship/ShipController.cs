@@ -139,12 +139,14 @@ namespace KngChak.Ship
         {
             EnhancedTouchSupport.Enable();
             GameEvents.OnRunStarted += ResetForRun;
+            GameEvents.OnRockBroken += RefuelOnPrimedBreak;
         }
 
         private void OnDisable()
         {
             EnhancedTouchSupport.Disable();
             GameEvents.OnRunStarted -= ResetForRun;
+            GameEvents.OnRockBroken -= RefuelOnPrimedBreak;
         }
 
         private void Update()
@@ -373,6 +375,14 @@ namespace KngChak.Ship
         {
             _stunTimeLeft = Mathf.Max(_stunTimeLeft, seconds);
             if (IsStunned && _sprite != null) _sprite.color = StunGrey;
+        }
+
+        // Breaking a primed rock gives fuel back, never past a full tank. Plain rams and dive breaks give nothing,
+        // so boosting without combos still runs the tank down. Called on GameEvents.RockBroken.
+        private void RefuelOnPrimedBreak(BreakKind kind, RockTypeDefinition rockType, Vector2 position)
+        {
+            if (kind != BreakKind.PushBreak && kind != BreakKind.Perfect) return;
+            Fuel = Mathf.Min(MaxFuel, Fuel + _config.PrimedBreakFuel);
         }
 
         // A new run: back to the start spot, full tank, standing still. Called on GameEvents.RunStarted.

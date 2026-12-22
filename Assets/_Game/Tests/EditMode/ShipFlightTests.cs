@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using KngChak.Data;
+using KngChak.Flow;
 using KngChak.Ship;
 using NUnit.Framework;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace KngChak.Tests
         private const float FuelMax = 100f;
         private const float BoostCost = 30f;
         private const float FuelRegen = 7f;
+        private const float PrimedBreakFuel = 25f; // not the boost cost, so mixing the two up fails
         private const float ArenaRadius = 66f;
         private const float OrbitTrack = 12.6f; // planet 10 + track 2.6
 
@@ -30,6 +32,7 @@ namespace KngChak.Tests
             SetField(config, "<FuelMax>k__BackingField", FuelMax);
             SetField(config, "<BoostCost>k__BackingField", BoostCost);
             SetField(config, "<FuelRegen>k__BackingField", FuelRegen);
+            SetField(config, "<PrimedBreakFuel>k__BackingField", PrimedBreakFuel);
             SetField(config, "<BoostDuration>k__BackingField", 0.45f);
             SetField(config, "<Drag>k__BackingField", 0f); // a coasting ship keeps its speed, so slides are easy to check
 
@@ -44,11 +47,13 @@ namespace KngChak.Tests
             SetField(_ship, "_arena", arena);
             _ship.transform.position = new Vector2(0f, 30f); // clear of both limits
             SetShip(nameof(ShipController.Fuel), FuelMax);
+            CallShip("OnEnable"); // doesn't run by itself in edit-mode tests
         }
 
         [TearDown]
         public void TearDown()
         {
+            CallShip("OnDisable");
             foreach (var o in _made) if (o != null) Object.DestroyImmediate(o);
             _made.Clear();
         }
@@ -112,6 +117,29 @@ namespace KngChak.Tests
                 Assert.That(_ship.Fuel, Is.InRange(0f, FuelMax), $"frame {i}");
             }
             Assert.Greater(bursts, 3, "never drained the tank");
+        }
+
+        [TestCase(BreakKind.PushBreak, PrimedBreakFuel)]
+        [TestCase(BreakKind.Perfect, PrimedBreakFuel)]
+        [TestCase(BreakKind.Ram, 0f)]
+        [TestCase(BreakKind.DiveBreak, 0f)]
+        public void Only_breaking_a_primed_rock_gives_fuel_back(BreakKind kind, float fuelBack)
+        {
+            SetShip(nameof(ShipController.Fuel), 40f);
+
+            GameEvents.RockBroken(kind, null, Vector2.zero);
+
+            Assert.AreEqual(40f + fuelBack, _ship.Fuel, 1e-3f);
+        }
+
+        [Test]
+        public void Fuel_back_stops_at_a_full_tank()
+        {
+            SetShip(nameof(ShipController.Fuel), FuelMax - 1f);
+
+            GameEvents.RockBroken(BreakKind.PushBreak, null, Vector2.zero);
+
+            Assert.AreEqual(FuelMax, _ship.Fuel);
         }
 
         // ── Arena limits ─────────────────────────────────────────────
@@ -183,6 +211,9 @@ namespace KngChak.Tests
         // one frame without steering
         private void Coast(bool boost = false, float dt = Dt) =>
             _ship.Step(false, Vector2.zero, 0f, boost, false, dt);
+
+        private void CallShip(string method) =>
+            typeof(ShipController).GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_ship, null);
 
         // these have private setters
         private void SetShip(string property, object value) =>
