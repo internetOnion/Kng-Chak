@@ -1,0 +1,26 @@
+{
+  "kc_inferno_plate_1": {
+    "x": -0.0625,
+    "y": 8.1953
+  },
+  "kc_inferno_plate_2": {
+    "x": -6.5859,
+    "y": 4.0
+  },
+  "kc_inferno_plate_3": {
+    "x": -6.5547,
+    "y": -3.9609
+  },
+  "kc_inferno_plate_4": {
+    "x": -0.0078,
+    "y": -8.1797
+  },
+  "kc_inferno_plate_5": {
+    "x": 6.6016,
+    "y": -3.8906
+  },
+  "kc_inferno_plate_6": {
+    "x": 6.5781,
+    "y": 3.9453
+  }
+}

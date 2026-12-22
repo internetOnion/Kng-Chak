@@ -1,0 +1,43 @@
+# Boss: the Inferno (#84)
+
+A giant burning meteor with a ring of six iron plates around an iron core.
+
+![The Inferno burning, one picture per phase](preview_burning.gif)
+
+![Armour, primed plates, burn-off, and the three core stages](preview_phases.png)
+
+In the game, at 1920 x 1080 (a mock-up made from the sprites, not a Unity screenshot):
+
+![The Inferno in a full game screen](preview_screen.png)
+
+## Which sprites each phase uses
+| Phase (#54) | Body | On top |
+|---|---|---|
+| 1. Armour | `kc_inferno_body_1` | `kc_inferno_plate_1` to `_6` |
+| 2. Burn-off, from 3 plates left | `kc_inferno_body_2`: wider cracks | the plates that are left |
+| 3. Core | `kc_inferno_body_3`: burst open | `kc_inferno_core_1`, then `_2` after the first PERFECT and `_3` after the second |
+
+## Layers, back to front
+| Sprite | Tint | Size |
+|---|---|---|
+| `kc_inferno_fire_1` to `_6` | none | 1536 px, 48 units |
+| `kc_inferno_body_*` | none | 1152 px, 18 units |
+| `kc_inferno_plate_*` | none | about 7 units each |
+| `kc_inferno_plate_*_prime` | gold to magenta | same frame as its plate |
+| `kc_inferno_core_*` | none | 544 px, 8.5 units |
+| `kc_inferno_core_*_prime` | gold to magenta | same frame as the core |
+
+- The fire is 32 px per unit. Everything else is 64.
+- Fire, body and core all sit on the boss's middle. `sprites/inferno_plates.json` has each plate's place, in units from that middle (x right, y up).
+- **Turn only the fire.** It burns all the way round and trails upward in the sprite, so turn it to point away from the planet. The body, plates and core have the top-left light drawn in, so they stay upright.
+- The fire is a loop of 6 pictures at about 11 per second. It's a stand-in until the flame shader (#81).
+
+## Sizes to check with #54
+The body is about 8 units in radius (the planet is 10), and the plate spikes reach 11.5. The core is about 3.8. The flames reach about 15 in front and up to 24 behind, and are only decoration. All of it can be scaled together.
+
+## Not here yet
+Break pieces and bursts for the plates and the core belong to the effects in #85.
+
+## Files
+- `prototype/kc_inferno.blend` has the three phases side by side, with 3D fire all round each one. Press Space to see it burn. Its flames differ a little from the sprites, which are drawn flat for the view from above.
+- To rebuild the sprites, use the commands at the top of `source/render_inferno.py` and `source/export_inferno.py`.
