@@ -45,7 +45,7 @@ SPACE = "#141a33"
 HINGE = (0.44, -0.50)
 CRUISE_DEG = -104.0  # swept out and back
 BOOST_DEG = 4.0      # folded forward along the nose
-F_CRUISE, F_BOOST, F_BACK = 1, 10, 30
+F_CRUISE, F_BOOST, F_BACK = 1, 11, 30  # the fold takes 10 frames
 
 
 def lin(hexstr):
@@ -448,7 +448,10 @@ def build():
             ob.rotation_euler = (0, 0, math.radians(s * deg))
             ob.keyframe_insert("rotation_euler", index=2, frame=f)
     for ob in (wing_r, wing_l):
-        for fc in ob.animation_data.action.fcurves if hasattr(ob.animation_data.action, "fcurves") else []:
+        curves = action_fcurves(ob.animation_data.action)
+        if not curves:
+            raise RuntimeError(f"No animation curves on {ob.name}: wing easing not applied")
+        for fc in curves:
             for kp in fc.keyframe_points:
                 kp.interpolation = "BACK"
                 kp.easing = "EASE_OUT"
@@ -497,6 +500,14 @@ def build():
     r.image_settings.color_mode = "RGBA"
     return sc, cam, persp, {"wing_r": wing_r, "wing_l": wing_l, "soft": bpy.data.objects["kc_ship_nose_soft"],
                             "hard": hard, **flames}
+
+
+def action_fcurves(action):
+    """All F-curves of an action. Blender 5 keeps them in layers, not on the action."""
+    if hasattr(action, "fcurves"):
+        return list(action.fcurves)
+    return [fc for layer in action.layers for strip in layer.strips
+            for bag in strip.channelbags for fc in bag.fcurves]
 
 
 def set_pose(o, deg):
