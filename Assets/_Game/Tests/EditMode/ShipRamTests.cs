@@ -26,6 +26,8 @@ namespace KngChak.Tests
             SetField(combat, "<SpearWindow>k__BackingField", 0.6f);
             SetField(combat, "<RockBumpSpeed>k__BackingField", 12f);
             SetField(combat, "<RockBumpTime>k__BackingField", 0.25f);
+            SetField(combat, "<ClangBumpStrength>k__BackingField", 20f);
+            SetField(combat, "<ClangStunTime>k__BackingField", 0.6f);
 
             var go = Make(new GameObject("Ship"));
             _ship = go.AddComponent<ShipController>(); // faces +Y (transform.up)
@@ -99,6 +101,70 @@ namespace KngChak.Tests
 
             Assert.IsFalse(rock.IsBroken);
             Assert.That(_ship.Velocity.y, Is.EqualTo(-10f).Within(1e-4f)); // pushed backward, away from the rock
+        }
+
+        [Test]
+        public void Spearing_unprimed_iron_clangs_bounces_hard_and_stuns()
+        {
+            StartBoost();
+            var rock = MakeRock(new Vector2(0f, 1f), needsPrime: true, clangs: true);
+            int clangs = CountClangs(() => _ram.Ram(rock));
+
+            Assert.IsFalse(rock.IsBroken);
+            Assert.AreEqual(1, clangs);
+            Assert.IsTrue(_ship.IsStunned);
+            Assert.IsFalse(_ram.IsSpearOut); // the clang blunts the spear
+            Assert.That(_ship.Velocity.y, Is.EqualTo(-20f).Within(1e-4f)); // ClangBumpStrength, not RamBumpStrength
+            var slide = (Vector2)typeof(Rock).GetMethod("FlingStep", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(rock, new object[] { 0.1f });
+            Assert.AreEqual(Vector2.zero, slide); // the iron doesn't move: only the soft nose knocks rocks away
+        }
+
+        [Test]
+        public void Spearing_unprimed_comet_only_bumps()
+        {
+            StartBoost();
+            var rock = MakeRock(new Vector2(0f, 1f), needsPrime: true); // needs prime but doesn't clang
+            int clangs = CountClangs(() => _ram.Ram(rock));
+
+            Assert.AreEqual(0, clangs);
+            Assert.IsFalse(_ship.IsStunned);
+            Assert.That(_ship.Velocity.y, Is.EqualTo(-10f).Within(1e-4f));
+        }
+
+        [Test]
+        public void Soft_nose_on_iron_does_not_clang()
+        {
+            var rock = MakeRock(new Vector2(0f, 1f), needsPrime: true, clangs: true);
+            int clangs = CountClangs(() => _ram.Ram(rock));
+
+            Assert.AreEqual(0, clangs);
+            Assert.IsFalse(_ship.IsStunned);
+        }
+
+        [Test]
+        public void Primed_iron_breaks_without_a_clang()
+        {
+            StartBoost();
+            var rock = MakeRock(new Vector2(0f, 1f), needsPrime: true, clangs: true);
+            rock.Prime();
+            int clangs = CountClangs(() => _ram.Ram(rock));
+
+            Assert.IsTrue(rock.IsBroken);
+            Assert.AreEqual(0, clangs);
+            Assert.IsFalse(_ship.IsStunned);
+        }
+
+        [Test]
+        public void New_run_clears_the_stun()
+        {
+            _ship.Stun(0.6f);
+            SetField(_ship, "_config", Make(ScriptableObject.CreateInstance<ShipConfig>())); // the reset refills fuel from it
+
+            // OnEnable doesn't run in edit-mode tests, so call the RunStarted handler directly
+            typeof(ShipController).GetMethod("ResetForRun", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_ship, null);
+
+            Assert.IsFalse(_ship.IsStunned);
         }
 
         [Test]
@@ -236,10 +302,27 @@ namespace KngChak.Tests
         private void SetShip(string property, object value) =>
             typeof(ShipController).GetProperty(property).SetValue(_ship, value);
 
-        private Rock MakeRock(Vector2 position, bool needsPrime = false)
+        private static int CountClangs(System.Action act)
+        {
+            int clangs = 0;
+            System.Action onClang = () => clangs++;
+            GameEvents.OnRockClanged += onClang;
+            try
+            {
+                act();
+            }
+            finally
+            {
+                GameEvents.OnRockClanged -= onClang;
+            }
+            return clangs;
+        }
+
+        private Rock MakeRock(Vector2 position, bool needsPrime = false, bool clangs = false)
         {
             var type = Make(ScriptableObject.CreateInstance<RockTypeDefinition>());
             SetField(type, "<NeedsPrime>k__BackingField", needsPrime);
+            SetField(type, "<Clangs>k__BackingField", clangs);
             SetField(type, "<PushMass>k__BackingField", 1f);
 
             var go = Make(new GameObject("Rock"));

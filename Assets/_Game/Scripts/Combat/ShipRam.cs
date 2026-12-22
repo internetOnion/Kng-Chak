@@ -71,7 +71,7 @@ namespace KngChak.Combat
         /// Resolves the ship touching <paramref name="rock"/>: a rock in the front half
         /// (within 90° of the nose) breaks if the spear is out; otherwise the ship bounces off it.
         /// The soft nose also knocks the rock away. A rock that needs priming and isn't primed yet
-        /// never breaks.
+        /// never breaks; spearing an unprimed iron clangs: a harder bounce and a short stun.
         /// </summary>
         public void Ram(Rock rock)
         {
@@ -89,13 +89,21 @@ namespace KngChak.Combat
             }
 
             // back hit, soft nose, or an armored rock that must be primed first: bounce off it
+            bool clang = front && IsSpearOut && armored && rock.RockType.Clangs;
             Vector2 away = toRock.sqrMagnitude > 0.0001f ? -toRock.normalized : -_ship.Facing;
             // cancel the speed toward the rock first, or a fast ship would slide through it
             float approach = Mathf.Max(0f, -Vector2.Dot(_ship.Velocity, away));
-            _ship.Bump(away * (approach + _config.RamBumpStrength));
+            _ship.Bump(away * (approach + (clang ? _config.ClangBumpStrength : _config.RamBumpStrength)));
             _wasBoosting = false; // the bump ended the boost, so a new one right after counts as a new start
 
-            if (front && !IsSpearOut) KnockAway(rock, -away);
+            if (clang)
+            {
+                _spearTimeLeft = 0f; // the clang blunts the spear, so the stunned ship can't break a rock while it drifts
+                _ship.Stun(_config.ClangStunTime);
+                GameEvents.RockClanged();
+            }
+
+            if (front && !IsSpearOut && !clang) KnockAway(rock, -away);
         }
 
         // Heavier rocks (lower PushMass) are knocked less, same as with the flame
