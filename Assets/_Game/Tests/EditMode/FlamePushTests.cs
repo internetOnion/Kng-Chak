@@ -222,6 +222,22 @@ namespace KngChak.Tests
             Assert.IsFalse(rock.IsHanging);
         }
 
+        [Test]
+        public void Orbit_flare_slows_a_comet_without_stopping_it()
+        {
+            PutInOrbit();
+            var comet = MakeRock(new Vector2(0f, 17f));
+            SetField(comet.RockType, "<FallSpeed>k__BackingField", 7.5f);
+            SetField(comet.RockType, "<PrimedSpeedFactor>k__BackingField", 0.5f);
+
+            _flame.Push(comet, Dt);
+
+            Assert.IsTrue(comet.IsPrimed);
+            Assert.IsFalse(comet.IsHanging);
+            Assert.That(comet.FallSpeed, Is.EqualTo(3.75f).Within(1e-4f));
+            Assert.AreEqual(new Vector3(0f, 17f, 0f), comet.transform.position, "the flare must not push");
+        }
+
         [TestCase(5f, 12.6f)]  // behind the tail, where the normal flame would be
         [TestCase(0f, 9f)]     // toward the planet
         [TestCase(0f, 25f)]    // above, but past the reach

@@ -103,7 +103,7 @@ namespace KngChak.Combat
         /// <summary>
         /// Pushes <paramref name="rock"/> for <paramref name="dt"/> seconds if it is in the flame,
         /// and primes it, or restarts its prime timer. Heavier rocks (lower PushMass) move less.
-        /// The orbit flare makes the rock hang still instead of pushing it.
+        /// The orbit flare makes the rock hang still instead of pushing it, but a rock that slows when primed keeps falling slowly.
         /// </summary>
         public void Push(Rock rock, float dt)
         {
@@ -111,8 +111,8 @@ namespace KngChak.Combat
             if (!IsOn) return;
             if (!InFlame(rock.transform.position)) return;
 
-            if (_ship.IsInOrbit) rock.Hang(_config.FlareHangTime);
-            else MoveAway(rock, dt);
+            if (!_ship.IsInOrbit) MoveAway(rock, dt);
+            else if (!rock.SlowsWhenPrimed) rock.Hang(_config.FlareHangTime);
 
             // every push restarts the prime timer; the glow turns itself off when the prime wears off
             rock.Prime(_config.PrimeDuration);

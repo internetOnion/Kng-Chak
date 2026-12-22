@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1198c622370c37a4dafbbba480c63bb9, type: 3}
+  m_Name: UiArt
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.UI.UiArt
+  <Button>k__BackingField: {fileID: 21300000, guid: 256048038ffe24946a08b8f19f536c64, type: 3}
+  <ButtonMain>k__BackingField: {fileID: 21300000, guid: 270a035a28678934db85c888d6adc173, type: 3}
+  <Play>k__BackingField: {fileID: 21300000, guid: d71b8c23849f2a14e8690eb72d298765, type: 3}
+  <Settings>k__BackingField: {fileID: 21300000, guid: 25accabb7381c0544be8a107a7f77ca2, type: 3}
+  <Plus>k__BackingField: {fileID: 21300000, guid: 700d9442809bccf40baa5e189f9d3041, type: 3}
+  <Minus>k__BackingField: {fileID: 21300000, guid: dee4e9e2d1d63a8469b83fa7d42183eb, type: 3}
+  <Pause>k__BackingField: {fileID: 21300000, guid: 73083bfc3ec503441ae134a85d27052c, type: 3}
+  <PausePressed>k__BackingField: {fileID: 21300000, guid: b48adf84cfb18a94d8013c7ba781d820, type: 3}
+  <HpFrame>k__BackingField: {fileID: 21300000, guid: 1d2cdaf548b1b45469fe2e130b0fe241, type: 3}
+  <HpFill>k__BackingField: {fileID: 21300000, guid: 51ba50c81f34838429386ae4cc5c4c29, type: 3}
+  <HpShield>k__BackingField: {fileID: 21300000, guid: 6555d14f5a03ba446b99469c94f51a67, type: 3}
+  <HpMarks>k__BackingField: {fileID: 21300000, guid: 81b22a5849b73314ca1b6d847d9682a9, type: 3}
+  <RadarFrame>k__BackingField: {fileID: 21300000, guid: a83bc898150e1ea42a7be02cac5aad4b, type: 3}
+  <LogoEye>k__BackingField: {fileID: 21300000, guid: 9895b619603826443bfd63e1b2ea4310, type: 3}
+  <LogoBlade>k__BackingField: {fileID: 21300000, guid: 8c6565b5beee22749a905e503f50ad90, type: 3}
+  <LogoFire>k__BackingField: {fileID: 21300000, guid: 7ad4adda8c2e13a409de91fd2243d1e3, type: 3}
+  <LogoName>k__BackingField: {fileID: 21300000, guid: 6887561d1bf78d146aaa4e23be30c203, type: 3}

@@ -146,13 +146,13 @@ namespace KngChak.UI
         private Text StepperRow(RectTransform root, string label, float y, UnityEngine.Events.UnityAction down, UnityEngine.Events.UnityAction up)
         {
             var row = Row(root, label, y);
-            var minus = UiBuild.Button(row, "Down", "−", _uiFont, 60, down);
+            var minus = UiBuild.IconButton(row, "Down", UiArt.Current.Minus, "−", _uiFont, 60, down);
             var m = UiBuild.Place((RectTransform)minus.transform, new Vector2(1f, 0.5f), new Vector2(RowHeight, RowHeight));
             m.anchoredPosition = new Vector2(-RowHeight * 3.2f, 0f);
             var value = UiBuild.Text(row, "Value", "", _uiFont, 44, UiBuild.Ice);
             var v = UiBuild.Place(value.rectTransform, new Vector2(1f, 0.5f), new Vector2(RowHeight * 1.6f, RowHeight));
             v.anchoredPosition = new Vector2(-RowHeight * 1.9f, 0f);
-            var plus = UiBuild.Button(row, "Up", "+", _uiFont, 60, up);
+            var plus = UiBuild.IconButton(row, "Up", UiArt.Current.Plus, "+", _uiFont, 60, up);
             var p = UiBuild.Place((RectTransform)plus.transform, new Vector2(1f, 0.5f), new Vector2(RowHeight, RowHeight));
             p.anchoredPosition = new Vector2(-RowHeight * 0.5f, 0f);
             return value;

@@ -8,14 +8,14 @@ namespace KngChak.UI
 {
     /// <summary>
     /// The pause button (top-left corner, away from the thumbs) and the pause menu: resume, restart, settings, quit to title.
-    /// Builds its own canvas from code, so the prefab only needs this component; final art comes with #94.
+    /// Builds its own canvas from code, with the art from UiArt, so the prefab only needs this component and the font.
     /// The button shows only while Playing and the menu only while Paused, driven by GameFlow.StateChanged.
     /// The ship ignores presses over UI, so tapping the button never steers or boosts.
     /// </summary>
     public class PauseMenu : MonoBehaviour
     {
         [SerializeField] private GameFlow _flow;
-        [Tooltip("Optional. Leave empty to use Unity's built-in font until the Jost font asset exists (#68).")]
+        [Tooltip("Jost (the .ttf). Empty or missing = Unity's built-in font.")]
         [SerializeField] private Font _font;
 
         [Header("Look")]
@@ -71,13 +71,23 @@ namespace KngChak.UI
             canvasGo.AddComponent<GraphicRaycaster>();
             var root = (RectTransform)canvasGo.transform;
 
-            // pause button: two bars on a dark square, top-left (the radar takes the top-right)
+            // pause button: top-left (the radar takes the top-right)
+            Sprite pauseArt = UiArt.Current.Pause;
             var button = MakeButton(root, "PauseButton", null, _flow != null ? _flow.Pause : (UnityEngine.Events.UnityAction)null);
             var rt = (RectTransform)button.transform;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
             rt.anchoredPosition = new Vector2(40f, -40f);
             rt.sizeDelta = new Vector2(PauseButtonSize, PauseButtonSize);
-            for (int i = 0; i < 2; i++)
+            if (pauseArt != null)
+            {
+                var image = button.GetComponent<Image>();
+                image.sprite = pauseArt;
+                image.color = Color.white;
+                var b = button.GetComponent<Button>();
+                b.transition = Selectable.Transition.SpriteSwap;
+                b.spriteState = new SpriteState { pressedSprite = UiArt.Current.PausePressed };
+            }
+            for (int i = 0; pauseArt == null && i < 2; i++)   // without the art: two bars on a dark square
             {
                 var bar = MakeImage(rt, "Bar" + i, _textColor);
                 var b = bar.rectTransform;
@@ -107,16 +117,16 @@ namespace KngChak.UI
             var title = MakeText(column, "Title", "PAUSED", 72);
             title.gameObject.AddComponent<LayoutElement>().preferredHeight = 130f;
 
-            AddMenuButton(column, "Resume", "RESUME", () => _flow.Resume());
+            AddMenuButton(column, "Resume", "RESUME", () => _flow.Resume(), main: true);
             AddMenuButton(column, "Restart", "RESTART", () => _flow.Restart());
             AddMenuButton(column, "Settings", "SETTINGS", SettingsPanel.OpenInScene);
             AddMenuButton(column, "Quit", "QUIT", () => _flow.QuitToTitle());
         }
 
-        private void AddMenuButton(RectTransform parent, string name, string label, UnityEngine.Events.UnityAction onClick)
+        private void AddMenuButton(RectTransform parent, string name, string label, UnityEngine.Events.UnityAction onClick, bool main = false)
         {
-            var go = MakeButton(parent, name, label, _flow != null ? onClick : null);
-            go.AddComponent<LayoutElement>().preferredHeight = MenuButtonHeight;
+            var button = UiBuild.Button(parent, name, label, _font, 48, _flow != null ? onClick : null, main);
+            button.gameObject.AddComponent<LayoutElement>().preferredHeight = MenuButtonHeight;
         }
 
         private GameObject MakeButton(RectTransform parent, string name, string label, UnityEngine.Events.UnityAction onClick)

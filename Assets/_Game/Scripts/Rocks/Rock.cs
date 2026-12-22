@@ -48,21 +48,34 @@ namespace KngChak.Rocks
         /// <summary>True while the rock is falling: not broken and not landed on the planet.</summary>
         public bool IsInPlay => !IsBroken && !_landed;
 
+        /// <summary>How fast the rock falls right now: its type's speed, slowed while it's primed if the type says so.</summary>
+        public float FallSpeed
+        {
+            get
+            {
+                if (_rockType == null) return 0f;
+                return IsPrimed ? _rockType.FallSpeed * _rockType.PrimedSpeedFactor : _rockType.FallSpeed;
+            }
+        }
+
+        /// <summary>True for a rock type that falls slower while it's primed (the comet).</summary>
+        public bool SlowsWhenPrimed => _rockType != null && _rockType.PrimedSpeedFactor < 1f;
+
         /// <summary>
-        /// Seconds until the rock hits the planet if nothing stops it. Never below 0.
+        /// Seconds until the rock hits the planet at its current speed if nothing stops it. Never below 0.
         /// Infinity when it can't hit: it's out of play, doesn't fall, or the scene has no planet.
         /// </summary>
         public float TimeToImpact
         {
             get
             {
-                if (!IsInPlay || _arena == null || _rockType == null || _rockType.FallSpeed <= 0f)
+                if (!IsInPlay || _arena == null || _rockType == null || FallSpeed <= 0f)
                     return float.PositiveInfinity;
                 PlanetHealth planet = FindPlanet();
                 if (planet == null) return float.PositiveInfinity;
 
                 float distance = Vector2.Distance(transform.position, planet.transform.position) - HitDistance;
-                return Mathf.Max(0f, distance) / _rockType.FallSpeed + _hangLeft;
+                return Mathf.Max(0f, distance) / FallSpeed + _hangLeft;
             }
         }
 
@@ -192,7 +205,7 @@ namespace KngChak.Rocks
         }
 
         // How far the rock falls toward the planet this frame; a hanging rock doesn't
-        private float FallStep(float deltaTime) => IsHanging ? 0f : _rockType.FallSpeed * deltaTime;
+        private float FallStep(float deltaTime) => IsHanging ? 0f : FallSpeed * deltaTime;
 
         // How far the fling moves the rock this frame
         private Vector2 FlingStep(float deltaTime)
