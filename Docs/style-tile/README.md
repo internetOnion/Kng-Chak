@@ -9,6 +9,8 @@ Flat vector, following [the art guide](../kng-chak-art-guide.md): 2–3 cel tone
 | `*.svg` | The same, as vector. Fonts load from `Assets/_Game/Fonts/` (after #68 is merged) |
 | `source/make_styletile.py` | Draws both SVGs from the palette, rock sizes and tints, and arena numbers |
 
+> **The ship has changed since this tile.** The rocket and its two noses are replaced by the [dragon ship](../ship/dragon/README.md). The rest of the tile still applies.
+
 ## What the tile proposes
 
 - **Zoom `camView` 35** (landscape: 35 units from centre to the top edge). That's about 15.4 px per unit: ship ≈ 46 px long, shard ≈ 26 px, iron ≈ 56 px. At 50 the ship is ≈ 32 px. `ArenaConfig.CamView` is now 35.
