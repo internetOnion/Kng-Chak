@@ -16,6 +16,11 @@ INFO = json.load(open(os.path.join(TMP, "info.json")))
 OVER, TINT = INFO["over"], INFO["tint"]
 GOLD, MAGENTA, SPACE = "#ffd36a", "#ff3fc4", "#141a33"
 PPU = 32
+
+LAYERS = [key + end for key, r in INFO["rocks"].items()
+          for end in ["", "_prime", *(f"_piece{i + 1}" for i in range(r["pieces"]))]] + ["comet_tail"]
+if missing := [n for n in LAYERS if not os.path.exists(os.path.join(TMP, n + ".png"))]:
+    sys.exit(f"Missing layers in {TMP}: {', '.join(missing)}\nRun build_rocks.py once without type names first.")
 os.makedirs(os.path.join(DOCS, "sprites"), exist_ok=True)
 
 
@@ -87,6 +92,8 @@ for key, r in INFO["rocks"].items():
     px = round(r["size"] * 64)
     base, mask = load(key), load(key + "_prime")
     mask = glow(mask, base.shape[0] * 0.022)
+    if r["kind"] != "cluster":      # keep the bloom on the rock; the cluster's is meant to spill past its core
+        mask *= base[..., 3:]
     parts = [load(f"{key}_piece{i + 1}") for i in range(r["pieces"])]
     out = lambda a, n: image(a).save(os.path.join(DOCS, "sprites", f"kc_rock_{n}.png"))
     out(resize(base, px, px), key)
@@ -159,7 +166,7 @@ def lineup(ppu, name, state=None, bg=SPACE, variant="a"):
         cy = round(5.3 * ppu)
         if kind == "comet":
             t = comet_tail(px)
-            over(a, t, round(x * ppu), round(cy + 0.12 * px / 2 * 1.0) - t.shape[0])
+            over(a, t, round(x * ppu), round(cy + 0.2 * px / 2) - t.shape[0])
         over(a, b, round(x * ppu), cy - px // 2)
         x += size * 2 + gap
     save(a, name)

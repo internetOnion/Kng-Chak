@@ -2,7 +2,7 @@
 
 Step 1, Blender (saves kc_rocks.blend, renders big greyscale layers into <tmp>):
     blender -b --factory-startup -P Docs/rocks/source/build_rocks.py -- <tmp> [type ...]
-    (name types, e.g. "iron cluster", to re-render only those)
+    (name types, e.g. "iron cluster", to re-render only those; <tmp> needs one full build first)
 Step 2, Python with Pillow and numpy (writes the sprites and the previews):
     python Docs/rocks/source/export_rocks.py <tmp>
 
@@ -17,17 +17,20 @@ import bmesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP, *ONLY = sys.argv[sys.argv.index("--") + 1:]
-os.makedirs(TMP, exist_ok=True)
 
 SIZE = {"shard": 0.85, "rock": 1.4, "comet": 1.1, "iron": 1.8, "cluster": 2.4,
         "golden": 1.4}     # RockType.Size; golden has no data asset yet (#52), so 1.4 is a guess
 TINT = {"shard": "#c49a74", "rock": "#b08a68", "comet": "#bff6ff", "iron": "#5d6b7d", "cluster": "#8a5a7a",
         "golden": "#ffc42e"}
 ORDER = ["shard", "rock", "comet", "iron", "cluster", "golden"]
+if unknown := [k for k in ONLY if k not in ORDER]:
+    sys.exit(f"Unknown rock type: {', '.join(unknown)}. Use: {', '.join(ORDER)}")
+os.makedirs(TMP, exist_ok=True)
 OVER = 8                                   # render this many times larger than the sprite
 LIGHT = Vector((-0.55, 0.62, 0.56)).normalized()
 TONES = {"light": "#ffffff", "mid": "#c0c0c0", "dark": "#7c7c7c", "crack": "#454545", "deep": "#565656"}
-RIM = 0.955                                # outline radius: leaves the 2 px of padding
+# Outline radius: leaves 2 px of padding at 32 px per unit, plus 0.2 for the smoothed edge.
+RIM = {k: 1 - 2.2 / (s * 32) for k, s in SIZE.items()}
 
 
 def lin(h):
@@ -108,7 +111,7 @@ def hull(points):
     return verts, faces
 
 
-def fit(points, r=RIM):
+def fit(points, r):
     """Scale so the furthest point sits on the outline radius."""
     k = r / max(p.to_2d().length for p in points)
     return [Vector((p.x * k, p.y * k, p.z)) for p in points]
@@ -250,7 +253,7 @@ def make_rock(v):
     """Chunky boulder, a little longer one way: the baseline."""
     seed, sx, sy, turn = [(7, 1.0, 0.86, 12), (19, 0.84, 1.0, -20), (31, 1.0, 0.80, 38)][v]
     rnd = random.Random(seed)
-    verts, faces = hull(fit(spin(sphere_points(rnd, 34, 0.17, sx, sy, 0.75), turn)))
+    verts, faces = hull(fit(spin(sphere_points(rnd, 34, 0.17, sx, sy, 0.75), turn), RIM["rock"]))
     paths, piece = crack(verts, faces, spread(rnd, 4, [20, 50, 75][v]), (0.05, -0.05))
     return dict(parts=[(verts, faces, shade(verts, faces), piece)], paths=paths, w=(0.052, 0.022))
 
@@ -270,7 +273,7 @@ def make_shard(v):
     """Thin splinter: the only long, pointed one."""
     seed, half, bulge, turn = [(3, 0.40, 0.2, -24), (12, 0.35, 0.1, 18), (25, 0.44, 0.28, -52)][v]
     rnd = random.Random(seed)
-    verts, faces = hull(fit(spin(splinter(rnd, half, bulge), turn)))
+    verts, faces = hull(fit(spin(splinter(rnd, half, bulge), turn), RIM["shard"]))
     a = 90 + turn
     paths, piece = crack(verts, faces, [math.radians(a + d) for d in (100, -70)] , (0, 0))
     return dict(parts=[(verts, faces, shade(verts, faces, 0.42, 0.3), piece)], paths=paths, w=(0.062, 0.03))
@@ -280,7 +283,7 @@ def make_comet(v):
     """Round ice ball with many small facets. The tail is its own sprite, so it can follow the flight."""
     seed, start = [(5, 40), (14, 100), (23, 10)][v]
     rnd = random.Random(seed)
-    verts, faces = hull(fit(sphere_points(rnd, 72, 0.045, 1, 1, 0.9)))
+    verts, faces = hull(fit(sphere_points(rnd, 72, 0.045, 1, 1, 0.9), RIM["comet"]))
     paths, piece = crack(verts, faces, spread(rnd, 3, start), (0.08, 0.02))
     return dict(parts=[(verts, faces, shade(verts, faces, 0.4, 0.22), piece)], paths=paths, w=(0.056, 0.024))
 
@@ -299,7 +302,7 @@ def make_iron(v):
     else:           # hexagonal plate
         ring = [(math.cos(math.radians(a)), math.sin(math.radians(a))) for a in range(90, 450, 60)]
         bolts = [(math.cos(math.radians(a)) * 1.25, math.sin(math.radians(a)) * 1.25) for a in range(90, 450, 60)]
-    ring = [p.to_2d() for p in fit(spin([Vector((x, y, 0)) for x, y in ring], [8, -10, 14][v]))]
+    ring = [p.to_2d() for p in fit(spin([Vector((x, y, 0)) for x, y in ring], [8, -10, 14][v]), RIM["iron"])]
     bolts = [p.to_2d() for p in spin([Vector((x, y, 0)) for x, y in bolts], [8, -10, 14][v])]
     n, k = len(ring), 0.8
     top = [p * k for p in ring]
@@ -341,13 +344,13 @@ def make_cluster(v):
     """Three fat shards on a dark core, one for each shard it splits into (RockType_Cluster.SplitCount)."""
     seed, start = [(4, 95), (17, 35), (28, 150)][v]
     rnd = random.Random(seed)
-    parts, seams = [], []
+    parts, seams, rim = [], [], RIM["cluster"]
     angles = [start + i * 120 + rnd.uniform(-7, 7) for i in range(3)]
     for i, a in enumerate(angles):
         reach = rnd.uniform(0.9, 1.0) if i else 1.0
         pts = splinter(rnd, 0.80, 0.16, 0.7)
         pts = [Vector((p.x * 0.47, p.y * 0.47 + 0.50, p.z * 0.5 + 0.2)) for p in pts]
-        pts = [Vector((p.x * RIM * reach, p.y * (RIM * reach / 0.97), p.z)) for p in pts]
+        pts = [Vector((p.x * rim * reach, p.y * (rim * reach / 0.97), p.z)) for p in pts]
         verts, faces = hull(spin(pts, a - 90))
         parts.append((verts, faces, shade(verts, faces, 0.36, 0.28), [i] * len(faces)))
     for i in range(3):
@@ -381,7 +384,7 @@ def make_golden(v):
         edges += [(0, ridge), (ridge, t1), (ridge, t2), (0, valley), (valley, notch)]
         outline += [t1, t2, notch]
         notches.append(math.radians(b))
-    k = RIM / max(p.length for p in pts)
+    k = RIM["golden"] / max(p.length for p in pts)
     pts = [p * k for p in pts]
     edges += list(zip(outline, outline[1:] + outline[:1]))
     flat, _, tris, orig, *_ = delaunay_2d_cdt(pts, edges, [], 1, 1e-5)
@@ -506,9 +509,9 @@ def main():
         for p, o in pieces.items():
             shot(f"{key}_piece{p + 1}", [o], at, px, px)
     s = SIZE["comet"]
-    w, h = round(s * 64) * OVER, round(s * 32 * 4.5) * OVER
-    cam.data.ortho_scale = s * 4.5
-    shot("comet_tail", tail, (comet[3][0], comet[3][1] + s * (4.5 / 2 - 0.12)), w, h)
+    w, h = round(s * 64) * OVER, round(s * 32 * 4.6) * OVER
+    cam.data.ortho_scale = s * 4.6
+    shot("comet_tail", tail, (comet[3][0], comet[3][1] + s * (4.6 / 2 - 0.2)), w, h)
     json.dump(dict(over=OVER, tint=TINT, order=ORDER, rocks=info), open(os.path.join(TMP, "info.json"), "w"))
 
     # the saved file shows every rock in its game colour, with the glow hidden
@@ -522,10 +525,15 @@ def main():
     cam.data.ortho_scale = x + 1
     cam.location = (x / 2, -5.0, 10)
     sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
-    # No path from this computer in the shared file. Blender keeps the tail of a longer old
-    # path after a short new one, so overwrite the whole field first.
+    # No path from this computer in the shared file: not the render output, and not the folder
+    # that file browsers remember. Blender keeps the tail of a longer old path after a short
+    # new one, so overwrite the whole field first.
     sc.render.filepath = "/" * 1000
     sc.render.filepath = "//"
+    for space in (s for screen in bpy.data.screens for area in screen.areas for s in area.spaces):
+        if space.type == "FILE_BROWSER" and space.params:
+            space.params.directory = b"/" * 1000
+            space.params.directory = b"//"
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "kc_rocks.blend"))
 
