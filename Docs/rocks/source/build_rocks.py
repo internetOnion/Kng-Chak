@@ -1,4 +1,4 @@
-"""Kng Chak rocks (#83): faceted stone with a crack network, all 5 types, 3 variants each.
+"""Kng Chak rocks (#83): faceted stone with a crack network, all 6 types, 3 variants each.
 
 Step 1, Blender (saves kc_rocks.blend, renders big greyscale layers into <tmp>):
     blender -b --factory-startup -P Docs/rocks/source/build_rocks.py -- <tmp> [type ...]
@@ -19,9 +19,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TMP, *ONLY = sys.argv[sys.argv.index("--") + 1:]
 os.makedirs(TMP, exist_ok=True)
 
-SIZE = {"shard": 0.85, "rock": 1.4, "comet": 1.1, "iron": 1.8, "cluster": 2.4}      # RockType.Size
-TINT = {"shard": "#c49a74", "rock": "#b08a68", "comet": "#bff6ff", "iron": "#5d6b7d", "cluster": "#8a5a7a"}
-ORDER = ["shard", "rock", "comet", "iron", "cluster"]
+SIZE = {"shard": 0.85, "rock": 1.4, "comet": 1.1, "iron": 1.8, "cluster": 2.4,
+        "golden": 1.4}     # RockType.Size; golden has no data asset yet (#52), so 1.4 is a guess
+TINT = {"shard": "#c49a74", "rock": "#b08a68", "comet": "#bff6ff", "iron": "#5d6b7d", "cluster": "#8a5a7a",
+        "golden": "#ffc42e"}
+ORDER = ["shard", "rock", "comet", "iron", "cluster", "golden"]
 OVER = 8                                   # render this many times larger than the sprite
 LIGHT = Vector((-0.55, 0.62, 0.56)).normalized()
 TONES = {"light": "#ffffff", "mid": "#c0c0c0", "dark": "#7c7c7c", "crack": "#454545", "deep": "#565656"}
@@ -218,7 +220,7 @@ def ribbon(paths, w0, w1, z):
     return verts, faces
 
 
-# ------------------------------------------------------------------ the 5 types
+# ------------------------------------------------------------------ the 6 types
 def sphere_points(rnd, n, jitter, sx, sy, sz):
     pts = []
     for i in range(n):
@@ -356,7 +358,41 @@ def make_cluster(v):
     return dict(parts=parts, paths=None, core=order, w=None)
 
 
-MAKE = {"shard": make_shard, "rock": make_rock, "comet": make_comet, "iron": make_iron, "cluster": make_cluster}
+def make_golden(v):
+    """Chunky five-pointed star nugget: the only one with points all round, so it reads as a reward."""
+    seed, start = [(6, 96), (13, 76), (21, 118)][v]
+    rnd = random.Random(seed)
+    at = lambda deg, rad: Vector((rad * math.cos(math.radians(deg)), rad * math.sin(math.radians(deg))))
+    pts, height, edges, outline = [Vector((0.03, -0.02))], [0.62], [], []
+
+    def add(p, z):
+        pts.append(p)
+        height.append(z)
+        return len(pts) - 1
+
+    notches = []
+    for i in range(5):
+        a = start + i * 72 + rnd.uniform(-5, 5)
+        reach, b = rnd.uniform(0.9, 1.0) if i else 1.0, start + i * 72 + 36 + rnd.uniform(-4, 4)
+        t1, t2 = add(at(a - 7, reach), 0.0), add(at(a + 7, reach * rnd.uniform(0.93, 1.0)), 0.0)     # blunt tip
+        ridge = add(at(a + rnd.uniform(-4, 4), 0.62), 0.40)
+        notch = add(at(b, rnd.uniform(0.54, 0.60)), 0.0)
+        valley = add(at(b + rnd.uniform(-9, 9), 0.30), 0.36)
+        edges += [(0, ridge), (ridge, t1), (ridge, t2), (0, valley), (valley, notch)]
+        outline += [t1, t2, notch]
+        notches.append(math.radians(b))
+    k = RIM / max(p.length for p in pts)
+    pts = [p * k for p in pts]
+    edges += list(zip(outline, outline[1:] + outline[:1]))
+    flat, _, tris, orig, *_ = delaunay_2d_cdt(pts, edges, [], 1, 1e-5)
+    verts = [Vector((p.x, p.y, height[o[0]])) for p, o in zip(flat, orig)]
+    faces = [tuple(t) if normal(verts, t).z > 0 else tuple(t)[::-1] for t in tris]
+    paths, piece = crack(verts, faces, [notches[i] for i in (0, 2, 3)])
+    return dict(parts=[(verts, faces, shade(verts, faces, 0.4, 0.25), piece)], paths=paths, w=(0.052, 0.024))
+
+
+MAKE = {"shard": make_shard, "rock": make_rock, "comet": make_comet, "iron": make_iron, "cluster": make_cluster,
+        "golden": make_golden}
 
 
 def make_tail(coll):

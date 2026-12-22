@@ -1,9 +1,9 @@
 # Rocks (#83)
 
-Faceted stone with a crack network, for all 5 rock types in 3 variants each. The cracks run along the facet edges, so the same lines are the dark cracks, the prime mask and the break lines.
+Faceted stone with a crack network, for all 6 rock types in 3 variants each. The cracks run along the facet edges, so the same lines are the dark cracks, the prime mask and the break lines.
 
-![The five rocks](preview_lineup_normal.png)
-![The five rocks, primed](preview_lineup_magenta.png)
+![The six rocks](preview_lineup_normal.png)
+![The six rocks, primed](preview_lineup_magenta.png)
 
 To see every variant normal, primed and broken, open `preview.html` in a browser from your copy of the repo.
 
@@ -14,6 +14,7 @@ To see every variant normal, primed and broken, open `preview.html` in a browser
 | Comet | round ice ball with a tail | 70 px | 3 |
 | Iron | straight-edged slab with bolts | 115 px | 3 |
 | Cluster | three shards on a dark core | 154 px | 3, one per shard it splits into |
+| Golden | five-pointed star nugget | 90 px | 3 |
 
 ## Files
 - `source/kc_rocks.blend`: the models. Each break piece is its own object, and the glow (`*_prime`) is hidden.
@@ -25,6 +26,7 @@ To see every variant normal, primed and broken, open `preview.html` in a browser
 - `preview_*.png`: the rocks in game colours.
 
 ## For the Unity step
+- There is no `RockType_Golden` yet (#52). The golden rock assumes `Size` 1.4 and tint `#ffc42e`. If the size changes, change it in `build_rocks.py` and export again.
 - Each canvas is 2 × `Size` wide at 32 px per unit, because `Rock.cs` fits the sprite's width to the hit circle. Don't trim it.
 - The light is baked from the top left, so the rocks shouldn't spin. Pieces can.
 - `Rock.cs` picks a random sprite, so the prime mask and the pieces have to follow the variant it picked.
