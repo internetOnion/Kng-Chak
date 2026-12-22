@@ -183,14 +183,16 @@ namespace KngChak.Rocks
             if (planet == null) return;
 
             Vector2 planetPos = planet.transform.position;
-            float fall = IsHanging ? 0f : _rockType.FallSpeed * Time.deltaTime;
             Vector2 newPos = Vector2.MoveTowards(
-                (Vector2)transform.position + FlingStep(Time.deltaTime), planetPos, fall);
+                (Vector2)transform.position + FlingStep(Time.deltaTime), planetPos, FallStep(Time.deltaTime));
             transform.position = new Vector3(newPos.x, newPos.y, transform.position.z);
 
             if (Vector2.Distance(newPos, planetPos) <= HitDistance)
                 HitPlanet(planet);
         }
+
+        // How far the rock falls toward the planet this frame; a hanging rock doesn't
+        private float FallStep(float deltaTime) => IsHanging ? 0f : _rockType.FallSpeed * deltaTime;
 
         // How far the fling moves the rock this frame
         private Vector2 FlingStep(float deltaTime)
