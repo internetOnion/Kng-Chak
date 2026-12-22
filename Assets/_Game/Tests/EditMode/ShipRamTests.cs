@@ -37,6 +37,7 @@ namespace KngChak.Tests
             SetField(combat, "<AimAssistConeDeg>k__BackingField", 30f);
             SetField(combat, "<AimAssistRange>k__BackingField", 10f);
             SetField(combat, "<AimAssistTurnRate>k__BackingField", 120f);
+            SetField(combat, "<AimAssistMaxBendDeg>k__BackingField", 20f);
 
             var go = Make(new GameObject("Ship"));
             _ship = go.AddComponent<ShipController>(); // faces +Y (transform.up)
@@ -98,6 +99,77 @@ namespace KngChak.Tests
             _ram.AssistAim(new[] { rock }, 1f);
 
             Assert.IsTrue(_ship.Facing == Vector2.up, $"nose turned to {_ship.Facing}");
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void Aim_assist_hits_a_rock_off_the_nose_in_a_full_boost(bool holdDirection)
+        {
+            Assert.Less(ClosestApproach(holdDirection, Vector2.up), 0.5f);
+            Settings.AimAssist = false;
+            Assert.Greater(ClosestApproach(holdDirection, Vector2.up), 1.5f);
+        }
+
+        [Test]
+        public void Steering_away_beats_the_aim_assist()
+        {
+            // the rock is 10° right of the nose, the player steers hard left once the boost is going
+            ClosestApproach(true, Vector2.left);
+
+            Assert.AreEqual(0f, Vector2.Angle(_ship.Facing, Vector2.left), 0.1f);
+        }
+
+        // Boosts up at 60 fps past a rock 10 units away and 10° off the nose, running the ship and the spear
+        // in their real order. Returns how close the ship got to the rock's centre.
+        private float ClosestApproach(bool holdDirection, Vector2 heldAfterStart)
+        {
+            const float dt = 1f / 60f;
+            SetField(_ship, "_config", Make(ScriptableObject.CreateInstance<ShipConfig>()));
+            SetField(_ship, "_arena", Make(ScriptableObject.CreateInstance<ArenaConfig>()));
+            SetShip(nameof(ShipController.Fuel), 100f);
+            _ship.AimBend = 0f;
+            var start = new Vector2(0f, 20f); // inside the arena, clear of the planet
+            _ship.transform.SetPositionAndRotation(start, Quaternion.identity);
+            var rock = MakeRock(start + new Vector2(Mathf.Sin(10f * Mathf.Deg2Rad), Mathf.Cos(10f * Mathf.Deg2Rad)) * 10f);
+
+            float closest = float.MaxValue;
+            for (int frame = 0; frame < 30; frame++) // a bit past the 0.45 s boost
+            {
+                Vector2 held = frame == 0 ? Vector2.up : heldAfterStart;
+                _ship.Step(holdDirection, held, 1f, frame == 0, false, dt);
+                _ram.TickSpear(dt);
+                _ram.AssistAim(new[] { rock }, dt);
+                closest = Mathf.Min(closest, Vector2.Distance(_ship.transform.position, rock.transform.position));
+            }
+            SetShip(nameof(ShipController.IsBoosting), false);
+            _ram.TickSpear(1f); // spear back in, ready for another run
+            return closest;
+        }
+
+        [Test]
+        public void Aim_assist_skips_an_unprimed_iron_for_a_breakable_rock_behind_it()
+        {
+            StartBoost();
+            var iron = MakeRock(new Vector2(-0.5f, 4f), needsPrime: true, clangs: true);
+
+            _ram.AssistAim(new[] { iron }, 1f);
+            Assert.IsTrue(_ship.Facing == Vector2.up, $"nose turned to {_ship.Facing}");
+
+            var rock = MakeRockOffNose(10f);
+            _ram.AssistAim(new[] { iron, rock }, 1f);
+            Assert.AreEqual(0f, NoseOffBy(rock), 0.01f);
+        }
+
+        [Test]
+        public void Aim_assist_turns_toward_a_primed_iron()
+        {
+            StartBoost();
+            var iron = MakeRock(new Vector2(-0.5f, 4f), needsPrime: true, clangs: true);
+            iron.Prime(6f);
+
+            _ram.AssistAim(new[] { iron }, 1f);
+
+            Assert.AreEqual(0f, NoseOffBy(iron), 0.01f);
         }
 
         [Test]

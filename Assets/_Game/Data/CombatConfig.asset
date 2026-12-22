@@ -20,6 +20,7 @@ MonoBehaviour:
   <AimAssistConeDeg>k__BackingField: 30
   <AimAssistRange>k__BackingField: 10
   <AimAssistTurnRate>k__BackingField: 120
+  <AimAssistMaxBendDeg>k__BackingField: 20
   <PushBreakScore>k__BackingField: 3
   <DiveBreakScore>k__BackingField: 3
   <PerfectScore>k__BackingField: 6

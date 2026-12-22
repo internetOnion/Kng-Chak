@@ -16,7 +16,8 @@ namespace KngChak.Data
         [Header("Aim assist")]
         [field: SerializeField] public float AimAssistConeDeg { get; private set; } = 30f;  // full width of the cone in front of the nose that the assist looks in
         [field: SerializeField] public float AimAssistRange { get; private set; } = 10f;    // farthest rock the assist turns toward
-        [field: SerializeField] public float AimAssistTurnRate { get; private set; } = 120f; // degrees per second; below the ship's TurnRate so the player's aim always wins
+        [field: SerializeField] public float AimAssistTurnRate { get; private set; } = 120f; // degrees per second; below the ship's TurnRate, so it stays gentle
+        [field: SerializeField] public float AimAssistMaxBendDeg { get; private set; } = 20f; // most the assist can turn the nose away from the direction the player holds
 
         [Header("Combo breaks")]
         [field: SerializeField] public int PushBreakScore { get; private set; } = 3;        // score for breaking a primed rock
