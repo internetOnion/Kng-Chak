@@ -3,6 +3,7 @@ using System.Reflection;
 using KngChak.Arena;
 using KngChak.Combat;
 using KngChak.Data;
+using KngChak.Rocks;
 using KngChak.Ship;
 using NUnit.Framework;
 using UnityEditor;
@@ -552,6 +553,34 @@ namespace KngChak.Tests
                 frames++;
             }
             Assert.Less(frames, 60 * 3, "couldn't fly back out");
+        }
+
+        [Test]
+        public void With_the_game_tuning_circling_makes_a_rock_hang_but_never_holds_it_up_forever()
+        {
+            _ship = MakeShip(AssetDatabase.LoadAssetAtPath<ShipConfig>("Assets/_Game/Data/ShipConfig.asset"),
+                AssetDatabase.LoadAssetAtPath<ArenaConfig>("Assets/_Game/Data/ArenaConfig.asset"));
+            var flame = _ship.gameObject.AddComponent<FlamePush>();
+            SetField(flame, "_config", AssetDatabase.LoadAssetAtPath<CombatConfig>("Assets/_Game/Data/CombatConfig.asset"));
+            var rockObject = Make(new GameObject("Rock"));
+            rockObject.AddComponent<SpriteRenderer>(); // the prime glow tints it
+            var rock = rockObject.AddComponent<Rock>();
+            rock.transform.position = new Vector2(-18f, 0f); // over the far side of the track
+            LockOn();
+
+            int hanging = 0;
+            const int frames = 60 * 20; // several laps
+            for (int i = 0; i < frames; i++)
+            {
+                Coast();
+                flame.Push(rock, Dt);
+                if (rock.IsHanging) hanging++;
+                rock.TickHang(Dt);
+            }
+
+            Assert.IsTrue(rock.IsPrimed);
+            Assert.Greater(hanging, frames / 4, "hardly hangs");
+            Assert.Less(hanging, frames * 3 / 4, "circling holds the rock up almost all the time");
         }
 
         // ── Helpers ──────────────────────────────────────────────────

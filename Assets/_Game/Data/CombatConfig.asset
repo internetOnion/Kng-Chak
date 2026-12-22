@@ -36,3 +36,7 @@ MonoBehaviour:
   <FlameConeDeg>k__BackingField: 50
   <FlamePushSpeed>k__BackingField: 12
   <PrimeDuration>k__BackingField: 6
+  <FlareConeDeg>k__BackingField: 100
+  <FlareTiltDeg>k__BackingField: 30
+  <FlareReach>k__BackingField: 12
+  <FlareHangTime>k__BackingField: 2
