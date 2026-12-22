@@ -35,3 +35,13 @@ Both read materials or the flame from `Docs/ship/source/build_ship.py`.
 - **Stunned:** `ShipController` tints the dragon grey.
 - **Hitbox:** unchanged, and the wings don't count.
 - **Flame:** starts 1.7 units behind the ship's centre, just inside the tail tip at 2.1. In game it's a shader (#81).
+
+## The flame in Unity (#81)
+
+![Soft at low and full throttle, bending in a turn, boost, slingshot, orbit flare, stunned, magenta skin](preview_flame_unity.png)
+
+- **`CelFlame.shader`** draws the three bands and the moving tongues. It copies the look of the drawings here, but uses no texture.
+- **`FlameView`** on `Ship.prefab` sets its reach and cone from `FlamePush`, so the fire follows the push area in cruise, boost and the orbit flare. The flare starts at the dragon's back instead of its tail. The faint fan under it shows the exact area.
+- **Bend:** the tip lags up to 12 degrees behind a turn. Only the drawing bends; the push area stays straight.
+- **Colours:** orange when soft, white-gold in a boost, blue in a slingshot, a white flash on a clang, then a short grey sputter while stunned. They're all on `FlameView` in the Inspector. The MAGENTA FLAME skin replaces the orange.
+- **Fallback:** a phone that can't run the shader gets the old jet sprite in the same colours.
