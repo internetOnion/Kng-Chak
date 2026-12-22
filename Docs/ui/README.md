@@ -1,0 +1,53 @@
+# UI art (#94)
+
+**Kng Chak** is Khmer for a spinning blade. The logo shows one: a blade made of dragon scales around a dragon's eye, with the dragon circling it.
+
+![The logo, with the blade spinning](preview_logo.gif)
+
+![The title screen](preview_title.png)
+
+![The game screen](preview_game.png)
+
+![Every piece](preview_pieces.png)
+
+These are mock-ups put together from the sprites, not Unity screenshots.
+
+## Sprites
+All in `sprites/`, at twice the UI size: 2 px = 1 unit of the 1920 x 1080 canvas. Import them with **Pixels Per Unit 200**, so the canvas shows them at the right size.
+
+| Sprite | Use |
+|---|---|
+| `kc_ui_logo_eye`, `_blade`, `_fire`, `_name` | The logo in layers, back to front. Spin the blade; it turns round its own middle |
+| `kc_ui_button`, `kc_ui_button_main` | Every button, and the orange one for Play. Image Type **Sliced**, border 80 px on all sides, smallest size 96 x 96 |
+| `kc_ui_play`, `kc_ui_settings` | The icons for the Play and Settings buttons, in place of the words. They go in the middle of a `kc_ui_button_main` and a `kc_ui_button` |
+| `kc_ui_plus`, `kc_ui_minus` | The volume steps in Settings, in place of the typed + and −, which sit too low |
+| `kc_ui_pause`, `kc_ui_pause_pressed` | The pause button |
+| `kc_ui_hp_frame` | Behind the HP bar, with the planet badge |
+| `kc_ui_hp_fill` | The HP fill. Greys, to tint |
+| `kc_ui_hp_shield` | Over the fill. Image Type **Tiled**, border 6 px left and right |
+| `kc_ui_hp_marks` | Over both: a mark at each quarter |
+| `kc_ui_radar_frame` | Over the edge of the 300-unit radar |
+| `kc_ui_icon_app` | The app icon, 1024 px |
+| `kc_ui_icon_android_front`, `_back` | The same in two layers, for Android's adaptive icon |
+
+`sprites/ui_layout.json` has each sprite's size and where its middle goes (x right, y up, in canvas units), measured from:
+- **Logo:** the middle of the blade. On the title screen that is 448 from the left and 204 from the top.
+- **HP bar:** the top left of the fill.
+- **Pause:** the top left of the button.
+- **Play, Settings, plus and minus icons:** the middle of their button.
+- **Radar:** the middle of the radar.
+
+## Small changes to make in the code
+- **Healthy HP colour:** `#5cb85a` instead of `#3f7d4a`. The old green is hard to see on the dark bar.
+- **HP numbers:** move the HP and shield numbers 12 to 20 units right, to clear the frame.
+- **Title buttons:** Play is 300 x 130 with the play icon. Settings is 120 x 120 with the gear, the same size as the pause button.
+- **Logo:** the four layers replace the "KNG CHAK" text.
+
+## Good to know
+- The light on the scales is painted in from the top left, so the shadows turn with the blade. Fast spins hide it.
+- The upgrade cards and icons aren't here, because upgrades are on hold.
+
+## Where it comes from
+Everything is drawn by the scripts in `source/`, with no photos or bought packs. The dragon is a render of our own ship. The fonts are Atomic Age and Jost (both under the Open Font License).
+
+To rebuild: run `source/make_eye.py` and `source/make_blade.py` for the eye and the blade, then the command at the top of `source/export_ui.py`.

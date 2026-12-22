@@ -1,0 +1,104 @@
+{
+  "kc_ui_logo_name": {
+    "width": 894.5,
+    "height": 189.5,
+    "x": 663.75,
+    "y": -2.25
+  },
+  "kc_ui_logo_fire": {
+    "width": 358.0,
+    "height": 352.0,
+    "x": 7.5,
+    "y": -8.0
+  },
+  "kc_ui_logo_blade": {
+    "width": 246.0,
+    "height": 246.0,
+    "x": 0.0,
+    "y": 0.0
+  },
+  "kc_ui_logo_eye": {
+    "width": 116.0,
+    "height": 116.0,
+    "x": 0.0,
+    "y": 0.0
+  },
+  "kc_ui_pause": {
+    "width": 122.0,
+    "height": 122.0,
+    "x": 60.0,
+    "y": -60.0
+  },
+  "kc_ui_pause_pressed": {
+    "width": 122.0,
+    "height": 122.0,
+    "x": 60.0,
+    "y": -60.0
+  },
+  "kc_ui_button": {
+    "width": 96.0,
+    "height": 96.0,
+    "x": 47.0,
+    "y": -47.0
+  },
+  "kc_ui_button_main": {
+    "width": 96.0,
+    "height": 96.0,
+    "x": 47.0,
+    "y": -47.0
+  },
+  "kc_ui_play": {
+    "width": 56.0,
+    "height": 69.0,
+    "x": 3.0,
+    "y": 0.0
+  },
+  "kc_ui_settings": {
+    "width": 72.0,
+    "height": 72.0,
+    "x": 0.0,
+    "y": 0.0
+  },
+  "kc_ui_plus": {
+    "width": 42.0,
+    "height": 42.0,
+    "x": 0.0,
+    "y": 0.0
+  },
+  "kc_ui_minus": {
+    "width": 42.0,
+    "height": 13.0,
+    "x": 0.0,
+    "y": 0.0
+  },
+  "kc_ui_hp_frame": {
+    "width": 608.0,
+    "height": 52.0,
+    "x": 232.0,
+    "y": -11.0
+  },
+  "kc_ui_hp_marks": {
+    "width": 520.0,
+    "height": 22.0,
+    "x": 260.0,
+    "y": -11.0
+  },
+  "kc_ui_hp_fill": {
+    "width": 8.0,
+    "height": 22.0,
+    "x": 4.0,
+    "y": -11.0
+  },
+  "kc_ui_hp_shield": {
+    "width": 32.0,
+    "height": 22.0,
+    "x": 16.0,
+    "y": -11.0
+  },
+  "kc_ui_radar_frame": {
+    "width": 332.0,
+    "height": 332.0,
+    "x": 0.0,
+    "y": 0.0
+  }
+}
