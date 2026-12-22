@@ -30,8 +30,10 @@ MonoBehaviour:
   <OrbitSpeed>k__BackingField: 18
   <OrbitSettle>k__BackingField: 3.5
   <OrbitExitConeDeg>k__BackingField: 72
+  <OrbitHoldDelay>k__BackingField: 3
   <OrbitRelockDelay>k__BackingField: 0.5
   <OrbitRefuelMultiplier>k__BackingField: 4
+  <SlingshotWindow>k__BackingField: 1.5
   <SlingshotSpeed>k__BackingField: 42
   <SlingshotDuration>k__BackingField: 0.5
   <SlingshotCooldown>k__BackingField: 3.5

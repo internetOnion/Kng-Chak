@@ -49,7 +49,9 @@ namespace KngChak.Ship
 
         /// <summary>
         /// True while the ship is locked into orbit: it circles the planet by itself and refuels faster.
-        /// Steering outward or boosting launches a slingshot dive, or just leaves while the dive cools down. A bump ends it too.
+        /// Leaving goes in three stages. On a quick pass, steering outward or boosting launches a slingshot dive
+        /// (a plain exit while the dive cools down). Then steering outward just leaves.
+        /// In the end the orbit holds the ship until it boosts. A bump always ends it.
         /// </summary>
         public bool IsInOrbit { get; private set; }
 
@@ -87,6 +89,7 @@ namespace KngChak.Ship
         private float _slingshotCooldownLeft; // counts down after a launch; ≤ 0 = ready
         private float _stunTimeLeft;    // counts down while stunned; ≤ 0 = not stunned
 
+        private float _orbitTime;       // seconds since the ship locked on
         private float _orbitDir = 1f;   // which way the ship circles: 1 = counter-clockwise, -1 = clockwise
         private float _relockTimeLeft;  // counts down after leaving orbit; > 0 = can't lock on yet
 
@@ -186,9 +189,10 @@ namespace KngChak.Ship
             _slingshotCooldownLeft -= dt;
             if (IsInOrbit)
             {
+                _orbitTime += dt;
                 bool steersOutward = SteersOutward(transform.position);
-                if ((steersOutward || boostPressed) && _slingshotCooldownLeft <= 0f) Slingshot(transform.position, steersOutward);
-                else if (steersOutward) LeaveOrbit();
+                if ((steersOutward || boostPressed) && CanSlingshot) Slingshot(transform.position, steersOutward);
+                else if (steersOutward && !IsHeldByOrbit) LeaveOrbit();
             }
 
             // turn the nose toward the cursor, bent a little toward a rock by the aim assist
@@ -202,10 +206,10 @@ namespace KngChak.Ship
                 _boostTimeLeft = _config.BoostDuration;
                 _burstIsSlingshot = false;
                 // boost = instant sharp turn: fire where you aim, not where the nose was.
-                // Out of orbit it fires along the track: aiming outward already left orbit above, so the aim here is no way out
+                // Out of orbit it fires along the track, unless the aim is outward: any other aim is no way out
                 if (IsInOrbit)
                 {
-                    PointNose(TrackDirection(transform.position));
+                    PointNose(SteersOutward(transform.position) ? HeldDirection : TrackDirection(transform.position));
                     LeaveOrbit();
                 }
                 else if (hasWant) PointNose(want);
@@ -289,10 +293,17 @@ namespace KngChak.Ship
                 && _relockTimeLeft <= 0f && !IsStunned && !SteersOutward(pos);
         }
 
+        // Only a quick pass through orbit slings the ship.
+        private bool CanSlingshot => _orbitTime <= _config.SlingshotWindow && _slingshotCooldownLeft <= 0f;
+
+        // After a long stay the ship can't steer out any more: it takes a boost.
+        private bool IsHeldByOrbit => _orbitTime > _config.OrbitHoldDelay;
+
         // Locks on, circling the way the ship was already moving around the planet.
         private void EnterOrbit(Vector2 pos)
         {
             IsInOrbit = true;
+            _orbitTime = 0f;
             _orbitDir = Vector2.Dot(Velocity, Vector2.Perpendicular(pos)) >= 0f ? 1f : -1f;
             _boostTimeLeft = 0f; // the orbit catches a boosting ship
             IsBoosting = false;
