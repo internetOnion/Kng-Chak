@@ -31,7 +31,7 @@ namespace KngChak.Flow
         /// <summary>
         /// Fired whenever the combo chain changes: up by 1 on a combo break, back to 0 when it resets.
         /// Parameter: the chain count now.
-        /// Producers: the combo chain (#64, not raised yet)
+        /// Producers: ComboChain
         /// Consumers: BreakCallouts (combo counter), Audio
         /// </summary>
         public static event Action<int> OnComboChanged;
