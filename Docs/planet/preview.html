@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kng Chak: Ember</title>
+<link href="https://fonts.googleapis.com/css2?family=Atomic+Age&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#141a33;color:#e9ecf5;font:17px/1.55 Jost,system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 16px 56px}
+h1,h2{font-family:"Atomic Age",serif;font-weight:400;line-height:1.1;margin:0 0 8px}h1{font-size:44px}h2{font-size:26px;margin-top:40px}
+p{margin:0 0 12px;max-width:62ch;color:#b4bcd6}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:center}
+.planet{position:relative;width:100%;max-width:680px;aspect-ratio:1}
+.planet img,.orbit{position:absolute;left:50%;top:50%;translate:-50% -50%}
+.orbit{width:90.6%;aspect-ratio:1;border-radius:50%;border:2px solid #4fd8e899;background:#4fd8e812}
+.s{width:62.5%}.b{width:75%}.atmos{width:93.75%}.shield{width:82.5%}
+.shield{--n:25;mask-image:conic-gradient(from -7.2deg,#000 calc(var(--n)*14.4deg),transparent 0);-webkit-mask-image:conic-gradient(from -7.2deg,#000 calc(var(--n)*14.4deg),transparent 0)}
+@keyframes spin{to{rotate:-360deg}}
+.spin{animation:spin 90s linear infinite}.fast{animation-duration:45s}
+.still .spin{animation-play-state:paused}
+label{display:flex;gap:10px;align-items:center;padding:8px 0}label.col{display:block}
+input[type=range]{width:100%;accent-color:#4fd8e8}input[type=checkbox]{width:20px;height:20px;accent-color:#4fd8e8}
+.wide{width:100%;height:auto;display:block;border-radius:8px}
+@media(max-width:760px){.top{grid-template-columns:1fr}h1{font-size:34px}}
+</style></head><body><main>
+<h1>Ember</h1><p>Seen from above the north pole, so the flat spin looks right. The shadow stays still while the surface turns.</p>
+<div class="top"><div class="planet" id="planet">
+<div class="orbit"></div><img class="atmos" src="preview_layer_atmosphere.png" alt="">
+<img class="s spin" src="preview_layer_surface.png" alt="Ember">
+<img class="s spin fast" id="clouds" src="preview_layer_clouds.png" alt=""><img class="s" id="shadow" src="preview_layer_shadow.png" alt="">
+<img class="b spin" id="houses" src="preview_layer_buildings.png" alt="">
+<img class="shield" id="ring" src="preview_layer_shield.png" alt="Shield ring"></div>
+<div><label class="col">Shield: <span id="n">25</span>%<input id="amount" type="range" min="0" max="25" value="25"></label>
+<label><input id="c" type="checkbox" checked>Clouds</label><label><input id="b" type="checkbox" checked>Buildings</label><label><input id="d" type="checkbox" checked>Shadow</label><label><input id="m" type="checkbox" checked>Spin</label></div></div>
+<h2>Flat or smooth?</h2><p>The first, flat planet and this one, with the same dragon and rocks.</p><img class="wide" src="preview_compare.png" alt="The flat and the smooth planet side by side">
+<h2>The whole screen</h2><p>As big as it is in the game.</p><img class="wide" src="preview_screen.png" alt="A full game screen">
+<h2>Exported layers</h2><p>Surface, buildings, clouds, shadow, atmosphere and shield. The white ones get their colour in Unity.</p><img class="wide" src="preview_layers.png" alt="The six layers side by side">
+</main><script>
+const $=i=>document.getElementById(i);
+$("amount").oninput=e=>{$("n").textContent=e.target.value;$("ring").style.setProperty("--n",e.target.value)};
+$("c").onchange=e=>$("clouds").hidden=!e.target.checked;$("b").onchange=e=>$("houses").hidden=!e.target.checked;$("d").onchange=e=>$("shadow").hidden=!e.target.checked;
+$("m").onchange=e=>$("planet").classList.toggle("still",!e.target.checked);
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)$("m").click();
+</script></body></html>
