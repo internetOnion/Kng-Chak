@@ -29,6 +29,10 @@ namespace KngChak.Tests
             SetField(combat, "<FlameConeDeg>k__BackingField", 50f);
             SetField(combat, "<FlamePushSpeed>k__BackingField", 12f);
             SetField(combat, "<PrimeDuration>k__BackingField", 5f);
+            SetField(combat, "<FlareConeDeg>k__BackingField", 100f);
+            SetField(combat, "<FlareTiltDeg>k__BackingField", 30f);
+            SetField(combat, "<FlareReach>k__BackingField", 12f);
+            SetField(combat, "<FlareHangTime>k__BackingField", 2f);
 
             var go = Make(new GameObject("Ship"));
             _ship = go.AddComponent<ShipController>(); // faces +Y, so the flame points at -Y
@@ -199,6 +203,72 @@ namespace KngChak.Tests
 
             Assert.IsTrue(behind.IsPrimed);
             Assert.IsFalse(inFront.IsPrimed);
+        }
+
+        [Test]
+        public void Orbit_flare_primes_a_rock_above_the_ship_and_makes_it_hang()
+        {
+            PutInOrbit();
+            var rock = MakeRock(new Vector2(0f, 17f));
+
+            _flame.Push(rock, Dt);
+
+            Assert.IsTrue(rock.IsPrimed);
+            Assert.IsTrue(rock.IsHanging);
+            Assert.AreEqual(new Vector3(0f, 17f, 0f), rock.transform.position, "the flare must not push");
+            rock.TickHang(1.9f);
+            Assert.IsTrue(rock.IsHanging);
+            rock.TickHang(0.2f);
+            Assert.IsFalse(rock.IsHanging);
+        }
+
+        [TestCase(5f, 12.6f)]  // behind the tail, where the normal flame would be
+        [TestCase(0f, 9f)]     // toward the planet
+        [TestCase(0f, 25f)]    // above, but past the reach
+        public void Rock_outside_the_orbit_flare_is_left_alone(float x, float y)
+        {
+            PutInOrbit();
+            var rock = MakeRock(new Vector2(x, y));
+
+            _flame.Push(rock, Dt);
+
+            Assert.IsFalse(rock.IsPrimed);
+            Assert.IsFalse(rock.IsHanging);
+        }
+
+        // the ship is above the planet: counter-clockwise flies toward -X, clockwise toward +X
+        [TestCase(1f, -5.6f, true)]
+        [TestCase(1f, 5.6f, false)]
+        [TestCase(-1f, 5.6f, true)]
+        [TestCase(-1f, -5.6f, false)]
+        public void Orbit_flare_leans_the_way_the_ship_circles(float orbitDirection, float rockX, bool caught)
+        {
+            PutInOrbit();
+            SetPrivate(_ship, "_orbitDir", orbitDirection);
+            var rock = MakeRock(new Vector2(rockX, 14.6f)); // about 70° to the side of straight up
+
+            _flame.Push(rock, Dt);
+
+            Assert.AreEqual(caught, rock.IsPrimed);
+            Assert.AreEqual(caught, rock.IsHanging);
+        }
+
+        [Test]
+        public void Normal_flame_does_not_make_a_rock_hang()
+        {
+            var rock = MakeRock(new Vector2(0f, -5f));
+
+            _flame.Push(rock, Dt);
+
+            Assert.IsFalse(rock.IsHanging);
+        }
+
+        // above the planet, flying along the track toward -X, engine off as in the game
+        private void PutInOrbit()
+        {
+            _ship.transform.SetPositionAndRotation(new Vector3(0f, 12.6f, 0f), Quaternion.Euler(0f, 0f, 90f));
+            SetPrivate(_ship, "<IsInOrbit>k__BackingField", true);
+            SetThrottle(0f);
         }
 
         private void SetThrottle(float value) => SetPrivate(_ship, "_throttle", value);

@@ -3,6 +3,7 @@ using System.Reflection;
 using KngChak.Arena;
 using KngChak.Combat;
 using KngChak.Data;
+using KngChak.Rocks;
 using KngChak.Ship;
 using NUnit.Framework;
 using UnityEditor;
@@ -12,7 +13,8 @@ namespace KngChak.Tests
 {
     /// <summary>
     /// The orbit lock: flying into the band locks the ship on, it circles and refuels by itself,
-    /// and steering outward, boosting or a bump lets it go. When the slingshot is ready, leaving launches a dive.
+    /// and leaving soon after launches a slingshot dive. A bit later steering outward just leaves,
+    /// and after a long stay only a boost or a bump lets it go.
     /// </summary>
     public class OrbitTests
     {
@@ -25,6 +27,8 @@ namespace KngChak.Tests
         private const float RelockDelay = 0.5f;
         private const float BoostCost = 30f;
         private const float MaxSpeed = 22f;
+        private const float HoldDelay = 3f;
+        private const float SlingshotWindow = 1.5f;
         private const float SlingshotSpeed = 42f;
         private const float SlingshotDuration = 0.5f;
         private const float SlingshotCooldown = 3.5f;
@@ -44,10 +48,12 @@ namespace KngChak.Tests
             Set(config, "OrbitSpeed", OrbitSpeed);
             Set(config, "OrbitSettle", 3.5f);
             Set(config, "OrbitExitConeDeg", 72f);
+            Set(config, "OrbitHoldDelay", HoldDelay);
             Set(config, "OrbitRelockDelay", RelockDelay);
             Set(config, "OrbitRefuelMultiplier", RefuelMultiplier);
             Set(config, "MaxSpeed", MaxSpeed);
             Set(config, "BoostSpeed", 46f);
+            Set(config, "SlingshotWindow", SlingshotWindow);
             Set(config, "SlingshotSpeed", SlingshotSpeed);
             Set(config, "SlingshotDuration", SlingshotDuration);
             Set(config, "SlingshotCooldown", SlingshotCooldown);
@@ -318,9 +324,12 @@ namespace KngChak.Tests
             LockOn();
             Steer(FromOut(0f));
             Assert.IsTrue(_ship.IsSlingshotting);
-            _ship.Bump(Vector2.zero); // cut the dive short, then straight back into orbit
+            _ship.Bump(Vector2.zero); // cut the dive short
 
-            LockOn(SlingshotCooldown - 0.1f);
+            const float pass = 0.5f;
+            Place(new Vector2(30f, 0f), Vector2.zero); // wait outside, so only the cooldown can stop the next launch
+            Coast(SlingshotCooldown - pass - 0.1f);
+            LockOn(pass);
             Steer(FromOut(0f));
             Assert.IsFalse(_ship.IsInOrbit);
             Assert.IsFalse(_ship.IsSlingshotting, "launched during the cooldown");
@@ -328,6 +337,93 @@ namespace KngChak.Tests
             LockOn();
             Steer(FromOut(0f));
             Assert.IsTrue(_ship.IsSlingshotting, "never ready again");
+        }
+
+        [Test]
+        public void A_quick_pass_can_still_launch_just_before_the_window_closes()
+        {
+            LockOn(SlingshotWindow - 0.1f);
+
+            Steer(FromOut(0f));
+
+            Assert.IsTrue(_ship.IsSlingshotting);
+        }
+
+        // ── Between the slingshot and the hold: a plain exit ─────────
+
+        [TestCase(SlingshotWindow + 0.1f)]
+        [TestCase(HoldDelay - 0.1f)]
+        public void Steering_outward_after_the_window_leaves_without_a_dive(float secondsInOrbit)
+        {
+            LockOn(secondsInOrbit);
+
+            Steer(FromOut(0f));
+
+            Assert.IsFalse(_ship.IsInOrbit);
+            Assert.IsFalse(_ship.IsSlingshotting);
+            Assert.IsFalse(_ship.IsBoosting);
+        }
+
+        [Test]
+        public void Boosting_after_the_window_is_a_plain_boost()
+        {
+            LockOn(SlingshotWindow + 0.1f);
+            float fuel = _ship.Fuel;
+
+            _ship.Step(true, FromOut(0f), 1f, true, false, Dt);
+
+            Assert.IsFalse(_ship.IsInOrbit);
+            Assert.IsTrue(_ship.IsBoosting);
+            Assert.IsFalse(_ship.IsSlingshotting);
+            Assert.AreEqual(fuel - BoostCost, _ship.Fuel, 1e-3f);
+        }
+
+        // ── Held by the orbit: only a boost gets out ────────────────────────
+
+        [TestCase(false)]
+        [TestCase(true)] // the cooldown makes no difference any more
+        public void Steering_outward_after_a_long_orbit_stays_in_orbit(bool coolingDown)
+        {
+            LockOn(HoldDelay + 0.1f);
+            if (coolingDown) CoolDown();
+
+            for (int i = 0; i < 60 * 2; i++) Steer(FromOut(0f));
+
+            Assert.IsTrue(_ship.IsInOrbit);
+            Assert.AreEqual(Track, _ship.transform.position.magnitude, 0.01f, "pulled off the track");
+        }
+
+        [TestCase(false, 0f, 90f)]  // no aim: along the track
+        [TestCase(true, 180f, 90f)] // at the planet: along the track
+        [TestCase(true, 0f, 0f)]    // outward: where it aims
+        [TestCase(true, -60f, -60f)]
+        public void Boosting_after_a_long_orbit_gets_out_with_a_plain_boost(bool aims, float aimFromOut, float leavesFromOut)
+        {
+            LockOn(HoldDelay + 0.1f);
+            float fuel = _ship.Fuel;
+            Vector2 leaves = FromOut(leavesFromOut);
+
+            _ship.Step(aims, aims ? FromOut(aimFromOut) : Vector2.zero, 1f, true, false, Dt);
+
+            Assert.IsFalse(_ship.IsInOrbit);
+            Assert.IsTrue(_ship.IsBoosting);
+            Assert.IsFalse(_ship.IsSlingshotting);
+            Assert.AreEqual(fuel - BoostCost, _ship.Fuel, 1e-3f);
+            Assert.Less(Vector2.Angle(leaves, _ship.Velocity), 1f);
+        }
+
+        [Test]
+        public void Coming_back_after_a_long_orbit_can_launch_again()
+        {
+            LockOn(HoldDelay + 1f);
+            _ship.Step(true, FromOut(0f), 1f, true, false, Dt);
+            Assert.IsFalse(_ship.IsInOrbit, "test setup: still in orbit");
+            _ship.Bump(Vector2.zero); // cut the boost short
+
+            LockOn();
+            Steer(FromOut(0f));
+
+            Assert.IsTrue(_ship.IsSlingshotting);
         }
 
         [Test]
@@ -394,7 +490,7 @@ namespace KngChak.Tests
             var arena = AssetDatabase.LoadAssetAtPath<ArenaConfig>("Assets/_Game/Data/ArenaConfig.asset");
             _ship = MakeShip(config, arena);
             Place(new Vector2(arena.OrbitTrackRadius, 0f), new Vector2(0f, config.OrbitSpeed));
-            Coast(1f);
+            Coast(config.SlingshotWindow * 0.5f);
             Assert.IsTrue(_ship.IsInOrbit, "test setup: not in orbit");
 
             Steer(FromOut(0f));
@@ -403,6 +499,23 @@ namespace KngChak.Tests
 
             float reached = ((Vector2)_ship.transform.position).magnitude;
             Assert.That(reached, Is.InRange(arena.OrbitRadius + 5f, arena.ArenaRadius * 0.75f), "too short, or flung across the arena");
+        }
+
+        [TestCase(0f)]  // straight at the planet
+        [TestCase(8f)]  // off to one side
+        public void With_the_game_tuning_flying_past_the_planet_launches_a_dive(float offset)
+        {
+            var config = AssetDatabase.LoadAssetAtPath<ShipConfig>("Assets/_Game/Data/ShipConfig.asset");
+            var arena = AssetDatabase.LoadAssetAtPath<ArenaConfig>("Assets/_Game/Data/ArenaConfig.asset");
+            _ship = MakeShip(config, arena);
+            Place(new Vector2(-arena.CamFar, offset), new Vector2(config.MaxSpeed, 0f));
+
+            // hold one direction the whole way: in on one side, round, and out on the other
+            for (int i = 0; i < 60 * 5 && !_ship.IsInOrbit; i++) Steer(Vector2.right);
+            Assert.IsTrue(_ship.IsInOrbit, "never locked on");
+            for (int i = 0; i < 60 * 5 && _ship.IsInOrbit; i++) Steer(Vector2.right);
+
+            Assert.IsTrue(_ship.IsSlingshotting);
         }
 
         [Test]
@@ -432,6 +545,7 @@ namespace KngChak.Tests
             Assert.Greater(turned, 360f);
             Assert.AreEqual(config.FuelMax, _ship.Fuel, "the tank didn't fill");
 
+            _ship.Step(true, FromOut(0f), 1f, true, false, Dt); // held by now, so it takes a boost
             int frames = 0;
             while (((Vector2)_ship.transform.position).magnitude < arena.CamFar && frames < 60 * 3)
             {
@@ -441,10 +555,38 @@ namespace KngChak.Tests
             Assert.Less(frames, 60 * 3, "couldn't fly back out");
         }
 
+        [Test]
+        public void With_the_game_tuning_circling_makes_a_rock_hang_but_never_holds_it_up_forever()
+        {
+            _ship = MakeShip(AssetDatabase.LoadAssetAtPath<ShipConfig>("Assets/_Game/Data/ShipConfig.asset"),
+                AssetDatabase.LoadAssetAtPath<ArenaConfig>("Assets/_Game/Data/ArenaConfig.asset"));
+            var flame = _ship.gameObject.AddComponent<FlamePush>();
+            SetField(flame, "_config", AssetDatabase.LoadAssetAtPath<CombatConfig>("Assets/_Game/Data/CombatConfig.asset"));
+            var rockObject = Make(new GameObject("Rock"));
+            rockObject.AddComponent<SpriteRenderer>(); // the prime glow tints it
+            var rock = rockObject.AddComponent<Rock>();
+            rock.transform.position = new Vector2(-18f, 0f); // over the far side of the track
+            LockOn();
+
+            int hanging = 0;
+            const int frames = 60 * 20; // several laps
+            for (int i = 0; i < frames; i++)
+            {
+                Coast();
+                flame.Push(rock, Dt);
+                if (rock.IsHanging) hanging++;
+                rock.TickHang(Dt);
+            }
+
+            Assert.IsTrue(rock.IsPrimed);
+            Assert.Greater(hanging, frames / 4, "hardly hangs");
+            Assert.Less(hanging, frames * 3 / 4, "circling holds the rock up almost all the time");
+        }
+
         // ── Helpers ──────────────────────────────────────────────────
 
-        // locked on and settled on the track after this long, circling counter-clockwise
-        private void LockOn(float seconds = 1f)
+        // locked on for this long, circling counter-clockwise on the track; by default short enough to launch a dive
+        private void LockOn(float seconds = 0.5f)
         {
             SetField(_ship, "_relockTimeLeft", 0f);
             Place(new Vector2(Track, 0f), new Vector2(0f, OrbitSpeed));

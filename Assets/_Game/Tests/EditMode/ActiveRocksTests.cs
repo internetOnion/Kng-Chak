@@ -58,6 +58,22 @@ namespace KngChak.Tests
         }
 
         [Test]
+        public void Hanging_rock_stays_put_and_lands_later()
+        {
+            var rock = AddRock(new Vector2(0f, 21f), fallSpeed: 2f, size: 1f);
+            var update = typeof(Rock).GetMethod("Update", BindingFlags.NonPublic | BindingFlags.Instance);
+
+            rock.Hang(100f);
+            Assert.That(rock.TimeToImpact, Is.EqualTo(105f).Within(1e-3f)); // 5 s of falling after the hang
+            update.Invoke(rock, null);
+            Assert.AreEqual(21f, rock.transform.position.y);
+
+            rock.TickHang(100f);
+            update.Invoke(rock, null);
+            Assert.Less(rock.transform.position.y, 21f, "the rock must fall again after the hang");
+        }
+
+        [Test]
         public void Primed_comet_falls_at_half_speed_until_the_prime_wears_off()
         {
             var comet = AddRock(new Vector2(0f, 41f), LoadType("Comet"));

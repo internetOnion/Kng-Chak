@@ -26,6 +26,8 @@ namespace KngChak.Rocks
         private float _flingTime;
         private float _flingLeft;
 
+        private float _hangLeft; // counts down while the rock hangs still (see Hang)
+
         private float _safeTimeLeft; // counts down while nothing can touch the rock (see MakeSafe)
 
         private SpriteRenderer _sr;
@@ -39,6 +41,9 @@ namespace KngChak.Rocks
         public float PrimeTimeLeft { get; private set; }
 
         public bool IsBroken { get; private set; }
+
+        /// <summary>True while the orbit flare holds the rock still: it doesn't fall.</summary>
+        public bool IsHanging => _hangLeft > 0f;
 
         /// <summary>True while the rock is falling: not broken and not landed on the planet.</summary>
         public bool IsInPlay => !IsBroken && !_landed;
@@ -67,7 +72,7 @@ namespace KngChak.Rocks
                 if (planet == null) return float.PositiveInfinity;
 
                 float distance = Vector2.Distance(transform.position, planet.transform.position) - HitDistance;
-                return Mathf.Max(0f, distance) / FallSpeed;
+                return Mathf.Max(0f, distance) / FallSpeed + _hangLeft;
             }
         }
 
@@ -108,6 +113,14 @@ namespace KngChak.Rocks
             _flingTime = time;
             _flingLeft = time;
         }
+
+        /// <summary>
+        /// Stops the rock's fall for <paramref name="duration"/> seconds. On a rock that already hangs it restarts the timer.
+        /// </summary>
+        public void Hang(float duration) => _hangLeft = duration;
+
+        /// <summary>Counts the hang down by <paramref name="dt"/> seconds; the rock falls again at 0.</summary>
+        public void TickHang(float dt) => _hangLeft = Mathf.Max(0f, _hangLeft - dt);
 
         /// <summary>
         /// Switches the hit circle off for <paramref name="duration"/> seconds, so neither the ship nor its flame
@@ -174,13 +187,15 @@ namespace KngChak.Rocks
         {
             TickPrime(Time.deltaTime);
             TickSafe(Time.deltaTime);
+            TickHang(Time.deltaTime);
             if (_arena == null || _rockType == null || IsBroken || _landed) return;
             PlanetHealth planet = FindPlanet();
             if (planet == null) return;
 
             Vector2 planetPos = planet.transform.position;
+            float fall = IsHanging ? 0f : FallSpeed * Time.deltaTime;
             Vector2 newPos = Vector2.MoveTowards(
-                (Vector2)transform.position + FlingStep(Time.deltaTime), planetPos, FallSpeed * Time.deltaTime);
+                (Vector2)transform.position + FlingStep(Time.deltaTime), planetPos, fall);
             transform.position = new Vector3(newPos.x, newPos.y, transform.position.z);
 
             if (Vector2.Distance(newPos, planetPos) <= HitDistance)

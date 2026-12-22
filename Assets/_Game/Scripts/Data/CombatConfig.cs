@@ -27,6 +27,7 @@ namespace KngChak.Data
         [field: SerializeField] public int DiveBreakHeal { get; private set; } = 2;         // planet heal in percent
         // shortcut: PERFECT heal comes straight from here; read it from the run values once #76 lands (Firebreak adds 2%)
         [field: SerializeField] public int PerfectHeal { get; private set; } = 6;           // planet heal in percent
+        [field: SerializeField] public float ComboWindow { get; private set; } = 6f;        // seconds without a combo break until the combo chain resets
 
         [Header("Clang")]
         [field: SerializeField] public float ClangBumpStrength { get; private set; } = 20f; // speed the ship bounces off an unprimed iron at (harder than a plain bump)
@@ -39,6 +40,12 @@ namespace KngChak.Data
         [field: SerializeField] public float FlameConeDeg { get; private set; } = 50f;      // full width of the push cone behind the ship
         [field: SerializeField] public float FlamePushSpeed { get; private set; } = 12f;    // speed a rock with PushMass 1 is pushed away at
         [field: SerializeField] public float PrimeDuration { get; private set; } = 6f;      // seconds a rock stays primed after the flame last touched it
+
+        [Header("Orbit flare")]
+        [field: SerializeField] public float FlareConeDeg { get; private set; } = 100f;     // full width of the fan that opens away from the planet while in orbit
+        [field: SerializeField] public float FlareTiltDeg { get; private set; } = 30f;      // how far the fan leans toward the way the ship circles, so rocks are caught early enough to aim a dive at them
+        [field: SerializeField] public float FlareReach { get; private set; } = 12f;        // how far the fan reaches from the ship
+        [field: SerializeField] public float FlareHangTime { get; private set; } = 2f;      // seconds a rock hangs still after the fan last touched it; keep it well under one lap (about 4.4 s), or circling holds rocks up forever
 
         /// <summary>Score for breaking a rock this way.</summary>
         public int ScoreFor(BreakKind kind) => kind switch
