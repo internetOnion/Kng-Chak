@@ -58,6 +58,70 @@ namespace KngChak.Tests
         }
 
         [Test]
+        public void Primed_comet_falls_at_half_speed_until_the_prime_wears_off()
+        {
+            var comet = AddRock(new Vector2(0f, 41f), LoadType("Comet"));
+            Assert.That(comet.FallSpeed, Is.EqualTo(7.5f).Within(1e-4f));
+
+            comet.Prime(6f);
+            Assert.That(comet.FallSpeed, Is.EqualTo(3.75f).Within(1e-4f));
+            comet.TickPrime(5f);
+            Assert.That(comet.FallSpeed, Is.EqualTo(3.75f).Within(1e-4f));
+
+            comet.TickPrime(1f);
+            Assert.That(comet.FallSpeed, Is.EqualTo(7.5f).Within(1e-4f));
+
+            comet.Prime(6f); // heated again
+            Assert.That(comet.FallSpeed, Is.EqualTo(3.75f).Within(1e-4f));
+        }
+
+        [TestCase("Rock")]
+        [TestCase("Shard")]
+        [TestCase("Iron")]
+        [TestCase("Cluster")]
+        public void Other_rocks_keep_their_speed_while_primed(string typeName)
+        {
+            var type = LoadType(typeName);
+            var rock = AddRock(new Vector2(0f, 41f), type);
+
+            rock.Prime(6f);
+
+            Assert.Greater(type.FallSpeed, 0f);
+            Assert.AreEqual(type.FallSpeed, rock.FallSpeed);
+        }
+
+        [Test]
+        public void Primed_comet_covers_half_the_distance_of_an_unprimed_one()
+        {
+            var start = new Vector2(0f, 41f);
+            var cold = AddRock(start, LoadType("Comet"));
+            var hot = AddRock(start, LoadType("Comet"));
+            hot.Prime(6f);
+
+            // one frame of the real fall, the same length for both
+            var update = typeof(Rock).GetMethod("Update", BindingFlags.NonPublic | BindingFlags.Instance);
+            update.Invoke(cold, null);
+            update.Invoke(hot, null);
+
+            float coldFall = start.y - cold.transform.position.y;
+            Assert.Greater(coldFall, 0f);
+            Assert.That(start.y - hot.transform.position.y, Is.EqualTo(coldFall / 2f).Within(1).Percent);
+        }
+
+        [Test]
+        public void TimeToImpact_uses_the_slowed_speed_while_primed()
+        {
+            var comet = AddRock(new Vector2(0f, 41f), LoadType("Comet"));
+            float fullSpeedTime = comet.TimeToImpact;
+
+            comet.Prime(6f);
+            Assert.That(comet.TimeToImpact, Is.EqualTo(2f * fullSpeedTime).Within(1e-4f));
+
+            comet.TickPrime(6f);
+            Assert.That(comet.TimeToImpact, Is.EqualTo(fullSpeedTime).Within(1e-4f));
+        }
+
+        [Test]
         public void SoonestImpact_goes_by_time_not_distance()
         {
             AddRock(new Vector2(0f, 21f), fallSpeed: 1f);              // near but slow: 10 s
@@ -90,7 +154,11 @@ namespace KngChak.Tests
             var type = Make(ScriptableObject.CreateInstance<RockTypeDefinition>());
             SetField(type, "<FallSpeed>k__BackingField", p => p.floatValue = fallSpeed);
             SetField(type, "<Size>k__BackingField", p => p.floatValue = size);
+            return AddRock(position, type);
+        }
 
+        private Rock AddRock(Vector2 position, RockTypeDefinition type)
+        {
             var go = Make(new GameObject("Rock"));
             go.transform.position = position;
             go.AddComponent<SpriteRenderer>(); // Rock tints its sprite, as on the prefab
@@ -102,6 +170,14 @@ namespace KngChak.Tests
             var inFlight = typeof(RockSpawner).GetField("_rockInFlight", BindingFlags.NonPublic | BindingFlags.Instance);
             ((List<Rock>)inFlight.GetValue(_spawner)).Add(rock);
             return rock;
+        }
+
+        // the game's own rock type, so the tests cover its real numbers
+        private static RockTypeDefinition LoadType(string name)
+        {
+            var type = AssetDatabase.LoadAssetAtPath<RockTypeDefinition>($"Assets/_Game/Data/Rocks/RockType_{name}.asset");
+            Assert.IsNotNull(type, $"no rock type {name}");
+            return type;
         }
 
         private T Make<T>(T obj) where T : Object

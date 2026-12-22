@@ -43,21 +43,31 @@ namespace KngChak.Rocks
         /// <summary>True while the rock is falling: not broken and not landed on the planet.</summary>
         public bool IsInPlay => !IsBroken && !_landed;
 
+        /// <summary>How fast the rock falls right now: its type's speed, slowed while it's primed if the type says so.</summary>
+        public float FallSpeed
+        {
+            get
+            {
+                if (_rockType == null) return 0f;
+                return IsPrimed ? _rockType.FallSpeed * _rockType.PrimedSpeedFactor : _rockType.FallSpeed;
+            }
+        }
+
         /// <summary>
-        /// Seconds until the rock hits the planet if nothing stops it. Never below 0.
+        /// Seconds until the rock hits the planet at its current speed if nothing stops it. Never below 0.
         /// Infinity when it can't hit: it's out of play, doesn't fall, or the scene has no planet.
         /// </summary>
         public float TimeToImpact
         {
             get
             {
-                if (!IsInPlay || _arena == null || _rockType == null || _rockType.FallSpeed <= 0f)
+                if (!IsInPlay || _arena == null || _rockType == null || FallSpeed <= 0f)
                     return float.PositiveInfinity;
                 PlanetHealth planet = FindPlanet();
                 if (planet == null) return float.PositiveInfinity;
 
                 float distance = Vector2.Distance(transform.position, planet.transform.position) - HitDistance;
-                return Mathf.Max(0f, distance) / _rockType.FallSpeed;
+                return Mathf.Max(0f, distance) / FallSpeed;
             }
         }
 
@@ -170,7 +180,7 @@ namespace KngChak.Rocks
 
             Vector2 planetPos = planet.transform.position;
             Vector2 newPos = Vector2.MoveTowards(
-                (Vector2)transform.position + FlingStep(Time.deltaTime), planetPos, _rockType.FallSpeed * Time.deltaTime);
+                (Vector2)transform.position + FlingStep(Time.deltaTime), planetPos, FallSpeed * Time.deltaTime);
             transform.position = new Vector3(newPos.x, newPos.y, transform.position.z);
 
             if (Vector2.Distance(newPos, planetPos) <= HitDistance)
