@@ -7,9 +7,9 @@ namespace KngChak.Flow
         Ram = 0,
         /// <summary>A break on a rock the flame primed.</summary>
         PushBreak = 1,
-        /// <summary>A break during a slingshot dive. Not raised until #47 and #62.</summary>
+        /// <summary>A break during a slingshot dive. Not raised until #47.</summary>
         DiveBreak = 2,
-        /// <summary>A primed rock broken by a slingshot. Not raised until #47 and #62.</summary>
+        /// <summary>A primed rock broken by a slingshot. Not raised until #47.</summary>
         Perfect = 3
     }
 }

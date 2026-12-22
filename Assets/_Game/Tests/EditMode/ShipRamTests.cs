@@ -222,6 +222,45 @@ namespace KngChak.Tests
             CollectionAssert.AreEqual(new[] { (expected, rock.RockType, new Vector2(0.5f, 1f)) }, events);
         }
 
+        [TestCase(false, 1, new int[0])]
+        [TestCase(true, 3, new[] { 3 })]
+        public void Break_scores_and_heals_by_kind(bool primed, int score, int[] heals)
+        {
+            StartBoost();
+            var rock = MakeRock(new Vector2(0f, 1f));
+            if (primed) rock.Prime();
+            var scores = new List<int>();
+            var healed = new List<int>();
+            System.Action<int> onScore = scores.Add;
+            System.Action<int> onHeal = h => { if (h > 0) healed.Add(h); }; // a plain ram asks for 0, which the planet ignores
+            GameEvents.OnScoreAdded += onScore;
+            GameEvents.OnPlanetHealRequested += onHeal;
+            try
+            {
+                _ram.Ram(rock);
+            }
+            finally
+            {
+                GameEvents.OnScoreAdded -= onScore;
+                GameEvents.OnPlanetHealRequested -= onHeal;
+            }
+
+            CollectionAssert.AreEqual(new[] { score }, scores);
+            CollectionAssert.AreEqual(heals, healed);
+        }
+
+        [TestCase(BreakKind.Ram, 1, 0)]
+        [TestCase(BreakKind.PushBreak, 3, 3)]
+        [TestCase(BreakKind.DiveBreak, 3, 2)]
+        [TestCase(BreakKind.Perfect, 6, 6)]
+        public void Config_gives_score_and_heal_per_kind(BreakKind kind, int score, int heal)
+        {
+            var config = Make(ScriptableObject.CreateInstance<CombatConfig>());
+
+            Assert.AreEqual(score, config.ScoreFor(kind));
+            Assert.AreEqual(heal, config.HealFor(kind));
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void Soft_nose_bumps_ship_and_rock_apart(bool primed)
