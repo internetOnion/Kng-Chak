@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kng Chak · Rocks</title>
+<link href="https://fonts.googleapis.com/css2?family=Atomic+Age&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#141a33;color:#e9ecf5;font:17px/1.55 Jost,system-ui,sans-serif}
+.w{max-width:1080px;margin:0 auto;padding:40px 16px 64px}
+h1,h2{font-family:"Atomic Age",serif;font-weight:400;line-height:1.1;margin:0 0 8px}h1{font-size:44px}h2{font-size:26px}
+p{margin:0 0 12px;max-width:62ch;color:#b4bcd6}
+.bar{position:sticky;top:0;z-index:2;background:#141a33;padding:12px 0;display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 16px Jost,sans-serif;color:#e9ecf5;background:#0e0f22;border:1px solid #3a4676;border-radius:8px;padding:9px 16px;cursor:pointer}
+button[aria-pressed=true]{background:#e9ecf5;color:#141a33}button:focus-visible{outline:2px solid #4fd8e8;outline-offset:2px}
+.line{width:100%;height:auto;display:block}
+.type{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center;padding:20px 0;border-top:1px solid #27305a}
+.v{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.v img{width:100%;height:auto;display:block}
+.phone{overflow-x:auto;margin:12px 0 36px}.phone img{display:block;max-width:none}
+li{margin:6px 0;max-width:66ch}
+@media(max-width:700px){.type{grid-template-columns:1fr;gap:10px}h1{font-size:34px}}
+</style></head><body><div class="w">
+<h1>Rocks</h1><p>Faceted stone with a crack network. The cracks glow when a rock is primed, and it breaks along the same lines.</p>
+<div class="bar" role="group" aria-label="Rock state"><button data-s="" aria-pressed="true">Normal</button><button data-s="_gold" aria-pressed="false">Primed, gold</button><button data-s="_magenta" aria-pressed="false">Primed, magenta</button><button data-s="_break" aria-pressed="false">Broken</button></div>
+<img class="line" id="line" src="preview_lineup_normal.png" alt="All five rock types at their true relative sizes">
+<section class="type"><div><h2>Shard</h2><p>Long, pointed splinter. Snaps in two.</p></div><div class="v"><img data-k="shard_a" src="preview_shard_a.png" alt="Shard, variant A"><img data-k="shard_b" src="preview_shard_b.png" alt="Shard, variant B"><img data-k="shard_c" src="preview_shard_c.png" alt="Shard, variant C"></div></section>
+<section class="type"><div><h2>Rock</h2><p>Chunky boulder, the baseline. Breaks into four.</p></div><div class="v"><img data-k="rock_a" src="preview_rock_a.png" alt="Rock, variant A"><img data-k="rock_b" src="preview_rock_b.png" alt="Rock, variant B"><img data-k="rock_c" src="preview_rock_c.png" alt="Rock, variant C"></div></section>
+<section class="type"><div><h2>Comet</h2><p>Round ice ball. The tail is its own sprite, so it can turn with the flight.</p></div><div class="v"><img data-k="comet_a" src="preview_comet_a.png" alt="Comet, variant A"><img data-k="comet_b" src="preview_comet_b.png" alt="Comet, variant B"><img data-k="comet_c" src="preview_comet_c.png" alt="Comet, variant C"></div></section>
+<section class="type"><div><h2>Iron</h2><p>Bevelled metal slab with bolts, the only straight-edged rock.</p></div><div class="v"><img data-k="iron_a" src="preview_iron_a.png" alt="Iron, variant A"><img data-k="iron_b" src="preview_iron_b.png" alt="Iron, variant B"><img data-k="iron_c" src="preview_iron_c.png" alt="Iron, variant C"></div></section>
+<section class="type"><div><h2>Cluster</h2><p>Three shards on a dark core. It splits into the three you can see.</p></div><div class="v"><img data-k="cluster_a" src="preview_cluster_a.png" alt="Cluster, variant A"><img data-k="cluster_b" src="preview_cluster_b.png" alt="Cluster, variant B"><img data-k="cluster_c" src="preview_cluster_c.png" alt="Cluster, variant C"></div></section>
+<section class="type" style="display:block"><h2>Phone size</h2><p>15.4 px per unit, the size on a 1080 px tall phone screen. Shown at one image pixel per page pixel.</p>
+<div class="phone"><img id="phone" src="preview_phone_normal.png" alt="The five rocks at phone size"></div>
+<h2>To decide</h2><ul>
+<li>Gold cracks are hard to see on the pale comet; magenta is clear. Should the comet skip gold and go straight to magenta?</li>
+<li>Issue #83 also lists a golden rock, but the design doc and the rock data don't have one. Is it still wanted?</li>
+<li>The design doc says a Cluster splits into 4; the game data says 3. The art shows 3.</li></ul></section>
+</div><script>
+const b=document.querySelectorAll("button");b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.setAttribute("aria-pressed",y===x));const s=x.dataset.s;
+document.querySelectorAll("[data-k]").forEach(i=>i.src="preview_"+i.dataset.k+s+".png");
+const t=s==="_gold"||s==="_magenta"?s:"_normal";line.src="preview_lineup"+t+".png";phone.src="preview_phone"+t+".png"});
+</script></body></html>
