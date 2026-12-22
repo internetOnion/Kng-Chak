@@ -52,3 +52,7 @@ Outside `_Game`: `Assets/Settings/` holds the URP and Input System settings (don
 - [Art guide](Docs/kng-chak-art-guide.md): style, palette, sizes, file names, sorting layers
 - [Design doc (Google Doc)](https://docs.google.com/document/d/1-vzbE6LcHQEDjmcx1szRkzakfpakmHI4E8A8iBscnC0/edit): the full game design
 - [Web prototype](https://claude.ai/artifact/Lw1S4YxvqTmsVDobWLrnEz): play the design before we build it in Unity
+
+## Credits
+
+- **Nebula background:** adapted from ["Space nebula HDRI panorama 360 skydome"](https://sketchfab.com/3d-models/none-5764c31489ad4504a8e49e1cde22ed3a) by [Aliaksandr.melas](https://sketchfab.com/alexandr.melas), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped and recoloured.
