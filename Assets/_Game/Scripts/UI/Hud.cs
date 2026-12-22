@@ -194,9 +194,18 @@ namespace KngChak.UI
 
             var bar = NewRect("HpBar", _safeRoot);
             Place(bar, new Vector2(0f, -Margin - 80f), new Vector2(BarWidth, BarHeight));
-            MakeImage(bar, "Track", HpBar.Track, stretch: true);
+            var art = UiArt.Current;
+            if (art.HpFrame != null) UiBuild.Sprite(bar, "Frame", art.HpFrame, new Vector2(-28f, 0f));   // off centre: it has the planet badge on the left
+            else MakeImage(bar, "Track", HpBar.Track, stretch: true);
             var hpImage = MakeImage(bar, "HP", HpBar.Healthy, stretch: true);
-            var shieldImage = MakeImage(bar, "Shield", HpBar.Shield, stretch: true);
+            hpImage.sprite = art.HpFill;
+            var shieldImage = MakeImage(bar, "Shield", art.HpShield != null ? Color.white : HpBar.Shield, stretch: true);
+            if (art.HpShield != null)
+            {
+                shieldImage.sprite = art.HpShield;
+                shieldImage.type = Image.Type.Tiled;
+            }
+            if (art.HpMarks != null) UiBuild.Sprite(bar, "Marks", art.HpMarks);
             _bar = bar.gameObject.AddComponent<HpBar>();
             _bar.Init(hpImage.rectTransform, hpImage, shieldImage.rectTransform);
 
@@ -205,7 +214,7 @@ namespace KngChak.UI
             var hp = _hpText.rectTransform;
             hp.anchorMin = hp.anchorMax = new Vector2(1f, 0.5f);
             hp.pivot = new Vector2(0f, 0.5f);
-            hp.anchoredPosition = new Vector2(14f, 0f);
+            hp.anchoredPosition = new Vector2(26f, 0f);   // clear of the frame
             hp.sizeDelta = new Vector2(100f, 40f);
 
             _shieldText = MakeText(bar, "ShieldNumber", "", _uiFont, NumberSize);
@@ -214,7 +223,7 @@ namespace KngChak.UI
             var sh = _shieldText.rectTransform;
             sh.anchorMin = sh.anchorMax = new Vector2(1f, 0.5f);
             sh.pivot = new Vector2(0f, 0.5f);
-            sh.anchoredPosition = new Vector2(100f, 0f);
+            sh.anchoredPosition = new Vector2(114f, 0f);
             sh.sizeDelta = new Vector2(80f, 40f);
             _shieldText.gameObject.SetActive(false);
 
