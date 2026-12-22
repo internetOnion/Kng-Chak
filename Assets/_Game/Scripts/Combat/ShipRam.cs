@@ -21,6 +21,7 @@ namespace KngChak.Combat
         private RockSpawner _spawner; // the rocks the aim assist can turn toward
         // shortcut: the window comes straight from CombatConfig; read it from the run values once #76 lands (Tempered Tip)
         private float _spearTimeLeft; // counts down while the spear is out
+        private bool _spearFromDive;  // the spear came out for a slingshot dive, not a boost; it outlasts the dive a little
         private bool _wasBoosting;
 
         /// <summary>True while the nose is a spear: from the start of a boost until the spear window ends.</summary>
@@ -93,7 +94,11 @@ namespace KngChak.Combat
         public void TickSpear(float dt)
         {
             FindShip();
-            if (_ship.IsBoosting && !_wasBoosting) _spearTimeLeft = _config.SpearWindow;
+            if (_ship.IsBoosting && !_wasBoosting)
+            {
+                _spearTimeLeft = _config.SpearWindow;
+                _spearFromDive = _ship.IsSlingshotting;
+            }
             else _spearTimeLeft -= dt;
             _wasBoosting = _ship.IsBoosting;
         }
@@ -128,8 +133,9 @@ namespace KngChak.Combat
             bool armored = IsArmored(rock);
             if (front && IsSpearOut && !armored)
             {
-                // shortcut: only Ram and PushBreak are raised here; DiveBreak and PERFECT need the slingshot (#47)
-                BreakKind kind = rock.IsPrimed ? BreakKind.PushBreak : BreakKind.Ram;
+                BreakKind kind = _spearFromDive
+                    ? (rock.IsPrimed ? BreakKind.Perfect : BreakKind.DiveBreak)
+                    : (rock.IsPrimed ? BreakKind.PushBreak : BreakKind.Ram);
                 rock.Break(kind);
                 GameEvents.ScoreAdded(_config.ScoreFor(kind));
                 GameEvents.PlanetHealRequested(_config.HealFor(kind));
