@@ -8,8 +8,9 @@ Puts the finished art from `Docs/` into `Sandbox_Onion`, to test it with the gam
 | `SandboxPlanetArt` | Ember's layers, and a shield plate per percent of shield (#82) |
 | `SandboxRockArt` | Rock variants, crack glow, comet tail, break pieces (#83) |
 | `SandboxShipArt` | Dragon and its flame (#80) |
+| `SandboxUiArt` | Logo, buttons and icons on every menu, HP bar, pause button and radar frame (#94) |
 
-The sprites are copies from `Docs/planet`, `Docs/background` and `Docs/rocks`. `kc_ship_*` are frames rendered from `Docs/ship/dragon/kc_dragon_realistic.blend` with its top camera: 48 px per unit for the dragon, 32 for the flame.
+The sprites are copies from `Docs/planet`, `Docs/background`, `Docs/rocks` and `Docs/ui`. `kc_ship_*` are frames rendered from `Docs/ship/dragon/kc_dragon_realistic.blend` with its top camera: 48 px per unit for the dragon, 32 for the flame.
 
 ## Credit
 The nebula is adapted from ["Space nebula HDRI panorama 360 skydome"](https://sketchfab.com/3d-models/none-5764c31489ad4504a8e49e1cde22ed3a) by [Aliaksandr.melas](https://sketchfab.com/alexandr.melas), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We cropped it and changed its colours.
