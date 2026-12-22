@@ -32,5 +32,12 @@ namespace KngChak.Data
         [field: SerializeField] public float FuelMax { get; private set; } = 100f;
         [field: SerializeField] public float BoostCost { get; private set; } = 30f;   // one "segment": the fuel one boost burst uses
         [field: SerializeField] public float FuelRegen { get; private set; } = 7f;    // fuel per second, refilled while not boosting
+
+        [Header("Orbit")]
+        [field: SerializeField] public float OrbitSpeed { get; private set; } = 18f;          // speed along the track; reached at ThrustAccel
+        [field: SerializeField] public float OrbitSettle { get; private set; } = 3.5f;        // how quickly the ship eases onto the track, higher = snappier
+        [field: SerializeField] public float OrbitExitConeDeg { get; private set; } = 72f;    // steering within this angle of straight out leaves orbit
+        [field: SerializeField] public float OrbitRelockDelay { get; private set; } = 0.5f;   // seconds after leaving before the ship can lock on again
+        [field: SerializeField] public float OrbitRefuelMultiplier { get; private set; } = 4f; // fuel refills this many times faster in orbit
     }
 }
