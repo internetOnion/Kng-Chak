@@ -5,6 +5,7 @@ namespace KngChak.Combat
     /// <summary>
     /// Lives on the Ship. Draws the flame while the engine burns: a jet behind the ship, and a faint fan
     /// that covers exactly the area where <see cref="FlamePush"/> pushes rocks.
+    /// In orbit both point away from the planet, matching the orbit flare.
     /// </summary>
     // shortcut: placeholder look; the flame shader (#81) replaces it
     [RequireComponent(typeof(FlamePush))]
@@ -53,6 +54,9 @@ namespace KngChak.Combat
             if (_root.activeSelf != on) _root.SetActive(on);
             if (!on) return;
 
+            // the flame is drawn pointing down, so turn it to where it really points
+            _root.transform.rotation = Quaternion.Euler(0f, 0f, Vector2.SignedAngle(Vector2.down, _flame.Direction));
+
             if (_flame.ConeDeg != _drawnCone) DrawFan(_flame.ConeDeg);
 
             // the fan is drawn with radius 1, so its scale is the reach; the jet's tip ends at the reach too
@@ -95,7 +99,7 @@ namespace KngChak.Combat
             fanRenderer.sortingOrder = -2;
         }
 
-        // A slice of a circle with radius 1: the tip at the ship, opening downward (out of the tail)
+        // A slice of a circle with radius 1: the tip at the ship, opening downward
         private void DrawFan(float coneDeg)
         {
             _drawnCone = coneDeg;

@@ -27,6 +27,7 @@ MonoBehaviour:
   <PushBreakHeal>k__BackingField: 3
   <DiveBreakHeal>k__BackingField: 2
   <PerfectHeal>k__BackingField: 6
+  <ComboWindow>k__BackingField: 6
   <ClangBumpStrength>k__BackingField: 20
   <ClangStunTime>k__BackingField: 0.6
   <FlameReachMin>k__BackingField: 5
@@ -35,3 +36,7 @@ MonoBehaviour:
   <FlameConeDeg>k__BackingField: 50
   <FlamePushSpeed>k__BackingField: 12
   <PrimeDuration>k__BackingField: 6
+  <FlareConeDeg>k__BackingField: 100
+  <FlareTiltDeg>k__BackingField: 30
+  <FlareReach>k__BackingField: 12
+  <FlareHangTime>k__BackingField: 2

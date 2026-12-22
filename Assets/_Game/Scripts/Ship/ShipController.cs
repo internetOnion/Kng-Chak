@@ -1,12 +1,8 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.EnhancedTouch;
 using KngChak.Data;
 using KngChak.Flow;
-using ETouch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 namespace KngChak.Ship
 {
@@ -49,9 +45,16 @@ namespace KngChak.Ship
 
         /// <summary>
         /// True while the ship is locked into orbit: it circles the planet by itself and refuels faster.
-        /// Steering outward or boosting launches a slingshot dive, or just leaves while the dive cools down. A bump ends it too.
+        /// Leaving goes in three stages. On a quick pass, steering outward or boosting launches a slingshot dive
+        /// (a plain exit while the dive cools down). Then steering outward just leaves.
+        /// In the end the orbit holds the ship until it boosts. A bump always ends it.
         /// </summary>
         public bool IsInOrbit { get; private set; }
+
+        /// <summary>
+        /// Which way the ship circles the planet in orbit: 1 = counter-clockwise, -1 = clockwise.
+        /// </summary>
+        public float OrbitDirection => _orbitDir;
 
         /// <summary>
         /// True while a clang has stunned the ship: no steering, thrust, brake or boost, and it shows grey.
@@ -78,7 +81,11 @@ namespace KngChak.Ship
 
         [SerializeField] private ArenaConfig _arena;
 
-        private Camera _cam;
+        [SerializeField] private InputActionAsset _controls; // Ship.inputactions, switched on and fed by ShipInput
+
+        private InputAction _move;  // where to steer, with its length (0–1) as how hard
+        private InputAction _boost; // a tap
+        private InputAction _brake; // held
 
         private float _throttle;
 
@@ -87,19 +94,13 @@ namespace KngChak.Ship
         private float _slingshotCooldownLeft; // counts down after a launch; ≤ 0 = ready
         private float _stunTimeLeft;    // counts down while stunned; ≤ 0 = not stunned
 
+        private float _orbitTime;       // seconds since the ship locked on
         private float _orbitDir = 1f;   // which way the ship circles: 1 = counter-clockwise, -1 = clockwise
         private float _relockTimeLeft;  // counts down after leaving orbit; > 0 = can't lock on yet
 
         private static readonly Color StunGrey = new Color(0.5f, 0.5f, 0.5f);
         private SpriteRenderer _sprite;
         private Color _spriteColor;     // the ship's own tint, put back when the stun ends
-
-        private bool _touchMode;        // true once a finger touched the screen, until the mouse is clicked again
-        private int _stickTouchId = -1; // the finger holding the stick; -1 = none
-        private Vector2 _stickOrigin;   // where that finger landed, in screen pixels
-
-        private PointerEventData _uiPointer;                          // reused for UI checks, so no garbage each tap
-        private readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
 
         private Vector3 _startPosition; // where a new run puts the ship back
         private Quaternion _startRotation;
@@ -126,7 +127,9 @@ namespace KngChak.Ship
 
         private void Awake()
         {
-            _cam = Camera.main;
+            _move = _controls.FindAction("Ship/Move", throwIfNotFound: true);
+            _boost = _controls.FindAction("Ship/Boost", throwIfNotFound: true);
+            _brake = _controls.FindAction("Ship/Brake", throwIfNotFound: true);
             Fuel = _config.FuelMax;
             _startPosition = transform.position;
             _startRotation = transform.rotation;
@@ -134,17 +137,14 @@ namespace KngChak.Ship
             if (_sprite != null) _spriteColor = _sprite.color;
         }
 
-        // EnhancedTouch reports a touch's Began phase even when it goes down and up within one frame
         private void OnEnable()
         {
-            EnhancedTouchSupport.Enable();
             GameEvents.OnRunStarted += ResetForRun;
             GameEvents.OnRockBroken += RefuelOnPrimedBreak;
         }
 
         private void OnDisable()
         {
-            EnhancedTouchSupport.Disable();
             GameEvents.OnRunStarted -= ResetForRun;
             GameEvents.OnRockBroken -= RefuelOnPrimedBreak;
         }
@@ -156,15 +156,12 @@ namespace KngChak.Ship
             // so a click on those screens doesn't turn the ship or spend fuel on a boost
             if (dt <= 0f) return;
 
-            // touch controls when a finger was the last input, otherwise the PC mouse controls
-            if (!TryReadTouch(out bool hasWant, out Vector2 want, out float wantThrottle,
-                    out bool boostPressed, out bool braking))
-            {
-                hasWant = TryReadCursor(out want, out wantThrottle);
-                ReadButtons(out boostPressed, out braking);
-            }
+            Vector2 move = _move.ReadValue<Vector2>();
+            float strength = move.magnitude;
+            bool hasWant = strength > 0f;
+            Vector2 want = hasWant ? move / strength : Vector2.zero;
 
-            Step(hasWant, want, wantThrottle, boostPressed, braking, dt);
+            Step(hasWant, want, Mathf.Clamp01(strength), _boost.WasPressedThisFrame(), _brake.IsPressed(), dt);
         }
 
         /// <summary>
@@ -186,9 +183,10 @@ namespace KngChak.Ship
             _slingshotCooldownLeft -= dt;
             if (IsInOrbit)
             {
+                _orbitTime += dt;
                 bool steersOutward = SteersOutward(transform.position);
-                if ((steersOutward || boostPressed) && _slingshotCooldownLeft <= 0f) Slingshot(transform.position, steersOutward);
-                else if (steersOutward) LeaveOrbit();
+                if ((steersOutward || boostPressed) && CanSlingshot) Slingshot(transform.position, steersOutward);
+                else if (steersOutward && !IsHeldByOrbit) LeaveOrbit();
             }
 
             // turn the nose toward the cursor, bent a little toward a rock by the aim assist
@@ -202,10 +200,10 @@ namespace KngChak.Ship
                 _boostTimeLeft = _config.BoostDuration;
                 _burstIsSlingshot = false;
                 // boost = instant sharp turn: fire where you aim, not where the nose was.
-                // Out of orbit it fires along the track: aiming outward already left orbit above, so the aim here is no way out
+                // Out of orbit it fires along the track, unless the aim is outward: any other aim is no way out
                 if (IsInOrbit)
                 {
-                    PointNose(TrackDirection(transform.position));
+                    PointNose(SteersOutward(transform.position) ? HeldDirection : TrackDirection(transform.position));
                     LeaveOrbit();
                 }
                 else if (hasWant) PointNose(want);
@@ -289,10 +287,17 @@ namespace KngChak.Ship
                 && _relockTimeLeft <= 0f && !IsStunned && !SteersOutward(pos);
         }
 
+        // Only a quick pass through orbit slings the ship.
+        private bool CanSlingshot => _orbitTime <= _config.SlingshotWindow && _slingshotCooldownLeft <= 0f;
+
+        // After a long stay the ship can't steer out any more: it takes a boost.
+        private bool IsHeldByOrbit => _orbitTime > _config.OrbitHoldDelay;
+
         // Locks on, circling the way the ship was already moving around the planet.
         private void EnterOrbit(Vector2 pos)
         {
             IsInOrbit = true;
+            _orbitTime = 0f;
             _orbitDir = Vector2.Dot(Velocity, Vector2.Perpendicular(pos)) >= 0f ? 1f : -1f;
             _boostTimeLeft = 0f; // the orbit catches a boosting ship
             IsBoosting = false;
@@ -319,8 +324,7 @@ namespace KngChak.Ship
         // One frame of circling the planet: eases onto the track and up (or down) to orbit speed.
         private void FollowOrbit(float dt)
         {
-            // the orbit carries the ship, so the engine and its flame are off
-            // shortcut: the flame that fans outward in orbit comes with the orbit flare (#65)
+            // the orbit carries the ship, so the engine is off; FlamePush fans the flame outward instead
             Throttle = 0f;
 
             Vector2 pos = transform.position;
@@ -400,120 +404,6 @@ namespace KngChak.Ship
             _slingshotCooldownLeft = 0f;
             AimBend = 0f;
             if (_sprite != null) _sprite.color = _spriteColor;
-        }
-
-        // Where the cursor wants the ship to go, and how hard (0–1).
-        // Returns false when there's no mouse, the cursor is on top of the ship, or it's over a UI button.
-        private bool TryReadCursor(out Vector2 want, out float throttle)
-        {
-            want = default;
-            throttle = 0f;
-
-            var mouse = Mouse.current;
-            if (mouse == null) return false;
-            Vector2 screen = mouse.position.ReadValue();
-            if (IsOverUI(screen)) return false;   // the cursor is on a button (e.g. pause): don't steer toward it
-
-            Vector2 cursor = _cam.ScreenToWorldPoint(screen);
-            Vector2 toCursor = cursor - (Vector2)transform.position;
-            float dist = toCursor.magnitude;
-            if (dist < _config.CursorDeadzone) return false;
-
-            want = toCursor / dist; // length 1: direction only
-            throttle = Mathf.Clamp01((dist - _config.CursorDeadzone) / _config.CursorFullRange);
-            return true;
-        }
-
-        // Touch (landscape): a floating stick on the left half of the screen, measured from where the finger lands;
-        // a tap on the right half boosts; no finger on the stick brakes.
-        // Returns false when the mouse should be used instead (no touchscreen, or the mouse was clicked last).
-        private bool TryReadTouch(out bool hasWant, out Vector2 want, out float throttle,
-            out bool boostPressed, out bool braking)
-        {
-            hasWant = false;
-            want = default;
-            throttle = 0f;
-            boostPressed = false;
-            braking = false;
-
-            if (Touchscreen.current == null) return false;
-
-            var touches = ETouch.activeTouches;
-            bool anyBegan = false;
-            bool stickAlive = false;
-            foreach (ETouch touch in touches)
-            {
-                if (touch.began) anyBegan = true;
-                if (touch.touchId == _stickTouchId && touch.isInProgress) stickAlive = true;
-            }
-
-            var mouse = Mouse.current;
-            bool wasTouchMode = _touchMode;
-            if (anyBegan)
-                _touchMode = true;
-            else if (mouse != null && touches.Count == 0
-                && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame))
-                _touchMode = false;
-            if (_touchMode != wasTouchMode) _stickTouchId = -1;   // a stick from the other mode is stale
-            if (!_touchMode) return false;
-
-            // stick finger lifted: free the stick before new fingers are handled, so one landing this frame takes over
-            if (!stickAlive) _stickTouchId = -1;
-
-            foreach (ETouch touch in touches)
-            {
-                Vector2 pos = touch.screenPosition;
-
-                if (touch.began && !IsOverUI(pos))   // taps on buttons are for the buttons, not the ship
-                {
-                    if (pos.x >= Screen.width * 0.5f)
-                        boostPressed = true;           // right half: boost
-                    else if (_stickTouchId < 0)
-                    {
-                        _stickTouchId = touch.touchId; // left half: this finger becomes the stick
-                        _stickOrigin = pos;
-                    }
-                }
-
-                if (touch.touchId != _stickTouchId || !touch.isInProgress) continue;
-
-                // screen and world share axes (the camera never rotates), so the drag is the direction
-                Vector2 drag = (pos - _stickOrigin) / Screen.height;
-                float dist = drag.magnitude;
-                if (dist < _config.StickDeadzone) continue;
-
-                hasWant = true;
-                want = drag / dist;
-                float range = Mathf.Max(0.0001f, _config.StickRadius - _config.StickDeadzone);
-                throttle = Mathf.Clamp01((dist - _config.StickDeadzone) / range);
-            }
-
-            braking = _stickTouchId < 0;   // no finger on the stick: brake
-            return true;
-        }
-
-        // True when a UI element (button, panel...) is under this screen point.
-        // Raycasts directly: the UI input module may not have seen a brand-new touch yet this frame.
-        private bool IsOverUI(Vector2 screenPos)
-        {
-            var eventSystem = EventSystem.current;
-            if (eventSystem == null) return false;
-
-            _uiPointer ??= new PointerEventData(eventSystem);
-            _uiPointer.position = screenPos;
-            _uiHits.Clear();
-            eventSystem.RaycastAll(_uiPointer, _uiHits);
-            return _uiHits.Count > 0;
-        }
-
-        // Left click = boost (a tap), right click = brake (hold).
-        private void ReadButtons(out bool boostPressed, out bool braking)
-        {
-            var mouse = Mouse.current;
-            // a click on a button (e.g. pause) is for the button, not a boost
-            boostPressed = mouse != null && mouse.leftButton.wasPressedThisFrame
-                && !IsOverUI(mouse.position.ReadValue());
-            braking = mouse != null && mouse.rightButton.isPressed;
         }
 
         // Slide along the arena edge (no bounce), and never go below the orbit track.

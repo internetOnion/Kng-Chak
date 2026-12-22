@@ -11,11 +11,13 @@ GameObject:
   - component: {fileID: 485498813031501388}
   - component: {fileID: 6003548900805828719}
   - component: {fileID: -2012428608044971410}
+  - component: {fileID: 5203847716029481357}
   - component: {fileID: 4429957568064570242}
   - component: {fileID: 48945445096192543}
   - component: {fileID: 1420426484590844283}
   - component: {fileID: 7311904286350184417}
   - component: {fileID: 3846120957731264458}
+  - component: {fileID: 6402518837190264731}
   m_Layer: 0
   m_Name: Ship
   m_TagString: Untagged
@@ -111,6 +113,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: KngChak.Runtime::KngChak.Ship.ShipController
   _config: {fileID: 11400000, guid: 5d8d6611281604a51af2fb1edd1fdde1, type: 2}
   _arena: {fileID: 11400000, guid: bc973ae15c32c4f9bbd88bf82e4ee35a, type: 2}
+  _controls: {fileID: -944628639613478452, guid: b7be6f466939427d816eed89399cb0b6, type: 3}
+--- !u!114 &5203847716029481357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067227781233124634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eee5d4ee67444d993e187afb8800338, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.Ship.ShipInput
+  _config: {fileID: 11400000, guid: 5d8d6611281604a51af2fb1edd1fdde1, type: 2}
+  _controls: {fileID: -944628639613478452, guid: b7be6f466939427d816eed89399cb0b6, type: 3}
 --- !u!50 &4429957568064570242
 Rigidbody2D:
   serializedVersion: 5
@@ -219,3 +236,16 @@ MonoBehaviour:
   _boost: {r: 1, g: 0.8784314, b: 0.5411765, a: 1}
   _jetAlpha: 0.9
   _fanAlpha: 0.25
+--- !u!114 &6402518837190264731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067227781233124634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07353f793e9f45fda17772350d2d50ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.Combat.ComboChain
+  _config: {fileID: 11400000, guid: 143aed6a689f8408baed8e896335bc07, type: 2}
