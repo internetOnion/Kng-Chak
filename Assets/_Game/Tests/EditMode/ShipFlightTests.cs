@@ -17,7 +17,7 @@ namespace KngChak.Tests
         private const float BoostCost = 30f;
         private const float FuelRegen = 7f;
         private const float ArenaRadius = 66f;
-        private const float OrbitRadius = 14.5f; // planet 10 + band 4.5
+        private const float OrbitTrack = 12.6f; // planet 10 + track 2.6
 
         private readonly List<Object> _made = new List<Object>();
         private ShipController _ship;
@@ -36,6 +36,7 @@ namespace KngChak.Tests
             var arena = Make(ScriptableObject.CreateInstance<ArenaConfig>());
             SetField(arena, "<PlanetRadius>k__BackingField", 10f);
             SetField(arena, "<OrbitBandTop>k__BackingField", 4.5f);
+            SetField(arena, "<OrbitTrackHeight>k__BackingField", 2.6f);
             SetField(arena, "<ArenaRadius>k__BackingField", ArenaRadius);
 
             _ship = Make(new GameObject("Ship")).AddComponent<ShipController>(); // faces +Y
@@ -129,29 +130,30 @@ namespace KngChak.Tests
         [Test]
         public void Ship_slides_along_the_orbit_track()
         {
-            _ship.transform.position = new Vector2(OrbitRadius, 0f);
+            _ship.transform.position = new Vector2(OrbitTrack, 0f);
             SetShip(nameof(ShipController.Velocity), new Vector2(-10f, 8f)); // down to the planet, and along the track
 
             Coast();
 
-            AssertSlides(OrbitRadius, 8f);
+            AssertSlides(OrbitTrack, 8f);
         }
 
-        [TestCase(ArenaRadius, -10f)] // back in from the edge
-        [TestCase(OrbitRadius, 10f)]  // back out from the orbit track
-        public void Limits_let_the_ship_fly_away_from_them(float radius, float speed)
+        // leaving the orbit track is in OrbitTests
+        [Test]
+        public void The_arena_edge_lets_the_ship_fly_back_in()
         {
-            _ship.transform.position = new Vector2(radius, 0f);
+            const float speed = -10f;
+            _ship.transform.position = new Vector2(ArenaRadius, 0f);
             SetShip(nameof(ShipController.Velocity), new Vector2(speed, 0f));
 
             Coast();
 
             Assert.AreEqual(speed, _ship.Velocity.x, 1e-3f);
-            Assert.AreEqual(radius + speed * Dt, _ship.transform.position.x, 1e-3f);
+            Assert.AreEqual(ArenaRadius + speed * Dt, _ship.transform.position.x, 1e-3f);
         }
 
         [TestCase(1f, ArenaRadius)]   // away from the planet
-        [TestCase(-1f, OrbitRadius)]  // straight at it
+        [TestCase(-1f, OrbitTrack)]   // straight at it
         public void Boosting_never_crosses_a_limit(float outward, float limit)
         {
             Vector2 want = new Vector2(0.3f, outward).normalized; // a little off straight, so it also slides
@@ -160,7 +162,7 @@ namespace KngChak.Tests
             {
                 _ship.Step(true, want, 1f, true, false, Dt);
                 float r = ((Vector2)_ship.transform.position).magnitude;
-                Assert.That(r, Is.InRange(OrbitRadius - 1e-3f, ArenaRadius + 1e-3f), $"frame {i}");
+                Assert.That(r, Is.InRange(OrbitTrack - 1e-3f, ArenaRadius + 1e-3f), $"frame {i}");
                 if (Mathf.Abs(r - limit) < 1e-3f) reached = true;
             }
             Assert.IsTrue(reached, "never got to the limit");
@@ -174,7 +176,7 @@ namespace KngChak.Tests
             Assert.AreEqual(radius, pos.magnitude, 1e-3f);
             Assert.Greater(pos.y, 0f, "stuck instead of sliding");
             Assert.AreEqual(0f, Vector2.Dot(_ship.Velocity, normal), 1e-3f, "speed into the limit");
-            Assert.AreEqual(alongSpeed, _ship.Velocity.magnitude, 0.1f, "speed along the limit");
+            Assert.AreEqual(alongSpeed, _ship.Velocity.magnitude, 0.15f, "speed along the limit"); // the circle curves a little within the frame
         }
 
         // one frame without steering

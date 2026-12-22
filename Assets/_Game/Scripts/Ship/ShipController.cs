@@ -43,6 +43,12 @@ namespace KngChak.Ship
         public bool IsBoosting { get; private set; }
 
         /// <summary>
+        /// True while the ship is locked into orbit: it circles the planet by itself and refuels faster.
+        /// Steering outward, boosting or a bump ends it.
+        /// </summary>
+        public bool IsInOrbit { get; private set; }
+
+        /// <summary>
         /// True while a clang has stunned the ship: no steering, thrust, brake or boost, and it shows grey.
         /// </summary>
         public bool IsStunned => _stunTimeLeft > 0f;
@@ -73,6 +79,9 @@ namespace KngChak.Ship
 
         private float _boostTimeLeft;   // counts down while boosting; ≤ 0 = not boosting
         private float _stunTimeLeft;    // counts down while stunned; ≤ 0 = not stunned
+
+        private float _orbitDir = 1f;   // which way the ship circles: 1 = counter-clockwise, -1 = clockwise
+        private float _relockTimeLeft;  // counts down after leaving orbit; > 0 = can't lock on yet
 
         private static readonly Color StunGrey = new Color(0.5f, 0.5f, 0.5f);
         private SpriteRenderer _sprite;
@@ -164,27 +173,41 @@ namespace KngChak.Ship
 
             HeldDirection = hasWant ? want : Vector2.zero;
 
+            _relockTimeLeft -= dt;
+            if (IsInOrbit && SteersOutward(transform.position)) LeaveOrbit();
+
             // turn the nose toward the cursor, bent a little toward a rock by the aim assist
-            if (hasWant)
-            {
-                float turn = Mathf.DeltaAngle(0f, Vector2.SignedAngle(Facing, want) + AimBend);
-                float maxStep = _config.TurnRate * dt;
-                transform.Rotate(0f, 0f, Mathf.Clamp(turn, -maxStep, maxStep));
-            }
+            if (hasWant && !IsInOrbit)
+                TurnNose(Mathf.DeltaAngle(0f, Vector2.SignedAngle(Facing, want) + AimBend), dt);
 
             // boost: a tap starts a short burst along the nose
             if (boostPressed && !IsBoosting && CanBoost)
             {
                 Fuel -= _config.BoostCost;
                 _boostTimeLeft = _config.BoostDuration;
-                if (hasWant)   // boost = instant sharp turn: fire where you aim, not where the nose was
-                    transform.rotation = Quaternion.Euler(0f, 0f, Vector2.SignedAngle(Vector2.up, want));
+                // boost = instant sharp turn: fire where you aim, not where the nose was.
+                // Out of orbit it fires along the track: aiming outward already left orbit above, so the aim here is no way out
+                if (IsInOrbit)
+                {
+                    PointNose(TrackDirection(transform.position));
+                    LeaveOrbit();
+                }
+                else if (hasWant) PointNose(want);
             }
             IsBoosting = _boostTimeLeft > 0f;
 
-            // refuel while not boosting, never past a full tank
+            // refuel while not boosting, faster in orbit, never past a full tank
             if (!IsBoosting)
-                Fuel = Mathf.Min(_config.FuelMax, Fuel + _config.FuelRegen * dt);
+            {
+                float regen = _config.FuelRegen * (IsInOrbit ? _config.OrbitRefuelMultiplier : 1f);
+                Fuel = Mathf.Min(_config.FuelMax, Fuel + regen * dt);
+            }
+
+            if (IsInOrbit)
+            {
+                FollowOrbit(dt);
+                return;
+            }
 
             if (IsBoosting)
             {
@@ -223,9 +246,73 @@ namespace KngChak.Ship
             Vector2 pos = (Vector2)transform.position + Velocity * dt;
             KeepInArena(ref pos);
             transform.position = new Vector3(pos.x, pos.y, transform.position.z);
+
+            if (CanLockOn(pos)) EnterOrbit(pos);
         }
 
-        // Editor-only: show the arena edge and orbit track when the ship is selected.
+        // Points the nose this way at once.
+        private void PointNose(Vector2 direction) =>
+            transform.rotation = Quaternion.Euler(0f, 0f, Vector2.SignedAngle(Vector2.up, direction));
+
+        // Turns the nose by this much, as far as TurnRate allows this frame.
+        private void TurnNose(float degrees, float dt)
+        {
+            float maxStep = _config.TurnRate * dt;
+            transform.Rotate(0f, 0f, Mathf.Clamp(degrees, -maxStep, maxStep));
+        }
+
+        // True when the player holds a direction that points away from the planet.
+        private bool SteersOutward(Vector2 pos) =>
+            HeldDirection != Vector2.zero && Vector2.Angle(pos, HeldDirection) < _config.OrbitExitConeDeg;
+
+        // Inside the band, unless the ship just left orbit, is being steered out, or is drifting from a stun.
+        private bool CanLockOn(Vector2 pos)
+        {
+            float r = pos.magnitude;
+            return r < _arena.OrbitRadius && r > 0.0001f // dead centre: no track direction
+                && _relockTimeLeft <= 0f && !IsStunned && !SteersOutward(pos);
+        }
+
+        // Locks on, circling the way the ship was already moving around the planet.
+        private void EnterOrbit(Vector2 pos)
+        {
+            IsInOrbit = true;
+            _orbitDir = Vector2.Dot(Velocity, Vector2.Perpendicular(pos)) >= 0f ? 1f : -1f;
+            _boostTimeLeft = 0f; // the orbit catches a boosting ship
+            IsBoosting = false;
+        }
+
+        private void LeaveOrbit()
+        {
+            IsInOrbit = false;
+            _relockTimeLeft = _config.OrbitRelockDelay;
+        }
+
+        // One frame of circling the planet: eases onto the track and up (or down) to orbit speed.
+        private void FollowOrbit(float dt)
+        {
+            // the orbit carries the ship, so the engine and its flame are off
+            // shortcut: the flame that fans outward in orbit comes with the orbit flare (#65)
+            Throttle = 0f;
+
+            Vector2 pos = transform.position;
+            float speed = Mathf.Max(0f, Vector2.Dot(Velocity, TrackDirection(pos)));
+            speed = Mathf.MoveTowards(speed, _config.OrbitSpeed, _config.ThrustAccel * dt);
+
+            float r = Mathf.Lerp(pos.magnitude, _arena.OrbitTrackRadius, _config.OrbitSettle * dt);
+            float angle = Mathf.Atan2(pos.y, pos.x) + _orbitDir * speed / r * dt;
+            pos = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * r;
+            transform.position = new Vector3(pos.x, pos.y, transform.position.z);
+
+            Vector2 along = TrackDirection(pos);
+            Velocity = along * speed;
+            TurnNose(Vector2.SignedAngle(Facing, along), dt);
+        }
+
+        // Which way the track runs at this point, length 1.
+        private Vector2 TrackDirection(Vector2 pos) => Vector2.Perpendicular(pos).normalized * _orbitDir;
+
+        // Editor-only: show the arena edge, orbit band and orbit track when the ship is selected.
         private void OnDrawGizmosSelected()
         {
             if (_arena == null) return;
@@ -233,6 +320,8 @@ namespace KngChak.Ship
             Gizmos.DrawWireSphere(Vector3.zero, _arena.ArenaRadius);
             Gizmos.color = Color.yellow;
             Gizmos.DrawWireSphere(Vector3.zero, _arena.OrbitRadius);
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireSphere(Vector3.zero, _arena.OrbitTrackRadius);
         }
 
 
@@ -245,6 +334,7 @@ namespace KngChak.Ship
         {
             _boostTimeLeft = 0f; // a bump cuts a boost short, or the boost would overwrite the shove next frame
             IsBoosting = false;
+            if (IsInOrbit) LeaveOrbit(); // knocked off the track, or the orbit would overwrite the shove
             Velocity += impulse;
             Bumped?.Invoke(impulse);
         }
@@ -269,6 +359,8 @@ namespace KngChak.Ship
             _boostTimeLeft = 0f;
             IsBoosting = false;
             _stunTimeLeft = 0f;
+            IsInOrbit = false;
+            _relockTimeLeft = 0f;
             AimBend = 0f;
             if (_sprite != null) _sprite.color = _spriteColor;
         }
@@ -400,9 +492,9 @@ namespace KngChak.Ship
                 float outward = Vector2.Dot(Velocity, normal);
                 if (outward > 0f) Velocity -= normal * outward;
             }
-            else if (r < _arena.OrbitRadius)
+            else if (r < _arena.OrbitTrackRadius)
             {
-                pos = normal * _arena.OrbitRadius; // can't go below the orbit track
+                pos = normal * _arena.OrbitTrackRadius; // can't go below the orbit track
                 float inward = Vector2.Dot(Velocity, normal);
                 if (inward < 0f) Velocity -= normal * inward;
             }

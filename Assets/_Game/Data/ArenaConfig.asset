@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: KngChak.Runtime::KngChak.Data.ArenaConfig
   <PlanetRadius>k__BackingField: 10
   <OrbitBandTop>k__BackingField: 4.5
+  <OrbitTrackHeight>k__BackingField: 2.6
   <ArenaRadius>k__BackingField: 66
   <EdgeShowDist>k__BackingField: 8
   <CamView>k__BackingField: 35
