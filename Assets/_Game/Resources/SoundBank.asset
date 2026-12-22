@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ca4775c7a70565c984c7e59b1526fbd, type: 3}
+  m_Name: SoundBank
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.Audio.SoundBank
+  <Mixer>k__BackingField: {fileID: 24100000, guid: 5d17e0a364aedf046af08f4f10225c55, type: 2}
+  <SfxGroup>k__BackingField: {fileID: -6125411775376392697, guid: 5d17e0a364aedf046af08f4f10225c55, type: 2}
+  <Sounds>k__BackingField:
+  - <Id>k__BackingField: 0
+    <Clip>k__BackingField: {fileID: 8300000, guid: cd5ded4204a85ffab98d5136cb7ce4e7, type: 3}
+    <Volume>k__BackingField: 0.7
+    <PitchJitter>k__BackingField: 0.04
+  - <Id>k__BackingField: 1
+    <Clip>k__BackingField: {fileID: 8300000, guid: 7adfcb0cca36516196489aa60d74d605, type: 3}
+    <Volume>k__BackingField: 0.8
+    <PitchJitter>k__BackingField: 0.03
+  - <Id>k__BackingField: 2
+    <Clip>k__BackingField: {fileID: 8300000, guid: 17d497af56455bf49689bfab148cb366, type: 3}
+    <Volume>k__BackingField: 0.45
+    <PitchJitter>k__BackingField: 0.05
+  - <Id>k__BackingField: 3
+    <Clip>k__BackingField: {fileID: 8300000, guid: 79316ce7feec599d986977104123f22c, type: 3}
+    <Volume>k__BackingField: 0.8
+    <PitchJitter>k__BackingField: 0.1
+  - <Id>k__BackingField: 4
+    <Clip>k__BackingField: {fileID: 8300000, guid: 8710199b7a895fafa22fbef0f8851a88, type: 3}
+    <Volume>k__BackingField: 0.85
+    <PitchJitter>k__BackingField: 0.08
+  - <Id>k__BackingField: 5
+    <Clip>k__BackingField: {fileID: 8300000, guid: cdafbfdafc0b500a9f199f0f37fbe22a, type: 3}
+    <Volume>k__BackingField: 0.75
+    <PitchJitter>k__BackingField: 0.05
+  - <Id>k__BackingField: 6
+    <Clip>k__BackingField: {fileID: 8300000, guid: dcd3992c10bf5dd284d98a6e7c7c1ebe, type: 3}
+    <Volume>k__BackingField: 0.9
+    <PitchJitter>k__BackingField: 0
+  - <Id>k__BackingField: 7
+    <Clip>k__BackingField: {fileID: 8300000, guid: b24cefcdb5c152fcad3fa7a633157f1f, type: 3}
+    <Volume>k__BackingField: 1
+    <PitchJitter>k__BackingField: 0.05
+  - <Id>k__BackingField: 8
+    <Clip>k__BackingField: {fileID: 8300000, guid: 390c0863015757ee85429790c162a950, type: 3}
+    <Volume>k__BackingField: 0.6
+    <PitchJitter>k__BackingField: 0
+  - <Id>k__BackingField: 9
+    <Clip>k__BackingField: {fileID: 8300000, guid: 0052a48c9b7755538cd8ba8b8ac4036b, type: 3}
+    <Volume>k__BackingField: 0.5
+    <PitchJitter>k__BackingField: 0
+  - <Id>k__BackingField: 10
+    <Clip>k__BackingField: {fileID: 8300000, guid: 9e6d4fe8801956eeb91efa6aa345651a, type: 3}
+    <Volume>k__BackingField: 0.5
+    <PitchJitter>k__BackingField: 0
+  - <Id>k__BackingField: 11
+    <Clip>k__BackingField: {fileID: 8300000, guid: d2f4059427405f688177cd63fa6e156d, type: 3}
+    <Volume>k__BackingField: 0.65
+    <PitchJitter>k__BackingField: 0
+  - <Id>k__BackingField: 12
+    <Clip>k__BackingField: {fileID: 8300000, guid: 288a24abf2635d68a077bcd11a7c32e4, type: 3}
+    <Volume>k__BackingField: 0.65
+    <PitchJitter>k__BackingField: 0
+  - <Id>k__BackingField: 13
+    <Clip>k__BackingField: {fileID: 8300000, guid: cf029d8f2cea57a2a4b129257ec6fa00, type: 3}
+    <Volume>k__BackingField: 0.85
+    <PitchJitter>k__BackingField: 0
+  - <Id>k__BackingField: 14
+    <Clip>k__BackingField: {fileID: 8300000, guid: 10a2b575719055d9aab1d32f11862218, type: 3}
+    <Volume>k__BackingField: 0.85
+    <PitchJitter>k__BackingField: 0
+  - <Id>k__BackingField: 15
+    <Clip>k__BackingField: {fileID: 8300000, guid: d9f320638d115fd18b2303dc77589750, type: 3}
+    <Volume>k__BackingField: 0.6
+    <PitchJitter>k__BackingField: 0.03
+  <EngineLoop>k__BackingField: {fileID: 8300000, guid: 0e71ee75c07353f9bc1fc690d4ce28fd, type: 3}
+  <EngineVolume>k__BackingField: 0.35
+  <FlameLoop>k__BackingField: {fileID: 8300000, guid: 3a7131ac831f51a0a17fc143c693b405, type: 3}
+  <FlameVolume>k__BackingField: 0.35
