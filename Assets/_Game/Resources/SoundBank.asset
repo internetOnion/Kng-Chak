@@ -83,3 +83,13 @@ MonoBehaviour:
   <EngineVolume>k__BackingField: 0.35
   <FlameLoop>k__BackingField: {fileID: 8300000, guid: 3a7131ac831f51a0a17fc143c693b405, type: 3}
   <FlameVolume>k__BackingField: 0.35
+  <MusicGroup>k__BackingField: {fileID: -5024870858791681172, guid: 5d17e0a364aedf046af08f4f10225c55, type: 2}
+  <MenuMusic>k__BackingField: {fileID: 8300000, guid: 10a4d315c1ab53daa17cb057a40154e4, type: 3}
+  <MenuVolume>k__BackingField: 0.45
+  <WaveLayers>k__BackingField:
+  - {fileID: 8300000, guid: 5425fc5f054b556bba6bb8ec8080c2ce, type: 3}
+  - {fileID: 8300000, guid: 4e5e1939656d560ba9765ec59de41657, type: 3}
+  - {fileID: 8300000, guid: 29b7813792565ac2866d6b8ae3c2f565, type: 3}
+  <WaveVolume>k__BackingField: 0.8
+  <BossMusic>k__BackingField: {fileID: 8300000, guid: 1edefc7a71a359d0960677e6209abd47, type: 3}
+  <BossVolume>k__BackingField: 0.6
