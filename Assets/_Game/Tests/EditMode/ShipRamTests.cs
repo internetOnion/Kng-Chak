@@ -330,11 +330,13 @@ namespace KngChak.Tests
             Assert.AreEqual(Vector2.zero, _ship.Velocity);
         }
 
-        [TestCase(false, BreakKind.Ram)]
-        [TestCase(true, BreakKind.PushBreak)]
-        public void Break_reports_kind_type_and_position(bool primed, BreakKind expected)
+        [TestCase(false, false, BreakKind.Ram)]
+        [TestCase(true, false, BreakKind.PushBreak)]
+        [TestCase(false, true, BreakKind.DiveBreak)]
+        [TestCase(true, true, BreakKind.Perfect)]
+        public void Break_reports_kind_type_and_position(bool primed, bool diving, BreakKind expected)
         {
-            StartBoost();
+            StartBoost(diving);
             var rock = MakeRock(new Vector2(0.5f, 1f));
             if (primed) rock.Prime();
             var events = new List<(BreakKind, RockTypeDefinition, Vector2)>();
@@ -352,11 +354,13 @@ namespace KngChak.Tests
             CollectionAssert.AreEqual(new[] { (expected, rock.RockType, new Vector2(0.5f, 1f)) }, events);
         }
 
-        [TestCase(false, 1, new int[0])]
-        [TestCase(true, 3, new[] { 3 })]
-        public void Break_scores_and_heals_by_kind(bool primed, int score, int[] heals)
+        [TestCase(false, false, 1, new int[0])]
+        [TestCase(true, false, 3, new[] { 3 })]
+        [TestCase(false, true, 3, new[] { 2 })]
+        [TestCase(true, true, 6, new[] { 6 })]
+        public void Break_scores_and_heals_by_kind(bool primed, bool diving, int score, int[] heals)
         {
-            StartBoost();
+            StartBoost(diving);
             var rock = MakeRock(new Vector2(0f, 1f));
             if (primed) rock.Prime();
             var scores = new List<int>();
@@ -461,8 +465,10 @@ namespace KngChak.Tests
             Assert.IsFalse(_ram.IsSpearOut);
         }
 
-        private void StartBoost()
+        private void StartBoost(bool slingshot = false)
         {
+            // not serialized, so SetField can't reach it
+            typeof(ShipController).GetField("_burstIsSlingshot", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(_ship, slingshot);
             SetShip(nameof(ShipController.IsBoosting), true);
             _ram.TickSpear(0f);
         }

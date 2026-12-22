@@ -128,8 +128,9 @@ namespace KngChak.Combat
             bool armored = IsArmored(rock);
             if (front && IsSpearOut && !armored)
             {
-                // shortcut: only Ram and PushBreak are raised here; DiveBreak and PERFECT need the slingshot (#47)
-                BreakKind kind = rock.IsPrimed ? BreakKind.PushBreak : BreakKind.Ram;
+                BreakKind kind = _ship.IsSlingshotting
+                    ? (rock.IsPrimed ? BreakKind.Perfect : BreakKind.DiveBreak)
+                    : (rock.IsPrimed ? BreakKind.PushBreak : BreakKind.Ram);
                 rock.Break(kind);
                 GameEvents.ScoreAdded(_config.ScoreFor(kind));
                 GameEvents.PlanetHealRequested(_config.HealFor(kind));

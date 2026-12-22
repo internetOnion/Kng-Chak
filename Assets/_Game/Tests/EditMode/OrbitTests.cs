@@ -3,6 +3,8 @@ using System.Reflection;
 using KngChak.Arena;
 using KngChak.Combat;
 using KngChak.Data;
+using KngChak.Flow;
+using KngChak.Rocks;
 using KngChak.Ship;
 using NUnit.Framework;
 using UnityEditor;
@@ -383,6 +385,35 @@ namespace KngChak.Tests
             ram.TickSpear(Dt);
 
             Assert.IsTrue(ram.IsSpearOut);
+        }
+
+        [TestCase(false, BreakKind.DiveBreak)]
+        [TestCase(true, BreakKind.Perfect)]
+        public void Breaking_a_rock_during_the_dive_counts_as_a_dive(bool primed, BreakKind expected)
+        {
+            var ram = _ship.gameObject.AddComponent<ShipRam>();
+            SetField(ram, "_config", Make(ScriptableObject.CreateInstance<CombatConfig>()));
+            LockOn();
+            Steer(FromOut(0f));
+            ram.TickSpear(Dt);
+            var go = Make(new GameObject("Rock"));
+            go.transform.position = (Vector2)_ship.transform.position + _ship.Facing;
+            go.AddComponent<SpriteRenderer>();
+            var rock = go.AddComponent<Rock>();
+            if (primed) rock.Prime();
+            var kinds = new List<BreakKind>();
+            System.Action<BreakKind, RockTypeDefinition, Vector2> onBroken = (kind, _, _) => kinds.Add(kind);
+            GameEvents.OnRockBroken += onBroken;
+            try
+            {
+                ram.Ram(rock);
+            }
+            finally
+            {
+                GameEvents.OnRockBroken -= onBroken;
+            }
+
+            CollectionAssert.AreEqual(new[] { expected }, kinds);
         }
 
         // ── With the game's own tuning ───────────────────────────────
