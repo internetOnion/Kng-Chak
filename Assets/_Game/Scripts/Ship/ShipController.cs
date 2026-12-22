@@ -38,13 +38,18 @@ namespace KngChak.Ship
         public Vector2 Facing => transform.up;
 
         /// <summary>
-        /// True while a boost burst is active
+        /// True while a boost burst is active. A slingshot dive counts as one too, so the spear comes out for it.
         /// </summary>
         public bool IsBoosting { get; private set; }
 
         /// <summary>
+        /// True while the burst is a slingshot dive out of orbit: breaks during it are dive breaks.
+        /// </summary>
+        public bool IsSlingshotting => IsBoosting && _burstIsSlingshot;
+
+        /// <summary>
         /// True while the ship is locked into orbit: it circles the planet by itself and refuels faster.
-        /// Steering outward, boosting or a bump ends it.
+        /// Steering outward or boosting launches a slingshot dive, or just leaves while the dive cools down. A bump ends it too.
         /// </summary>
         public bool IsInOrbit { get; private set; }
 
@@ -78,6 +83,8 @@ namespace KngChak.Ship
         private float _throttle;
 
         private float _boostTimeLeft;   // counts down while boosting; ≤ 0 = not boosting
+        private bool _burstIsSlingshot; // the current (or last) burst is a slingshot dive, not a boost
+        private float _slingshotCooldownLeft; // counts down after a launch; ≤ 0 = ready
         private float _stunTimeLeft;    // counts down while stunned; ≤ 0 = not stunned
 
         private float _orbitDir = 1f;   // which way the ship circles: 1 = counter-clockwise, -1 = clockwise
@@ -174,7 +181,13 @@ namespace KngChak.Ship
             HeldDirection = hasWant ? want : Vector2.zero;
 
             _relockTimeLeft -= dt;
-            if (IsInOrbit && SteersOutward(transform.position)) LeaveOrbit();
+            _slingshotCooldownLeft -= dt;
+            if (IsInOrbit)
+            {
+                bool steersOutward = SteersOutward(transform.position);
+                if ((steersOutward || boostPressed) && _slingshotCooldownLeft <= 0f) Slingshot(transform.position, steersOutward);
+                else if (steersOutward) LeaveOrbit();
+            }
 
             // turn the nose toward the cursor, bent a little toward a rock by the aim assist
             if (hasWant && !IsInOrbit)
@@ -185,6 +198,7 @@ namespace KngChak.Ship
             {
                 Fuel -= _config.BoostCost;
                 _boostTimeLeft = _config.BoostDuration;
+                _burstIsSlingshot = false;
                 // boost = instant sharp turn: fire where you aim, not where the nose was.
                 // Out of orbit it fires along the track: aiming outward already left orbit above, so the aim here is no way out
                 if (IsInOrbit)
@@ -212,7 +226,7 @@ namespace KngChak.Ship
             if (IsBoosting)
             {
                 Throttle = 1f;                                   // engine flat out
-                Velocity = Facing * _config.BoostSpeed;          // steers with the nose
+                Velocity = Facing * (_burstIsSlingshot ? _config.SlingshotSpeed : _config.BoostSpeed); // steers with the nose
                 _boostTimeLeft -= dt;
                 if (_boostTimeLeft <= 0f)
                     Velocity = Velocity.normalized * _config.MaxSpeed;   // boost over: back to cruise
@@ -288,6 +302,18 @@ namespace KngChak.Ship
             _relockTimeLeft = _config.OrbitRelockDelay;
         }
 
+        // Launches a dive out of orbit: a free burst toward the aim, or 45° out and ahead when the aim isn't outward.
+        // shortcut: speed and cooldown come straight from ShipConfig; read them from the run values once #76 lands (Long Dive, Quick Release)
+        private void Slingshot(Vector2 pos, bool aimsOutward)
+        {
+            PointNose(aimsOutward ? HeldDirection : pos.normalized + TrackDirection(pos));
+            LeaveOrbit();
+            _boostTimeLeft = _config.SlingshotDuration;
+            _burstIsSlingshot = true;
+            IsBoosting = true;
+            _slingshotCooldownLeft = _config.SlingshotCooldown;
+        }
+
         // One frame of circling the planet: eases onto the track and up (or down) to orbit speed.
         private void FollowOrbit(float dt)
         {
@@ -360,6 +386,7 @@ namespace KngChak.Ship
             _stunTimeLeft = 0f;
             IsInOrbit = false;
             _relockTimeLeft = 0f;
+            _slingshotCooldownLeft = 0f;
             AimBend = 0f;
             if (_sprite != null) _sprite.color = _spriteColor;
         }
