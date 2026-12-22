@@ -30,7 +30,8 @@ namespace KngChak.Tests
             SetField(combat, "<FlamePushSpeed>k__BackingField", 12f);
             SetField(combat, "<PrimeDuration>k__BackingField", 5f);
             SetField(combat, "<FlareConeDeg>k__BackingField", 100f);
-            SetField(combat, "<FlareReach>k__BackingField", 8f);
+            SetField(combat, "<FlareTiltDeg>k__BackingField", 30f);
+            SetField(combat, "<FlareReach>k__BackingField", 12f);
             SetField(combat, "<FlareHangTime>k__BackingField", 2f);
 
             var go = Make(new GameObject("Ship"));
@@ -223,7 +224,7 @@ namespace KngChak.Tests
 
         [TestCase(5f, 12.6f)]  // behind the tail, where the normal flame would be
         [TestCase(0f, 9f)]     // toward the planet
-        [TestCase(0f, 21f)]    // above, but past the reach
+        [TestCase(0f, 25f)]    // above, but past the reach
         public void Rock_outside_the_orbit_flare_is_left_alone(float x, float y)
         {
             PutInOrbit();
@@ -233,6 +234,23 @@ namespace KngChak.Tests
 
             Assert.IsFalse(rock.IsPrimed);
             Assert.IsFalse(rock.IsHanging);
+        }
+
+        // the ship is above the planet: counter-clockwise flies toward -X, clockwise toward +X
+        [TestCase(1f, -5.6f, true)]
+        [TestCase(1f, 5.6f, false)]
+        [TestCase(-1f, 5.6f, true)]
+        [TestCase(-1f, -5.6f, false)]
+        public void Orbit_flare_leans_the_way_the_ship_circles(float orbitDirection, float rockX, bool caught)
+        {
+            PutInOrbit();
+            SetPrivate(_ship, "_orbitDir", orbitDirection);
+            var rock = MakeRock(new Vector2(rockX, 14.6f)); // about 70° to the side of straight up
+
+            _flame.Push(rock, Dt);
+
+            Assert.AreEqual(caught, rock.IsPrimed);
+            Assert.AreEqual(caught, rock.IsHanging);
         }
 
         [Test]

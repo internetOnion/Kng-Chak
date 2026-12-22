@@ -46,14 +46,17 @@ namespace KngChak.Combat
             }
         }
 
-        /// <summary>Which way the flame points, length 1: out of the tail, or away from the planet in orbit.</summary>
+        /// <summary>Which way the flame points, length 1: out of the tail, or in orbit away from the planet, leaning the way the ship circles.</summary>
         public Vector2 Direction
         {
             get
             {
                 FindShip();
+                if (!_ship.IsInOrbit) return -_ship.Facing;
+
                 // the planet sits at (0,0)
-                return _ship.IsInOrbit ? ((Vector2)transform.position).normalized : -_ship.Facing;
+                Vector2 outward = ((Vector2)transform.position).normalized;
+                return Quaternion.Euler(0f, 0f, _config.FlareTiltDeg * _ship.OrbitDirection) * outward;
             }
         }
 

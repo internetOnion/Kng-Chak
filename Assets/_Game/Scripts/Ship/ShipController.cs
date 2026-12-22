@@ -54,6 +54,11 @@ namespace KngChak.Ship
         public bool IsInOrbit { get; private set; }
 
         /// <summary>
+        /// Which way the ship circles the planet in orbit: 1 = counter-clockwise, -1 = clockwise.
+        /// </summary>
+        public float OrbitDirection => _orbitDir;
+
+        /// <summary>
         /// True while a clang has stunned the ship: no steering, thrust, brake or boost, and it shows grey.
         /// </summary>
         public bool IsStunned => _stunTimeLeft > 0f;

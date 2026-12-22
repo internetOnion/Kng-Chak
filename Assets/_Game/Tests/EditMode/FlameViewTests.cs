@@ -74,7 +74,7 @@ namespace KngChak.Tests
             }
 
             // the two sides sit on the cone's limits
-            Vector2 tail = inOrbit ? ship.normalized : -_ship.Facing; // in orbit: away from the planet at (0,0)
+            Vector2 tail = inOrbit ? _flame.Direction : -_ship.Facing; // in orbit: the leaning flare
             foreach (int i in new[] { 1, vertices.Length - 1 })
             {
                 Vector2 side = (Vector2)fan.TransformPoint(vertices[i]) - ship;
@@ -95,7 +95,7 @@ namespace KngChak.Tests
             Bounds sprite = Jet.sprite.bounds;
             Vector2 tip = Jet.transform.TransformPoint(new Vector3(sprite.center.x, sprite.min.y, 0f));
             Vector2 ship = _ship.transform.position;
-            Vector2 expected = ship + (inOrbit ? ship.normalized : -_ship.Facing) * _flame.Reach;
+            Vector2 expected = ship + (inOrbit ? _flame.Direction : -_ship.Facing) * _flame.Reach;
             Assert.That(Vector2.Distance(tip, expected), Is.LessThan(0.01f));
         }
 

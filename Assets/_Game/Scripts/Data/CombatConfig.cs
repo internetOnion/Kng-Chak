@@ -42,7 +42,8 @@ namespace KngChak.Data
 
         [Header("Orbit flare")]
         [field: SerializeField] public float FlareConeDeg { get; private set; } = 100f;     // full width of the fan that opens away from the planet while in orbit
-        [field: SerializeField] public float FlareReach { get; private set; } = 8f;         // how far the fan reaches from the ship
+        [field: SerializeField] public float FlareTiltDeg { get; private set; } = 30f;      // how far the fan leans toward the way the ship circles, so rocks are caught early enough to aim a dive at them
+        [field: SerializeField] public float FlareReach { get; private set; } = 12f;        // how far the fan reaches from the ship
         [field: SerializeField] public float FlareHangTime { get; private set; } = 2f;      // seconds a rock hangs still after the fan last touched it; keep it well under one lap (about 4.4 s), or circling holds rocks up forever
 
         /// <summary>Score for breaking a rock this way.</summary>
