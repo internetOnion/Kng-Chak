@@ -58,6 +58,9 @@ namespace KngChak.Rocks
             }
         }
 
+        /// <summary>True for a rock type that falls slower while it's primed (the comet).</summary>
+        public bool SlowsWhenPrimed => _rockType != null && _rockType.PrimedSpeedFactor < 1f;
+
         /// <summary>
         /// Seconds until the rock hits the planet at its current speed if nothing stops it. Never below 0.
         /// Infinity when it can't hit: it's out of play, doesn't fall, or the scene has no planet.
