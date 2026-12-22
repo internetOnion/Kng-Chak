@@ -110,7 +110,7 @@ namespace KngChak.UI
             AddMenuButton(column, "Resume", "RESUME", () => _flow.Resume());
             AddMenuButton(column, "Restart", "RESTART", () => _flow.Restart());
             AddMenuButton(column, "Settings", "SETTINGS", SettingsPanel.OpenInScene);
-            AddMenuButton(column, "Quit", "QUIT TO TITLE", () => _flow.QuitToTitle());
+            AddMenuButton(column, "Quit", "QUIT", () => _flow.QuitToTitle());
         }
 
         private void AddMenuButton(RectTransform parent, string name, string label, UnityEngine.Events.UnityAction onClick)
