@@ -48,6 +48,16 @@ namespace KngChak.Ship
         public bool IsStunned => _stunTimeLeft > 0f;
 
         /// <summary>
+        /// The direction the player is holding (stick or cursor), length 1. Zero when none is held or the ship is stunned.
+        /// </summary>
+        public Vector2 HeldDirection { get; private set; }
+
+        /// <summary>
+        /// Degrees the nose steers away from the held direction. Set by the spear's aim assist, 0 = raw aim.
+        /// </summary>
+        public float AimBend { get; set; }
+
+        /// <summary>
         /// Raised after the ship is bumped. The value is the impulse:
         /// the direction the ship is pushed, with its length as the strength.
         /// </summary>
@@ -136,6 +146,14 @@ namespace KngChak.Ship
                 ReadButtons(out boostPressed, out braking);
             }
 
+            Step(hasWant, want, wantThrottle, boostPressed, braking, dt);
+        }
+
+        /// <summary>
+        /// Moves the ship by <paramref name="dt"/> seconds with these controls.
+        /// </summary>
+        public void Step(bool hasWant, Vector2 want, float wantThrottle, bool boostPressed, bool braking, float dt)
+        {
             // stunned: the ship drifts on its bounce, ignoring every control
             if (IsStunned)
             {
@@ -144,10 +162,12 @@ namespace KngChak.Ship
                 if (!IsStunned && _sprite != null) _sprite.color = _spriteColor; // only touch the tint when the stun ends
             }
 
-            // turn the nose toward the cursor
+            HeldDirection = hasWant ? want : Vector2.zero;
+
+            // turn the nose toward the cursor, bent a little toward a rock by the aim assist
             if (hasWant)
             {
-                float turn = Vector2.SignedAngle(Facing, want);
+                float turn = Mathf.DeltaAngle(0f, Vector2.SignedAngle(Facing, want) + AimBend);
                 float maxStep = _config.TurnRate * dt;
                 transform.Rotate(0f, 0f, Mathf.Clamp(turn, -maxStep, maxStep));
             }
@@ -249,6 +269,7 @@ namespace KngChak.Ship
             _boostTimeLeft = 0f;
             IsBoosting = false;
             _stunTimeLeft = 0f;
+            AimBend = 0f;
             if (_sprite != null) _sprite.color = _spriteColor;
         }
 

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using KngChak.Data;
 using KngChak.Flow;
 using KngChak.Rocks;
@@ -17,6 +18,7 @@ namespace KngChak.Combat
         [SerializeField] private CombatConfig _config;
 
         private ShipController _ship;
+        private RockSpawner _spawner; // the rocks the aim assist can turn toward
         // shortcut: the window comes straight from CombatConfig; read it from the run values once #76 lands (Tempered Tip)
         private float _spearTimeLeft; // counts down while the spear is out
         private bool _wasBoosting;
@@ -27,6 +29,7 @@ namespace KngChak.Combat
         private void Awake()
         {
             _ship = GetComponent<ShipController>();
+            _spawner = FindFirstObjectByType<RockSpawner>();
         }
 
         private void OnEnable()
@@ -42,6 +45,48 @@ namespace KngChak.Combat
         private void Update()
         {
             TickSpear(Time.deltaTime);
+            if (_spawner != null) AssistAim(_spawner.ActiveRocks, Time.deltaTime);
+        }
+
+        /// <summary>
+        /// Light aim assist: while the spear is out, turns the nose toward the nearest rock inside a small cone
+        /// in front of it, at most AimAssistTurnRate degrees per second. The boost follows the nose, so the ram
+        /// bends toward the rock. While the player holds a direction, the nose stays within AimAssistMaxBendDeg of it.
+        /// Skips rocks the spear can't break yet. Off when the player turns Aim Assist off in the settings.
+        /// </summary>
+        public void AssistAim(IReadOnlyList<Rock> rocks, float dt)
+        {
+            FindShip();
+            float bend = _ship.AimBend;
+            _ship.AimBend = 0f; // back to the raw aim unless a rock is found below
+            if (!IsSpearOut || !Settings.AimAssist) return;
+
+            float halfCone = _config.AimAssistConeDeg * 0.5f;
+            float nearest = _config.AimAssistRange;
+            Vector2 target = Vector2.zero;
+            foreach (Rock rock in rocks)
+            {
+                if (rock == null || rock.IsBroken || IsArmored(rock)) continue;
+                Vector2 toRock = rock.transform.position - transform.position;
+                float distance = toRock.magnitude;
+                if (distance > nearest || Mathf.Abs(Vector2.SignedAngle(_ship.Facing, toRock)) > halfCone) continue;
+                nearest = distance;
+                target = toRock;
+            }
+            if (target == Vector2.zero) return;
+
+            float maxStep = _config.AimAssistTurnRate * dt;
+            if (_ship.HeldDirection != Vector2.zero)
+            {
+                // ShipController turns the nose back to the held direction every frame, so bend that direction instead
+                float maxBend = _config.AimAssistMaxBendDeg;
+                float wantBend = Mathf.Clamp(Vector2.SignedAngle(_ship.HeldDirection, target), -maxBend, maxBend);
+                _ship.AimBend = Mathf.MoveTowards(bend, wantBend, maxStep);
+                return;
+            }
+
+            float turn = Vector2.SignedAngle(_ship.Facing, target);
+            transform.Rotate(0f, 0f, Mathf.Clamp(turn, -maxStep, maxStep));
         }
 
         /// <summary>Puts the spear out when a boost starts, otherwise counts its window down by <paramref name="dt"/> seconds.</summary>
@@ -80,7 +125,7 @@ namespace KngChak.Combat
 
             Vector2 toRock = rock.transform.position - transform.position;
             bool front = Vector2.Dot(_ship.Facing, toRock) >= 0f;
-            bool armored = rock.RockType != null && rock.RockType.NeedsPrime && !rock.IsPrimed;
+            bool armored = IsArmored(rock);
             if (front && IsSpearOut && !armored)
             {
                 // shortcut: only Ram and PushBreak are raised here; DiveBreak and PERFECT need the slingshot (#47)
@@ -108,6 +153,10 @@ namespace KngChak.Combat
 
             if (front && !IsSpearOut && !clang) KnockAway(rock, -away);
         }
+
+        // A rock that must be primed before the spear can break it
+        private static bool IsArmored(Rock rock) =>
+            rock.RockType != null && rock.RockType.NeedsPrime && !rock.IsPrimed;
 
         // Heavier rocks (lower PushMass) are knocked less, same as with the flame
         private void KnockAway(Rock rock, Vector2 direction)
