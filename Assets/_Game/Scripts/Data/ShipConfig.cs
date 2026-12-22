@@ -39,5 +39,10 @@ namespace KngChak.Data
         [field: SerializeField] public float OrbitExitConeDeg { get; private set; } = 72f;    // steering within this angle of straight out leaves orbit
         [field: SerializeField] public float OrbitRelockDelay { get; private set; } = 0.5f;   // seconds after leaving before the ship can lock on again
         [field: SerializeField] public float OrbitRefuelMultiplier { get; private set; } = 4f; // fuel refills this many times faster in orbit
+
+        [Header("Slingshot")]
+        [field: SerializeField] public float SlingshotSpeed { get; private set; } = 42f;      // speed of the dive out of orbit; costs no fuel
+        [field: SerializeField] public float SlingshotDuration { get; private set; } = 0.5f;  // seconds the dive lasts
+        [field: SerializeField] public float SlingshotCooldown { get; private set; } = 3.5f;  // seconds from one launch until the next
     }
 }
