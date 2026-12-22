@@ -3,6 +3,8 @@
     "rootNamespace": "KngChak.Tests",
     "references": [
         "KngChak.Runtime",
+        "Unity.InputSystem",
+        "Unity.InputSystem.TestFramework",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

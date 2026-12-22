@@ -1,0 +1,75 @@
+{
+    "version": 1,
+    "name": "Ship",
+    "maps": [
+        {
+            "name": "Ship",
+            "id": "8d3f0b52-6c1e-4a57-9b0e-2f6a4c7d1e90",
+            "actions": [
+                {
+                    "name": "Move",
+                    "type": "Value",
+                    "id": "1b7e5c34-0f92-4d68-a3c1-5e8d9f2b6a01",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "Boost",
+                    "type": "Button",
+                    "id": "2c8f6d45-1a03-4e79-b4d2-6f9e0a3c7b12",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Brake",
+                    "type": "Button",
+                    "id": "3d907e56-2b14-4f8a-85e3-70af1b4d8c23",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "4ea18f67-3c25-409b-96f4-81b02c5e9d34",
+                    "path": "<ShipInputDevice>/move",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5fb29078-4d36-41ac-a705-92c13d6fae45",
+                    "path": "<ShipInputDevice>/boost",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Boost",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "60c3a189-5e47-42bd-b816-a3d24e70bf56",
+                    "path": "<ShipInputDevice>/brake",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Brake",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
