@@ -8,6 +8,7 @@ namespace KngChak.Flow
     /// <summary>
     /// Runs the emergency call: Start → Playing → (wave cleared → UpgradePick → Playing) … → last wave → Inferno → results.
     /// The results are WaveCleared (the Inferno is beaten) or GameOver (planet HP 0).
+    /// From WaveCleared the same run can also carry on: KeepGoing → Playing endless waves → GameOver, which still counts as a win.
     /// Playing ↔ Paused through the pause button or Esc; from Paused the menu resumes, restarts or quits to Start.
     /// The pick comes after the waves the IUpgradePick says (1 and 2 of 3); with every card maxed the planet heals instead.
     /// With no pick registered, waves follow each other straight away. With no Inferno in the scene (#54), the last wave ends the run.
@@ -53,6 +54,12 @@ namespace KngChak.Flow
 
         /// <summary>True from the end of the last wave until the Inferno is beaten or the planet falls.</summary>
         public bool InfernoActive { get; private set; }
+
+        /// <summary>True once the player kept going after a win, until the next run or the title. The run is already won, so its GameOver is a win too.</summary>
+        public bool Endless { get; private set; }
+
+        /// <summary>True on the win screen when the run can carry on into endless waves.</summary>
+        public bool CanKeepGoing => Current == State.WaveCleared && GameEvents.HasEndless;
 
         /// <summary>The wave the current pick follows. 0 outside a pick.</summary>
         public int PickAfterWave { get; private set; }
@@ -159,6 +166,15 @@ namespace KngChak.Flow
             if (Current == State.Start || Current == State.GameOver || Current == State.WaveCleared) BeginRun();
         }
 
+        /// <summary>From the win screen: the same run carries on with endless waves. HP, score and the wave number stay as they are.</summary>
+        public void KeepGoing()
+        {
+            if (!CanKeepGoing) return;
+            Endless = true;
+            Enter(State.Playing);
+            GameEvents.EndlessRequested();
+        }
+
         /// <summary>From the results screen: back to the title.</summary>
         public void ToTitle()
         {
@@ -168,6 +184,7 @@ namespace KngChak.Flow
         private void ReturnToTitle()
         {
             InfernoActive = false;
+            Endless = false;
             GameEvents.ReturnedToTitle();
             Enter(State.Start);
         }
@@ -184,6 +201,7 @@ namespace KngChak.Flow
         private void BeginRun()
         {
             InfernoActive = false;
+            Endless = false;
             PickAfterWave = 0;
             // Reset everything first, so StateChanged listeners see the new run, not the last one
             GameEvents.RunStarted();
@@ -202,7 +220,7 @@ namespace KngChak.Flow
         private void HandleWaveCleared(int waveNumber)
         {
             if (Current != State.Playing || InfernoActive) return;
-            if (UpgradePick == null || !UpgradePick.PickAfter(waveNumber))
+            if (Endless || UpgradePick == null || !UpgradePick.PickAfter(waveNumber))
             {
                 GameEvents.NextWaveRequested();
                 return;

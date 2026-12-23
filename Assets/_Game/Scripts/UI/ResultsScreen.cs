@@ -1,16 +1,21 @@
 using System.Collections.Generic;
 using KngChak.Flow;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 namespace KngChak.UI
 {
     /// <summary>
     /// The results screen at the end of a run: cleared or failed, wave reached, score, PERFECT count, and any skins earned.
-    /// Shows on GameFlow's GameOver and WaveCleared states, with Play again and Title buttons.
+    /// Shows on GameFlow's GameOver and WaveCleared states, with Play again and Home buttons.
+    /// After a win it first asks: Keep going into endless waves, or Finish, which swaps in the usual buttons.
+    /// A run lost in endless is still a win.
     /// </summary>
     public class ResultsScreen : MonoBehaviour
     {
+        private const float TapDelay = 0.5f;   // seconds, like GameFlow's
+
         [SerializeField] private GameFlow _flow;
         [Tooltip("Atomic Age (the .ttf): the headline. Empty or missing = Unity's built-in font.")]
         [SerializeField] private Font _displayFont;
@@ -20,6 +25,8 @@ namespace KngChak.UI
         private readonly RunStats _stats = new RunStats();
         private bool _recorded;   // unlocks are recorded once per run, however often the screen is shown
         private string _unlocked = "";
+        private bool _finished;   // the player chose Finish on the win screen
+        private float _tapsAt;    // unscaled time; the buttons ignore taps before this
 
         private GameObject _root;
         private Text _headline;
@@ -27,6 +34,9 @@ namespace KngChak.UI
         private Text _scoreText;
         private Text _perfectText;
         private Text _unlockText;
+        private CanvasGroup _group;
+        private GameObject _keepGoing, _finish;     // on the win screen, while endless is on offer
+        private GameObject _playAgain, _home;       // otherwise
 
         public RunStats Stats => _stats;
         public bool IsShowing => _root != null && _root.activeSelf;
@@ -35,6 +45,8 @@ namespace KngChak.UI
         public string ScoreLine => _scoreText.text;
         public string PerfectLine => _perfectText.text;
         public string UnlockLine => _unlockText.text;
+        /// <summary>True while the screen asks: Keep going or Finish.</summary>
+        public bool AsksToKeepGoing => IsShowing && _keepGoing.activeSelf;
 
         private void Awake()
         {
@@ -57,10 +69,17 @@ namespace KngChak.UI
             if (_flow != null) _flow.StateChanged -= Show;
         }
 
+        // The buttons wait a moment, so a boost tap that lands just as the run ends doesn't press one
+        private void Update()
+        {
+            if (IsShowing) _group.blocksRaycasts = Time.unscaledTime >= _tapsAt;
+        }
+
         public void Show(GameFlow.State state)
         {
             Build();
-            bool cleared = state == GameFlow.State.WaveCleared;
+            bool endless = _flow != null && _flow.Endless;
+            bool cleared = state == GameFlow.State.WaveCleared || (state == GameFlow.State.GameOver && endless);
             if (state == GameFlow.State.Playing)
             {
                 _recorded = false;
@@ -68,7 +87,13 @@ namespace KngChak.UI
             }
             bool show = cleared || state == GameFlow.State.GameOver;
             _root.SetActive(show);
-            if (!show) return;
+            if (!show)
+            {
+                _finished = false;
+                return;
+            }
+            HoldTaps();
+            ShowButtons();
 
             if (!_recorded)
             {
@@ -77,10 +102,33 @@ namespace KngChak.UI
             }
             _headline.text = cleared ? "PLANET SAVED" : "PLANET LOST";
             _headline.color = cleared ? UiBuild.Atmos : UiBuild.Ember;
-            _waveText.text = $"WAVE {_stats.Wave}";
+            _waveText.text = endless ? $"WAVE {_stats.Wave} · ENDLESS" : $"WAVE {_stats.Wave}";
             _scoreText.text = $"SCORE {_stats.Score}";
             _perfectText.text = $"PERFECT × {_stats.Perfects}";
             _unlockText.text = _unlocked;
+        }
+
+        /// <summary>From the win screen's Finish button: the run ends here, with the usual results buttons.</summary>
+        public void Finish()
+        {
+            _finished = true;
+            HoldTaps();   // Home takes Finish's place, so a double tap must not press it
+            ShowButtons();
+        }
+
+        private void HoldTaps()
+        {
+            _tapsAt = Time.unscaledTime + TapDelay;
+            _group.blocksRaycasts = false;
+        }
+
+        private void ShowButtons()
+        {
+            bool ask = !_finished && _flow != null && _flow.CanKeepGoing;
+            _keepGoing.SetActive(ask);
+            _finish.SetActive(ask);
+            _playAgain.SetActive(!ask);
+            _home.SetActive(!ask);
         }
 
         /// <summary>"NEW SKIN: GOLD NOSE", or "" when nothing is new.</summary>
@@ -109,13 +157,22 @@ namespace KngChak.UI
             _perfectText = Line(root, "Perfect", 0.42f, 44, UiBuild.Muted);
             _unlockText = Line(root, "Unlocked", 0.33f, 44, UiBuild.Atmos);
 
-            var again = UiBuild.Button(root, "PlayAgain", "PLAY AGAIN", _uiFont, 52, () => { if (_flow != null) _flow.Play(); }, main: true);
-            var a = UiBuild.Place((RectTransform)again.transform, new Vector2(0.5f, 0.15f), new Vector2(440f, 120f));
-            a.anchoredPosition = new Vector2(-250f, 0f);
-            var title = UiBuild.Button(root, "Title", "HOME", _uiFont, 52, () => { if (_flow != null) _flow.ToTitle(); });
-            var t = UiBuild.Place((RectTransform)title.transform, new Vector2(0.5f, 0.15f), new Vector2(440f, 120f));
-            t.anchoredPosition = new Vector2(250f, 0f);
+            _group = _root.AddComponent<CanvasGroup>();
+            _keepGoing = Button(root, "KeepGoing", "KEEP GOING", () => { if (_flow != null) _flow.KeepGoing(); }, main: true);
+            _finish = Button(root, "Finish", "FINISH", Finish, main: false);
+            _playAgain = Button(root, "PlayAgain", "PLAY AGAIN", () => { if (_flow != null) _flow.Play(); }, main: true);
+            _home = Button(root, "Title", "HOME", () => { if (_flow != null) _flow.ToTitle(); }, main: false);
+            ShowButtons();
             _root.SetActive(false);
+        }
+
+        // the main button goes on the left, the other one on the right
+        private GameObject Button(RectTransform root, string name, string label, UnityAction onClick, bool main)
+        {
+            var button = UiBuild.Button(root, name, label, _uiFont, 52, onClick, main);
+            var rt = UiBuild.Place((RectTransform)button.transform, new Vector2(0.5f, 0.15f), new Vector2(440f, 120f));
+            rt.anchoredPosition = new Vector2(main ? -250f : 250f, 0f);
+            return button.gameObject;
         }
 
         private Text Line(RectTransform root, string name, float y, int size, Color color)
