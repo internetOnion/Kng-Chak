@@ -70,7 +70,7 @@
 </nav>
 
 <h2 id="summary">Summary</h2>
-<p>Kng Chak is a 2D arcade defence game built in Unity 6 for Android phones. The player flies a fire-brigade dragon ship around a home planet and uses its flame to push and break falling rocks before they hit. One run is 3 waves ending in a boss, the Inferno; after that, the player can keep going in endless mode. The game has a Main Menu and a Gameplay scene, UI, audio and win/lose conditions, and uses only original or free assets.</p>
+<p>Kng Chak is a 2D arcade defence game built in Unity 6 for Android phones. The player flies a fire-brigade dragon ship around a home planet and pushes and heats falling rocks with its flame, then boosts into them to break them before they hit. One run is 3 waves ending in a boss, the Inferno; after that, the player can keep going in endless mode. The game has a Main Menu and a Gameplay scene, UI, audio and win/lose conditions, and uses only original or free assets.</p>
 
 <h2 id="team">Team</h2>
 <table>
@@ -98,33 +98,47 @@
 <p>The main challenge is the Inferno, a burning boss rock that arrives after wave 3.</p>
 
 <h2 id="3-core-gameplay">3. Core Gameplay</h2>
-<p>The player never shoots: the flame from the dragon's tail pushes rocks and breaks them. Light rocks break straight away; Comets and Iron rocks must first be heated (primed) by the flame, then hit again to break. Breaking rocks in quick succession builds a combo for a higher score.</p>
+<p>The player never shoots: the flame from the dragon's tail pushes rocks and heats (primes) them, and boosting into a rock breaks it. Most rocks break straight away; Comets and Iron rocks must be heated first. Heated and slingshot breaks in a row build a combo, and they also heal the planet. A heated rock broken by a slingshot is a PERFECT, worth the most of all.</p>
 <h3>Player abilities</h3>
 <ul>
   <li><strong>Fly:</strong> steer the dragon ship anywhere inside the arena edge.</li>
-  <li><strong>Flame push:</strong> the exhaust pushes rocks away and heats tough rocks until they are primed.</li>
-  <li><strong>Break:</strong> hit a rock (or a primed tough rock) to break it; Clusters split into shards.</li>
-  <li><strong>Boost:</strong> a short burst of speed that costs 30 of 100 fuel; fuel refills at 7 per second.</li>
+  <li><strong>Flame push:</strong> the exhaust pushes rocks away and heats them. A heated rock stays primed for 6 seconds.</li>
+  <li><strong>Break:</strong> boost into a rock nose first to break it; Clusters split into shards. On any other touch the ship flies on through the rock and blinks. Boosting into a Comet or Iron that isn't heated shows "HEAT IT FIRST", and Iron also clangs and stuns the ship for a moment.</li>
+  <li><strong>Boost:</strong> a short burst of speed that costs 30 of 100 fuel; fuel refills at 7 per second, and breaking a heated rock gives 30 back.</li>
   <li><strong>Brake:</strong> slow the dragon ship down quickly.</li>
-  <li><strong>Slingshot:</strong> dive through the orbit band around the planet to gain speed and a hotter flame.</li>
+  <li><strong>Orbit:</strong> fly into the band around the planet to circle it. Fuel refills 4 times as fast, and the flame fans outward: it heats rocks and makes them hang still for 2 seconds.</li>
+  <li><strong>Slingshot:</strong> steer outward or boost soon after entering orbit to dive out at high speed and break rocks on the way.</li>
 </ul>
 <h3>Rocks (obstacles)</h3>
 <table>
-  <tr><th>Rock</th><th>Behaviour</th><th>Planet damage</th><th>Score</th></tr>
+  <tr><th>Rock</th><th>Behaviour</th><th>Planet damage</th><th>Base score</th></tr>
   <tr><td>Rock</td><td>Standard size and speed; breaks directly</td><td>8%</td><td>100</td></tr>
   <tr><td>Shard</td><td>Small and quick; comes from split Clusters</td><td>4%</td><td>50</td></tr>
   <tr><td>Comet</td><td>Small and very fast, glowing trail; must be primed, and falls at half speed while primed</td><td>8%</td><td>150</td></tr>
   <tr><td>Iron</td><td>Heavy and slow; must be primed</td><td>15%</td><td>200</td></tr>
-  <tr><td>Cluster</td><td>Largest rock; splits into 4 shards when broken</td><td>10%</td><td>100</td></tr>
-  <tr><td>Inferno (boss)</td><td>Large burning rock after wave 3; must be cooled and broken in stages</td><td></td><td></td></tr>
+  <tr><td>Cluster</td><td>Largest rock; splits into 3 shards when broken</td><td>10%</td><td>100</td></tr>
+  <tr><td>Inferno (boss)</td><td>Large burning rock after wave 3 (planned): heat and break its 6 plates, then crack its core with 3 PERFECTs</td><td>40%, then it bounces back to the edge</td><td></td></tr>
 </table>
+<h3 id="waves">Waves</h3>
+<p>Each wave plays four sections in order. Numbers are rocks and the seconds between them; they are starting values for the playtest.</p>
+<table>
+  <tr><th>Wave</th><th>New rocks</th><th>Build-up (from anywhere)</th><th>Burst (from one side)</th><th>Lull (from anywhere)</th><th>Finale (from two opposite sides)</th><th>Total</th></tr>
+  <tr><td>1</td><td>Rock</td><td>10, every 5 s</td><td>5, every 2.5 s</td><td>4, every 5 s</td><td>7, every 2 s</td><td>26</td></tr>
+  <tr><td>2</td><td>Comet</td><td>12, every 4 s</td><td>7, every 1.9 s</td><td>4, every 5 s</td><td>11, every 1.7 s</td><td>34</td></tr>
+  <tr><td>3</td><td>Cluster, Iron</td><td>13, every 3.6 s</td><td>9, every 1.6 s</td><td>4, every 5 s</td><td>14, every 1.4 s</td><td>40</td></tr>
+</table>
+<ul>
+  <li>A wave opens with its new rock types, and a hint under the wave banner says how to deal with them.</li>
+  <li>When no rock is left in flight, the next one comes within 1 second, except in the lull.</li>
+  <li>At most 10, 13 and 16 rocks are in flight at once in waves 1, 2 and 3. Shards from a Cluster can go over that.</li>
+</ul>
 <h3>Win and lose</h3>
 <ul>
   <li><strong>Win:</strong> clear all 3 waves and break the Inferno. The win counts straight away, whatever happens in endless mode afterwards.</li>
   <li><strong>Lose:</strong> the planet's HP reaches 0 from rock impacts.</li>
   <li><strong>Healing:</strong> a heated break heals the planet by 3%, a slingshot break 2%, a PERFECT 4% and clearing one of waves 1–3 10%. A plain ram heals nothing. Healing past 100% builds a shield of up to 25%.</li>
-  <li><strong>Score:</strong> the rock's score × how it was broken (ram 1, heated or slingshot 2, PERFECT 3) × the combo multiplier.</li>
-  <li><strong>Combo:</strong> every heated break, slingshot break or PERFECT in a row adds 1. Every 5 in a row add 0.5 to the multiplier, up to ×3. A plain ram, a planet hit or 6 seconds without a combo break puts it back to 0. The 6 seconds don't run between waves.</li>
+  <li><strong>Score:</strong> the rock's score × how it was broken (ram 1, heated or slingshot 2, PERFECT 3) × the combo multiplier. A PERFECT on a Comet at ×1.5 is 150 × 3 × 1.5 = 675.</li>
+  <li><strong>Combo:</strong> every heated break, slingshot break or PERFECT in a row adds 1. Every 5 in a row add 0.5 to the multiplier, up to ×3. A plain ram, a planet hit or 6 seconds without a combo break puts it back to 0. The 6 seconds stop when a wave is cleared and start again with the first combo break of the next one.</li>
 </ul>
 <h3>Endless mode</h3>
 <ul>
@@ -139,36 +153,36 @@
 <ol>
   <li><strong>Main Menu</strong> (MainMenu scene): Play, How to Play, Settings (music and SFX volume), Quit.</li>
   <li><strong>Start of run</strong> (Arena scene): short countdown, then wave 1 begins.</li>
-  <li><strong>Waves 1–3</strong> (about 2 minutes each): each wave has a build-up, a burst, a lull and a fast finale, and opens with its new rock types. Rocks come from anywhere, except in a burst (one side) and a finale (two opposite sides). Breaking every rock in flight brings the next one early, except in the lull. Clearing a wave heals the planet by 10%. The HUD shows planet HP, wave number, score, combo and fuel. A short break between waves shows "Wave cleared".</li>
+  <li><strong>Waves 1–3</strong> (about 2 minutes each): each wave has a build-up, a burst, a lull and a fast finale (see <a href="#waves">Waves</a>). The HUD shows planet HP, wave number, score, combo and fuel, and the combo counter shows the score multiplier once there is one. Clearing a wave heals the planet by 10%; a "WAVE 1 CLEAR" banner shows the heal, and the next wave starts straight away.</li>
   <li><strong>Boss:</strong> after wave 3 the Inferno arrives.</li>
   <li><strong>Win screen:</strong> "Planet saved" once the boss is broken, with the score so far. The player picks <strong>Keep going</strong> or finishes.</li>
   <li><strong>Endless mode</strong> (after Keep going): waves 4, 5, 6 and so on, until the planet's HP reaches 0.</li>
   <li><strong>Result screen:</strong> Victory (boss broken) or Game Over (planet HP 0 before the win), with final score, wave reached and best score. A run lost in endless mode still shows as a Victory.</li>
   <li>From the result screen the player can <strong>Retry</strong> (reload Arena) or go back to the <strong>Main Menu</strong>.</li>
 </ol>
-<p>Pause is available at any time during play: Resume, Restart, Main Menu.</p>
+<p>Pause is available at any time during play: Resume, Restart, Settings, Quit to the title.</p>
 
 <h2 id="5-art-direction">5. Art Direction</h2>
-<p>Style: <strong>flat vector with glow</strong>. Shapes use 2–3 tones of cel shading, no outlines, light from the top left. The ship is the exception: a 3D dragon with scales and leather wings, so it can roll when it boosts. Only energy glows (flame, primed rocks, orbit band, combo text), so the player can read what matters at phone size. Each rock type is recognisable by shape alone, which keeps the game colour-blind safe.</p>
+<p>Style: <strong>flat vector with glow</strong>. Shapes use 2–3 tones of cel shading, no outlines, light from the top left. The ship and the planet are the exceptions: the ship is a 3D dragon with scales and leather wings, so it can roll when it boosts, and Ember is smooth and more realistic to match it. Only energy glows (flame, primed rocks, orbit band, combo text), so the player can read what matters at phone size. Each rock type is recognisable by shape alone, which keeps the game colour-blind safe.</p>
 <h3>Key assets</h3>
 <table>
   <tr><th>Group</th><th>Assets</th><th>Source</th></tr>
   <tr><td>Ship</td><td>Dragon body, wings, horns, tail flame</td><td>3D model (Blender)</td></tr>
-  <tr><td>Rocks</td><td>Rock, Shard, Comet, Iron, Cluster, Inferno</td><td>Drawn by the team (vector)</td></tr>
-  <tr><td>Planet</td><td>Ember surface, atmosphere rim</td><td>Drawn by the team (vector)</td></tr>
-  <tr><td>Backgrounds</td><td>Space colour, nebula, 2 parallax star layers</td><td>Free CC0 packs or team-made</td></tr>
-  <tr><td>VFX</td><td>Flame, sparks, debris, impact rings, orbit band</td><td>Unity particles and Shader Graph</td></tr>
+  <tr><td>Rocks</td><td>Rock, Shard, Comet, Iron, Cluster, Golden, Inferno</td><td>3D models by the team (Blender), rendered to sprites</td></tr>
+  <tr><td>Planet</td><td>Ember surface, clouds, buildings, atmosphere rim, shield ring</td><td>3D model by the team (Blender), rendered to sprites</td></tr>
+  <tr><td>Backgrounds</td><td>Space colour, nebula, 2 parallax star layers</td><td>Nebula adapted from a CC BY 4.0 panorama (credited in the README); stars team-made</td></tr>
+  <tr><td>VFX</td><td>Flame, sparks, debris, impact rings, orbit band</td><td>Unity shaders, particles and code</td></tr>
   <tr><td>UI</td><td>HUD, menus, icons, logo; fonts Atomic Age and Jost</td><td>Team-made; free fonts (OFL)</td></tr>
 </table>
 <p>AI tools are used for moodboards only, never for shipped art.</p>
 
 <h2 id="6-audio">6. Audio</h2>
-<p>Music: upbeat synth / electronic. A calm loop plays in the menu, a driving loop plays during waves (endless ones too), and a heavier track plays for the Inferno boss. All tracks come from free, licensed sources (CC0 or CC-BY, credited in the README).</p>
+<p>Music: upbeat synth / electronic. A calm loop plays in the menu, a driving loop plays during waves and gains a layer with each wave (endless ones keep them all), and a heavier track plays for the Inferno boss. The team makes all music and sound effects from scratch, so there is nothing to license.</p>
 <h3>Required SFX</h3>
 <ul>
   <li>Dragon ship thrust and boost</li>
   <li>Flame hitting a rock, rock primed</li>
-  <li>Rock break and shard split</li>
+  <li>Rock break, shard split, PERFECT break, and the clang on Iron that isn't heated</li>
   <li>Planet hit and low-HP warning</li>
   <li>Combo up and combo lost</li>
   <li>Wave start, wave cleared</li>
@@ -181,19 +195,22 @@
   <tr><th>Item</th><th>Detail</th></tr>
   <tr><td>Engine</td><td>Unity 6 (6000.3.8f1), Universal 2D (URP)</td></tr>
   <tr><td>Platform</td><td>Android (APK, landscape); Windows (.exe) for testing</td></tr>
-  <tr><td>Controls</td><td>Phone: on-screen joystick to steer, button to boost. PC: the ship flies toward the mouse cursor, left click to boost, hold right click to brake</td></tr>
-  <tr><td>Data</td><td>ScriptableObjects for tuning: ArenaConfig, ShipConfig, RockTypeDefinition, WaveDefinition</td></tr>
+  <tr><td>Controls</td><td>Phone: a floating stick on the left half of the screen to steer (let go to brake), tap the right half to boost. PC: the ship flies toward the mouse cursor, left click to boost, hold right click to brake</td></tr>
+  <tr><td>Data</td><td>ScriptableObjects for tuning: ArenaConfig, ShipConfig, CombatConfig, RockTypeDefinition, WaveDefinition, RunDefinition</td></tr>
   <tr><td>Version control</td><td>GitHub with Git LFS for images and audio; one branch per feature, merged by pull request</td></tr>
 </table>
 <h3>Key scripts</h3>
 <ul>
-  <li><code>ShipController</code>: flight, boost fuel, brake (slingshot planned)</li>
-  <li><code>Rock</code>, <code>RockSpawner</code>: rock types, prime and break, spawning from all sides</li>
-  <li><code>WaveDirector</code> (planned): runs the 3 waves and the boss from <code>WaveDefinition</code> data, then makes the endless waves</li>
-  <li><code>PlanetHealth</code>, <code>HealthComponent</code>: planet HP and damage</li>
-  <li><code>GameFlow</code>, <code>GameEvents</code>: start, playing, game-over states and game-wide events</li>
-  <li><code>ArenaCamera</code>, <code>ArenaRings</code>: camera follow, orbit band and arena edge</li>
-  <li><code>Hud</code>: planet HP, wave number and score; menu and result screens planned</li>
+  <li><code>ShipController</code>, <code>ShipInput</code>: flight, boost fuel, brake, orbit and slingshot, and the controls for them</li>
+  <li><code>FlamePush</code>, <code>ShipRam</code>, <code>ComboChain</code>: pushing and heating rocks, breaking them, and the combo</li>
+  <li><code>Rock</code>, <code>RockSpawner</code>: rock types, prime and break, spawning each wave's sections, and the heal for clearing a wave</li>
+  <li><code>WaveDirector</code>: runs the 3 waves from <code>RunDefinition</code> and <code>WaveDefinition</code> data (boss and endless waves planned)</li>
+  <li><code>PlanetHealth</code>: planet HP, damage, healing and shield</li>
+  <li><code>GameFlow</code>, <code>GameEvents</code>: the run's states (start, playing, paused, cleared, game over) and game-wide events</li>
+  <li><code>ArenaCamera</code>, <code>ArenaRings</code>, <code>Backdrop</code>: camera follow, orbit band and arena edge, background</li>
+  <li><code>Hud</code>, <code>WaveBanner</code>, <code>BreakCallouts</code>, <code>Radar</code>, <code>FuelArc</code>: planet HP, wave number and score; wave start and clear; combo counter and break labels; off-screen rocks; boost fuel</li>
+  <li><code>TitleScreen</code>, <code>PauseMenu</code>, <code>SettingsPanel</code>, <code>ResultsScreen</code>: the menus</li>
+  <li><code>GameSounds</code>, <code>GameMusic</code>: sound effects and music</li>
 </ul>
 
 <h2 id="8-scope">8. Scope</h2>
@@ -201,8 +218,8 @@
 <table>
   <tr><th>Priority</th><th>Features</th></tr>
   <tr><td>Must have</td><td>2 scenes, ship flight and boost, flame push and break, 5 rock types, 3 waves, planet HP, HUD, win and lose screens, music and core SFX</td></tr>
-  <tr><td>Should have</td><td>Combos, slingshot, Inferno boss, endless mode after the boss, pause menu, best score saved on the device</td></tr>
-  <tr><td>Stretch</td><td>Upgrades between waves (deferred for now), radar for off-screen rocks, extra polish effects</td></tr>
+  <tr><td>Should have</td><td>Combos, slingshot, Inferno boss, endless mode after the boss, pause menu, radar for off-screen rocks, best score saved on the device</td></tr>
+  <tr><td>Stretch</td><td>Upgrades between waves (deferred for now), extra polish effects</td></tr>
   <tr><td>Out of scope</td><td>More planets, online play, in-app purchases or chance-based rewards, accounts</td></tr>
 </table>
 <p>All assets are original or free and legally usable; sources are credited in the README.</p>

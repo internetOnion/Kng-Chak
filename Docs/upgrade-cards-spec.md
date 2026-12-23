@@ -1,6 +1,8 @@
 # Upgrade cards: implementation spec
 
-> **Deferred.** Upgrade cards are on hold for now: a run has no upgrade picks, and each wave leads straight into the next. The card values below were balanced for 12 waves (11 picks), so rebalance them before picking this up again. With 3 waves there are only 2 picks.
+> **Deferred.** Upgrade cards are on hold for now: a run has no upgrade picks, and each wave leads straight into the next. The card values below were balanced for 12 waves (11 picks), so rebalance them before picking this up again. With 3 waves there are only 2 picks. Healing has changed since too: a PERFECT now heals 4% (it was 6%), so Firebreak's +2 counts for more, and clearing a wave already heals 10%.
+>
+> **What exists already:** `GameFlow` has the `UpgradePick` state, and opens the card screen through `IUpgradePick` once one is registered. The upgrade system and the card screen are in open PRs (#108 and #122), not on `main`. The mechanics in #19, #47, #59 and #61 are finished without their cards, so those cards still need to be added.
 
 How we build the upgrade cards in Unity. The design (which upgrades exist and what they do) is in the [design doc](https://docs.google.com/document/d/1-vzbE6LcHQEDjmcx1szRkzakfpakmHI4E8A8iBscnC0/edit), under Design details → Upgrades. This file covers how the code works.
 
@@ -60,8 +62,8 @@ Values are per stack. They are starting values for the playtest (#90).
 
 | Upgrade | Family | Stat | Op | Per stack | Max stacks | Card added in |
 |---|---|---|---|---|---|---|
-| Long Hose | Flame | `FlameReach` | Percent | +20 | 2 | #19 |
-| Wide Nozzle | Flame | `FlameCone` | Percent | +30 | 2 | #19 |
+| Long Hose | Flame | `FlameReach` | Percent | +20 | 2 | #98 |
+| Wide Nozzle | Flame | `FlameCone` | Percent | +30 | 2 | #98 |
 | Sticky Heat | Flame | `PrimeDuration` | Add | +3 s | 2 | #61 |
 | Tempered Tip | Spear | `SpearWindow` | Add | +0.3 s | 2 | #59 |
 | Extra Tank | Spear | `ExtraBoostSegments` | Add | +1 | 2 | #76 |
@@ -127,7 +129,7 @@ Menu: **Kng Chak → Upgrade Pool**. One asset for now: `Data/Upgrades/UpgradePo
 
 ## Runtime (`Scripts/Upgrades`, namespace `KngChak.Upgrades`)
 
-This is a new folder owned by area 4. Add it to the areas table in CONTRIBUTING.md.
+This is a new folder owned by area 4.
 
 ### `RunUpgrades` (plain C# class)
 
@@ -204,7 +206,7 @@ Read the value when you use it. The lookup is a small dictionary, so reading it 
 `UpgradeCardScreen` (the panel) and `UpgradeCardView` (one card), built with uGUI and TextMeshPro like the HUD.
 
 **Layout (landscape)**
-- A heading at the top: "WAVE 3 CLEARED" in Atomic Age.
+- A heading at the top: "WAVE 2 CLEARED" in Atomic Age.
 - 1 to 3 cards in a row, centred on screen, away from the corners where the thumbs rest.
 - Each card shows:
   - its family colour: Flame orange, Spear white-gold, Orbit blue, General neutral (the art guide gives the exact colours);
@@ -226,7 +228,7 @@ Read the value when you use it. The lookup is a small dictionary, so reading it 
 
 ## Adding a card
 
-When you build a mechanic that has an upgrade (#19, #47, #59, #61, #62, #63):
+For each mechanic that has an upgrade (#47, #59, #61, #62, #63, #98):
 
 1. If the stat is new, add it to the end of `StatId` with the next number.
 2. Read the value through `Upgrades.Stats.Apply(StatId.X, _config.X)` instead of `_config.X`.

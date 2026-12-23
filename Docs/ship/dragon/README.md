@@ -1,6 +1,6 @@
 # Dragon ship (#80)
 
-The ship is a dragon whose tail burns into the flame. `kc_dragon_realistic.blend` is the look we're going with. It isn't in Unity yet.
+The ship is a dragon whose tail burns into the flame. `kc_dragon_realistic.blend` is the look we're going with. It isn't in the game yet, and that step is deferred: `Ship.prefab` still shows the placeholder arrow. Only `Sandbox_Onion` shows the dragon, as rendered frames.
 
 | File | What it is |
 |---|---|
@@ -25,13 +25,12 @@ blender -b --factory-startup -P Docs/ship/dragon/build_dragon_realistic.py
 
 Both read materials or the flame from `Docs/ship/source/build_ship.py`.
 
-## Before it goes into Unity
+## Before it goes into the game
 
 - **Spear cue:** nothing on the ship shows that the spear is out (`IsSpearOut`, 0.6 s, longer than the roll).
 - **Hitbox:** the wings span 4.4 units and the collider is 1 unit wide. Decide if the wings count.
 - **Flame start:** the push cone starts at the ship's centre, but the flame starts at the tail, about 1.1 units behind it. `FlameView`'s `Jet Start` (0.6) needs to move back to match.
-- **Export:** bake the procedural materials to textures, and test how the 3D model sorts and shades in the 2D renderer.
-- **Flame:** the four drawings here are the target look. In game the flame is a shader (#81).
+- **Export:** use rendered frames like `Sandbox_Onion`, or bake the procedural materials to textures and test how the 3D model sorts and shades in the 2D renderer.
 
 ## The flame in Unity (#81)
 
