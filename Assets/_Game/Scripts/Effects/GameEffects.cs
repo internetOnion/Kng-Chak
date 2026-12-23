@@ -43,6 +43,7 @@ namespace KngChak.Effects
         [SerializeField] private ParticleSystem _sparks;
         [SerializeField] private ParticleSystem _slices; // curved like the front of the flame
         [SerializeField] private ParticleSystem _cones;
+        [SerializeField] private InfernoBlast _infernoBlast;
 
         [Header("Breaks, in the order of BreakKind")]
         [SerializeField] private BreakLook[] _breaks =
@@ -60,6 +61,7 @@ namespace KngChak.Effects
         [SerializeField] private Color _sliceCore = new Color32(0xff, 0xf1, 0xc4, 0xff);
         [SerializeField] private Color _steel = new Color32(0xdc, 0xe6, 0xf2, 0xff);
         [SerializeField] private Color _steelDark = new Color32(0x8f, 0xa3, 0xb8, 0xff);
+        [SerializeField] private Color _fireEdge = new Color32(0xc0, 0x26, 0x0e, 0xff);
         [SerializeField] private Color _fire = new Color32(0xff, 0x5a, 0x1f, 0xff);
         [SerializeField] private Color _fireCore = new Color32(0xff, 0xb0, 0x40, 0xff);
         [SerializeField] private Color _dust = new Color32(0xb0, 0x8a, 0x68, 0xff);
@@ -67,12 +69,14 @@ namespace KngChak.Effects
 
         [Header("Sizes, in world units (the planet is at 0,0)")]
         [SerializeField] private float _shieldRadius = 12.4f; // where PlanetArt draws the plates
+        [SerializeField] private float _planetRadius = 10f;
         [SerializeField] private float _tail = 1.9f;          // behind the ship's centre
         [SerializeField] private float _sliceLength = 3.2f;   // in rock widths
         [SerializeField] private float _boostCone = 10f;      // how long the cone behind a boost gets
         [SerializeField] private float _slingshotCone = 13f;
 
         private ShipController _ship;
+        private Inferno _inferno;
         private bool _wasBoosting;
         private Vector2 _coldRock;    // where the spear last hit a rock it couldn't break; a clang follows at once
         private int _shieldNow;
@@ -114,6 +118,9 @@ namespace KngChak.Effects
             GameEvents.OnRockClanged += HandleClang;
             GameEvents.OnShieldChanged += HandleShield;
             GameEvents.OnPlanetHit += HandlePlanetHit;
+            GameEvents.OnInfernoBeaten += HandleInfernoBeaten;
+            GameEvents.OnEndlessRequested += RunOnGameTime;
+            _infernoBlast.Burst += ShowInfernoBurst;
             GameEvents.OnRunStarted += Clear;
             GameEvents.OnReturnedToTitle += Clear; // time is frozen on the title, so they would hang there
         }
@@ -126,6 +133,9 @@ namespace KngChak.Effects
             GameEvents.OnRockClanged -= HandleClang;
             GameEvents.OnShieldChanged -= HandleShield;
             GameEvents.OnPlanetHit -= HandlePlanetHit;
+            GameEvents.OnInfernoBeaten -= HandleInfernoBeaten;
+            GameEvents.OnEndlessRequested -= RunOnGameTime;
+            _infernoBlast.Burst -= ShowInfernoBurst;
             GameEvents.OnRunStarted -= Clear;
             GameEvents.OnReturnedToTitle -= Clear;
         }
@@ -146,6 +156,8 @@ namespace KngChak.Effects
         public void Clear()
         {
             foreach (ParticleSystem system in Systems) system.Clear();
+            _infernoBlast.Stop();
+            RunOnGameTime();
             _hot.Clear();
             _wasBoosting = false;
         }
@@ -246,12 +258,50 @@ namespace KngChak.Effects
 
             if (!TryFindLandedRock(out Vector2 position))
             {
-                // hit by something that isn't a rock (the Inferno): a ring round the whole planet
+                // hit by something that isn't a rock: a ring round the whole planet, and an impact on the side the Inferno is on
                 Ring(Vector2.zero, 44f, soaked > 0 ? _shield : _fireCore);
-                return;
+                if (!FindInferno() || _inferno.Current == Inferno.Phase.None) return;
+                position = ((Vector2)_inferno.transform.position).normalized * _planetRadius;
             }
             if (soaked > 0) ShowShieldHit(position);
             if (damage > soaked) ShowPlanetImpact(position, damage - soaked);
+        }
+
+        // The run is won and time stands still from here, so the effects switch to unscaled time
+        private void HandleInfernoBeaten()
+        {
+            if (!FindInferno()) return;
+            SetUnscaledTime(true);
+            _infernoBlast.Play(_inferno.transform.position); // it is hidden by now, but still where it was
+        }
+
+        // One huge blast, a smaller one beside it, and the last one breaks what is left of the core
+        private void ShowInfernoBurst(int number)
+        {
+            Vector2 position = _infernoBlast.transform.position;
+            if (number == 1) position += Random.insideUnitCircle.normalized * 7f;
+            float size = number == 0 ? 30f : 16f;
+            Emit(_flashes, position, size * 1.3f, _fireEdge, Vector2.zero, Random.Range(0f, 360f));
+            Flash(position, size, _fire, _fireCore);
+            Ring(position, size * 1.7f, _fireCore);
+            Sparks(position, Vector2.up, 360f, number == 0 ? 50 : 18, number == 0 ? 60f : 34f, _fireCore);
+        }
+
+        private bool FindInferno()
+        {
+            if (_inferno == null) _inferno = FindAnyObjectByType<Inferno>();
+            return _inferno != null;
+        }
+
+        private void RunOnGameTime() => SetUnscaledTime(false);
+
+        private void SetUnscaledTime(bool on)
+        {
+            foreach (ParticleSystem system in Systems)
+            {
+                ParticleSystem.MainModule main = system.main;
+                main.useUnscaledTime = on;
+            }
         }
 
         // PlanetHit doesn't say where. The rock is still there until the end of the frame, no longer in play but not broken.
