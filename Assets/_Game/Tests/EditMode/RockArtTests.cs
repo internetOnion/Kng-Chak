@@ -12,7 +12,7 @@ namespace KngChak.Tests
     /// <summary>The real rock prefab with the real rock types.</summary>
     public class RockArtTests
     {
-        private static readonly string[] Types = { "Shard", "Rock", "Comet", "Iron", "Cluster" };
+        private static readonly string[] Types = { "Shard", "Rock", "Comet", "Iron", "Cluster", "Golden" };
 
         private Rock _rock;
 
@@ -94,6 +94,7 @@ namespace KngChak.Tests
         [TestCase("Rock", 4)]
         [TestCase("Comet", 3)]
         [TestCase("Iron", 3)]
+        [TestCase("Golden", 3)]
         [TestCase("Cluster", 0)] // splits into real shards instead
         public void Breaking_leaves_the_types_pieces(string typeName, int count)
         {

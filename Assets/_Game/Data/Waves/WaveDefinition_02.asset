@@ -55,4 +55,6 @@ MonoBehaviour:
   <MaxInFlight>k__BackingField: 13
   <EmptyInterval>k__BackingField: 1
   <SideWidthDeg>k__BackingField: 70
+  <BonusRock>k__BackingField: {fileID: 11400000, guid: 0c581235915d4d20828dd980851ab75b, type: 2}
+  <BonusChance>k__BackingField: 0.5
   <ClearHeal>k__BackingField: 10

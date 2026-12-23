@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53a35bb9f19d04d799d1d66d76eadb3d, type: 3}
+  m_Name: RockType_Golden
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.Data.RockTypeDefinition
+  <DisplayName>k__BackingField: Golden
+  <Size>k__BackingField: 1.4
+  <FallSpeed>k__BackingField: 3
+  <PrimedSpeedFactor>k__BackingField: 1
+  <DamagePercent>k__BackingField: 0
+  <Score>k__BackingField: 300
+  <PushMass>k__BackingField: 0
+  <NeedsPrime>k__BackingField: 1
+  <Clangs>k__BackingField: 0
+  <PerfectOnly>k__BackingField: 1
+  <BreakHeal>k__BackingField: 15
+  <Tint>k__BackingField: {r: 1, g: 0.76862746, b: 0.18039216, a: 1}
+  <Sprites>k__BackingField:
+  - {fileID: 21300000, guid: 97a1eaef74cd5cf380f41cd4ea4dcc68, type: 3}
+  - {fileID: 21300000, guid: 0eb94d0748f75c70a9a106898b002b90, type: 3}
+  - {fileID: 21300000, guid: 1917d763726056639985d22f992fd586, type: 3}
+  <SplitInto>k__BackingField: {fileID: 0}
+  <SplitCount>k__BackingField: 0
+  <SplitSpeed>k__BackingField: 0
+  <SplitTime>k__BackingField: 0
+  <SplitSafeTime>k__BackingField: 0
+  <Looks>k__BackingField:
+  - <Prime>k__BackingField: {fileID: 21300000, guid: edf8a0d71a665154927dcb360958ca43, type: 3}
+    <Pieces>k__BackingField:
+    - {fileID: 21300000, guid: bea5f4bfcd8e5aa7a335d66029294cae, type: 3}
+    - {fileID: 21300000, guid: 8602a6f9f5c2577090abd74c4d8d0985, type: 3}
+    - {fileID: 21300000, guid: 5a21492fe9fa544da8798235925c5022, type: 3}
+    <PieceOffsets>k__BackingField:
+    - {x: 0.547, y: -0.438}
+    - {x: -0.562, y: -0.188}
+    - {x: 0.047, y: 0.625}
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 7ef51d735d9a575aa757e9acc52481c0, type: 3}
+    <Pieces>k__BackingField:
+    - {fileID: 21300000, guid: f37a7bd2d9d2584fba0c680aa04dad87, type: 3}
+    - {fileID: 21300000, guid: 5337fb3bba4e58eebf902932bbea5d96, type: 3}
+    - {fileID: 21300000, guid: 3375344ab5eb5d58a99f3022edeb6c70, type: 3}
+    <PieceOffsets>k__BackingField:
+    - {x: 0.594, y: -0.203}
+    - {x: -0.547, y: -0.156}
+    - {x: 0.094, y: 0.531}
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 5b16c2784d435fedb25ef17db18dfa40, type: 3}
+    <Pieces>k__BackingField:
+    - {fileID: 21300000, guid: 0c70831509025976890018b7a7f04b8b, type: 3}
+    - {fileID: 21300000, guid: 2cafeda6cf3f5cacbdf6d4cafaee152f, type: 3}
+    - {fileID: 21300000, guid: 032cd8377e985e6ba8c6300f424567bd, type: 3}
+    <PieceOffsets>k__BackingField:
+    - {x: 0.203, y: 0.5}
+    - {x: 0.391, y: -0.469}
+    - {x: -0.594, y: -0.078}
+  <Tail>k__BackingField: {fileID: 0}
+  <TailTint>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+  <TailOffset>k__BackingField: 0
