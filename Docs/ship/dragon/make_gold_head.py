@@ -1,9 +1,10 @@
-"""Paints the GOLD NOSE skin (#80) onto the dragon's frames: snout, brows, spikes and horns.
+"""Paints the golden head of a boost (#80) onto the dragon's dash frames: snout, brows, spikes and horns.
 
-    python Docs/ship/dragon/make_gold_nose.py
+    python Docs/ship/dragon/make_gold_head.py
 
-Needs Pillow and numpy. Reads kc_ship_dragon_cruise/dash.png in Assets/_Game/Art/Ships and writes *_gold.png next to
-them, with the same frames in the same places. Run it again if the dragon's frames change.
+Needs Pillow and numpy. Reads kc_ship_dragon_dash.png in Assets/_Game/Art/Ships and writes
+kc_ship_dragon_dash_gold.png next to it, with the same frames in the same places. Run it again if the dragon's frames
+change.
 """
 import os
 
@@ -51,12 +52,11 @@ def gild(cell):
 
 
 def main():
-    for name in ("cruise", "dash"):
-        sheet = np.array(Image.open(os.path.join(SHIPS, f"kc_ship_dragon_{name}.png")).convert("RGBA"))
-        for j in range(0, sheet.shape[0], CELL):
-            for i in range(0, sheet.shape[1], CELL):
-                sheet[j:j + CELL, i:i + CELL] = gild(sheet[j:j + CELL, i:i + CELL])
-        Image.fromarray(sheet).save(os.path.join(SHIPS, f"kc_ship_dragon_{name}_gold.png"), optimize=True)
+    sheet = np.array(Image.open(os.path.join(SHIPS, "kc_ship_dragon_dash.png")).convert("RGBA"))
+    for j in range(0, sheet.shape[0], CELL):
+        for i in range(0, sheet.shape[1], CELL):
+            sheet[j:j + CELL, i:i + CELL] = gild(sheet[j:j + CELL, i:i + CELL])
+    Image.fromarray(sheet).save(os.path.join(SHIPS, "kc_ship_dragon_dash_gold.png"), optimize=True)
 
 
 if __name__ == "__main__":

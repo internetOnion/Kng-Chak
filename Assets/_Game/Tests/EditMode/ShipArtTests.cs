@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Reflection;
 using KngChak.Flow;
 using KngChak.Ship;
@@ -53,11 +54,11 @@ namespace KngChak.Tests
         {
             SetBoosting(true);
             _art.Refresh(10f);
-            Assert.AreEqual("kc_ship_dragon_dash_0", Shown);
+            Assert.AreEqual("kc_ship_dragon_dash_gold_0", Shown);
             _art.Refresh(10.21f);
-            Assert.AreEqual("kc_ship_dragon_dash_6", Shown);
+            Assert.AreEqual("kc_ship_dragon_dash_gold_6", Shown);
             _art.Refresh(13f); // a long dive holds the last frame
-            Assert.AreEqual("kc_ship_dragon_dash_14", Shown);
+            Assert.AreEqual("kc_ship_dragon_dash_gold_14", Shown);
 
             SetBoosting(false);
             _art.Refresh(14f);
@@ -67,42 +68,20 @@ namespace KngChak.Tests
         }
 
         [Test]
-        public void Gold_nose_shows_the_same_frames_in_gold()
+        public void Head_is_gold_only_in_a_boost()
         {
-            Cosmetics.Earn(Milestone.FlawlessClear);
-            Cosmetics.Equip(ShipPart.Nose, Cosmetics.GoldNose);
-            _art.WearSkin(); // OnEnable's job, which doesn't run in edit mode
+            foreach (string set in new[] { "_cruise", "_unfold" })
+                foreach (Sprite frame in Frames(set)) StringAssert.DoesNotContain("gold", frame.name);
 
-            _art.Refresh(100f);
-            StringAssert.StartsWith("kc_ship_dragon_cruise_gold_", Shown);
-            SetBoosting(true);
-            _art.Refresh(110f);
-            Assert.AreEqual("kc_ship_dragon_dash_gold_0", Shown);
-            SetBoosting(false);
-            _art.Refresh(114f);
-            Assert.AreEqual("kc_ship_dragon_dash_gold_15", Shown);
-
-            Cosmetics.Equip(ShipPart.Nose, Cosmetics.Default);
-            _art.WearSkin();
-            _art.Refresh(120f);
-            StringAssert.DoesNotContain("gold", Shown);
-        }
-
-        [Test]
-        public void Every_frame_has_a_gold_twin_of_the_same_shape()
-        {
-            foreach (string set in new[] { "Cruise", "Roll", "Unfold" })
+            Sprite[] plain = AssetDatabase.LoadAllAssetsAtPath("Assets/_Game/Art/Ships/kc_ship_dragon_dash.png").OfType<Sprite>().ToArray();
+            Sprite[] roll = Frames("_roll");
+            for (int i = 0; i < roll.Length; i++)
             {
-                Sprite[] plain = Frames("_" + set.ToLowerInvariant());
-                Sprite[] gold = Frames("_gold" + set);
-                Assert.AreEqual(plain.Length, gold.Length);
-                for (int i = 0; i < plain.Length; i++)
-                {
-                    Assert.AreEqual(plain[i].name.Replace("_dragon_cruise_", "_dragon_cruise_gold_").Replace("_dragon_dash_", "_dragon_dash_gold_"), gold[i].name);
-                    Assert.AreEqual(plain[i].rect, gold[i].rect);
-                    Assert.AreEqual(plain[i].pivot, gold[i].pivot);
-                    Assert.AreEqual(plain[i].pixelsPerUnit, gold[i].pixelsPerUnit);
-                }
+                Assert.AreEqual($"kc_ship_dragon_dash_gold_{i}", roll[i].name);
+                Sprite twin = plain.Single(p => p.name == $"kc_ship_dragon_dash_{i}"); // the same frame without gold, so nothing jumps
+                Assert.AreEqual(twin.rect, roll[i].rect);
+                Assert.AreEqual(twin.pivot, roll[i].pivot);
+                Assert.AreEqual(twin.pixelsPerUnit, roll[i].pixelsPerUnit);
             }
         }
 
@@ -123,23 +102,22 @@ namespace KngChak.Tests
                 var panel = go.AddComponent<SkinsPanel>();
                 panel.Build(null, null);
                 panel.Open();
-                Assert.AreEqual("Save the planet without it getting hit", panel.CardText(Cosmetics.GoldNose));
+                Assert.AreEqual("Break a rock with a PERFECT", panel.CardText(Cosmetics.MagentaFlame));
 
-                Skin gold = System.Array.Find(Cosmetics.Catalogue, s => s.Id == Cosmetics.GoldNose);
-                panel.Press(gold); // locked: refused
-                Assert.IsFalse(Cosmetics.IsWorn(gold));
+                Skin magenta = System.Array.Find(Cosmetics.Catalogue, s => s.Id == Cosmetics.MagentaFlame);
+                panel.Press(magenta); // locked: refused
+                Assert.IsFalse(Cosmetics.IsWorn(magenta));
                 Assert.AreEqual(0, changes);
 
-                Cosmetics.Earn(Milestone.FlawlessClear);
+                Cosmetics.Earn(Milestone.FirstPerfect);
                 panel.Open();
-                Assert.AreEqual("WEAR", panel.CardText(Cosmetics.GoldNose));
-                panel.Press(gold);
-                Assert.IsTrue(Cosmetics.IsWorn(gold));
-                Assert.AreEqual("TAKE OFF", panel.CardText(Cosmetics.GoldNose));
-                panel.Press(gold);
-                Assert.AreEqual(Cosmetics.Default, Cosmetics.Equipped(ShipPart.Nose));
+                Assert.AreEqual("WEAR", panel.CardText(Cosmetics.MagentaFlame));
+                panel.Press(magenta);
+                Assert.IsTrue(Cosmetics.IsWorn(magenta));
+                Assert.AreEqual("TAKE OFF", panel.CardText(Cosmetics.MagentaFlame));
+                panel.Press(magenta);
+                Assert.AreEqual(Cosmetics.Default, Cosmetics.Equipped(ShipPart.Flame));
                 Assert.AreEqual(2, changes);
-                Assert.AreEqual("Break a rock with a PERFECT", panel.CardText(Cosmetics.MagentaFlame)); // still locked
             }
             finally
             {

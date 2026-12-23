@@ -16,8 +16,7 @@ namespace KngChak.Flow
     /// <summary>Something the player can do once to earn a skin.</summary>
     public enum Milestone
     {
-        FirstPerfect = 0,    // break a rock with a PERFECT
-        FlawlessClear = 1    // clear a run without the planet being hit
+        FirstPerfect = 0    // break a rock with a PERFECT
     }
 
     /// <summary>One ship skin and the milestone that earns it.</summary>
@@ -39,18 +38,16 @@ namespace KngChak.Flow
 
     /// <summary>
     /// Ship skins earned through milestones, saved between sessions. Cosmetic only: never power.
-    /// Every part starts on "default". SkinsPanel puts skins on; ShipArt (nose) and FlameView (flame) show them.
+    /// Every part starts on "default". SkinsPanel puts skins on and FlameView shows them.
     /// </summary>
     public static class Cosmetics
     {
         public const string Default = "default";
         public const string MagentaFlame = "flame_magenta";
-        public const string GoldNose = "nose_gold";
 
         public static readonly Skin[] Catalogue =
         {
             new Skin(MagentaFlame, ShipPart.Flame, "MAGENTA FLAME", Milestone.FirstPerfect),
-            new Skin(GoldNose, ShipPart.Nose, "GOLD NOSE", Milestone.FlawlessClear),
         };
 
         /// <summary>Prefix for the saved keys. Tests change it so they never touch the player's save.</summary>
@@ -58,7 +55,7 @@ namespace KngChak.Flow
 
         /// <summary>
         /// Raised when a part changes skin.
-        /// Consumers: ShipArt, FlameView, SkinsPanel
+        /// Consumers: FlameView, SkinsPanel
         /// </summary>
         public static event Action Changed;
 
@@ -88,7 +85,7 @@ namespace KngChak.Flow
         /// Checks a finished run for milestones. Call once per run, from the results screen.
         /// </summary>
         /// <returns>The names of the skins this run earned. Empty if none.</returns>
-        public static List<string> RecordRun(bool cleared, int perfects, int planetHits)
+        public static List<string> RecordRun(int perfects)
         {
             var earned = new List<string>();
             void Add(Milestone m)
@@ -97,7 +94,6 @@ namespace KngChak.Flow
                 if (name != null) earned.Add(name);
             }
             if (perfects > 0) Add(Milestone.FirstPerfect);
-            if (cleared && planetHits == 0) Add(Milestone.FlawlessClear);
             return earned;
         }
 
@@ -133,7 +129,6 @@ namespace KngChak.Flow
         public static string HowToEarn(Milestone milestone) => milestone switch
         {
             Milestone.FirstPerfect => "Break a rock with a PERFECT",
-            Milestone.FlawlessClear => "Save the planet without it getting hit",
             _ => ""
         };
 

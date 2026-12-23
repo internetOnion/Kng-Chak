@@ -118,7 +118,7 @@ namespace KngChak.UI
             if (art != null)
             {
                 var dragon = UiBuild.Image(picture, "Dragon", Color.white);
-                dragon.sprite = art.Portrait(gold: skin.Id == Cosmetics.GoldNose);
+                dragon.sprite = art.Portrait;
                 dragon.raycastTarget = false;
                 UiBuild.Place(dragon.rectTransform, Middle, new Vector2(DragonSize, DragonSize));
             }

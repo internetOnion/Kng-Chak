@@ -12,16 +12,16 @@ The ship is a dragon whose tail burns into the flame. `kc_dragon_realistic.blend
 
 - **Cruise** (frames 1–48): a slow wave runs from the head to the tail, one for every two wing beats. The chest lifts with the wings, the fingers trail behind the arms, and the body leans from side to side. The tail tip stays on the centre line, so the flame stays inside the push cone.
 - **Dash** (from frame 49): the wings fold and the body does one full roll in 14 frames, about the length of a boost (0.45 s). It holds a slight curve, so it corkscrews. The flame turns white-gold.
+- **Golden head:** the head turns gold for as long as a boost or slingshot lasts, then goes back to blue as the wings open. Those frames are in `kc_ship_dragon_dash_gold`. `make_gold_head.py` paints them onto the normal dash sheet, so run it again if the frames change.
 - The horns keep the same swept-back shape all the time.
 
 ## Skins
 
-![Gold nose in Unity, and the skins screen](preview_skins.png)
+![In Unity: cruise, the golden head in a boost, wings opening again, and the skins screen](preview_skins.png)
 
-- **GOLD NOSE:** the same frames with a golden head, in `kc_ship_dragon_cruise_gold` and `kc_ship_dragon_dash_gold`. `make_gold_nose.py` paints them onto the normal sheets, so run it again if the frames change. `ShipArt` shows them.
 - **MAGENTA FLAME:** colours on `FlameView`, no extra art.
-- Players choose them in **Settings → Ship skins** (`SkinsPanel`). `Cosmetics` saves what is earned and worn.
-- **A new skin** needs a line in `Cosmetics.Catalogue` and its `HowToEarn` text, its look in `ShipArt` or `FlameView`, and its picture in `SkinsPanel.BuildCard`.
+- Players choose it in **Settings → Ship skins** (`SkinsPanel`). `Cosmetics` saves what is earned and worn.
+- **A new skin** needs a line in `Cosmetics.Catalogue` and its `HowToEarn` text, its look in `FlameView` (or `ShipArt` for the dragon itself), and its picture in `SkinsPanel.BuildCard`.
 
 ## Rebuild
 
@@ -36,7 +36,7 @@ Both read materials or the flame from `Docs/ship/source/build_ship.py`.
 
 ## Still open
 
-- **Spear:** the ship shows no spear, on purpose. The roll and the white-gold flame are the only signs of a boost.
+- **Spear:** the ship shows no spear, on purpose. The roll, the golden head and the white-gold flame are the signs of a boost.
 - **Hitbox:** the wings span 4.4 units and the collider is 1 unit wide. Decide if the wings count.
 
 ## The flame in Unity (#81)
