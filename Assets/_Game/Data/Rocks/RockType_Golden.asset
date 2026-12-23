@@ -40,27 +40,27 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 8602a6f9f5c2577090abd74c4d8d0985, type: 3}
     - {fileID: 21300000, guid: 5a21492fe9fa544da8798235925c5022, type: 3}
     <PieceOffsets>k__BackingField:
-    - {x: -0.578, y: -0.297}
-    - {x: 0.328, y: 0.609}
-    - {x: 0.5, y: -0.516}
+    - {x: 0.547, y: -0.438}
+    - {x: -0.562, y: -0.188}
+    - {x: 0.047, y: 0.625}
   - <Prime>k__BackingField: {fileID: 21300000, guid: 7ef51d735d9a575aa757e9acc52481c0, type: 3}
     <Pieces>k__BackingField:
     - {fileID: 21300000, guid: f37a7bd2d9d2584fba0c680aa04dad87, type: 3}
     - {fileID: 21300000, guid: 5337fb3bba4e58eebf902932bbea5d96, type: 3}
     - {fileID: 21300000, guid: 3375344ab5eb5d58a99f3022edeb6c70, type: 3}
     <PieceOffsets>k__BackingField:
-    - {x: -0.531, y: -0.031}
-    - {x: 0.484, y: 0.453}
-    - {x: 0.25, y: -0.625}
+    - {x: 0.594, y: -0.203}
+    - {x: -0.547, y: -0.156}
+    - {x: 0.094, y: 0.531}
   - <Prime>k__BackingField: {fileID: 21300000, guid: 5b16c2784d435fedb25ef17db18dfa40, type: 3}
     <Pieces>k__BackingField:
     - {fileID: 21300000, guid: 0c70831509025976890018b7a7f04b8b, type: 3}
     - {fileID: 21300000, guid: 2cafeda6cf3f5cacbdf6d4cafaee152f, type: 3}
     - {fileID: 21300000, guid: 032cd8377e985e6ba8c6300f424567bd, type: 3}
     <PieceOffsets>k__BackingField:
-    - {x: -0.453, y: -0.469}
-    - {x: 0.141, y: 0.625}
-    - {x: 0.609, y: -0.312}
+    - {x: 0.203, y: 0.5}
+    - {x: 0.391, y: -0.469}
+    - {x: -0.594, y: -0.078}
   <Tail>k__BackingField: {fileID: 0}
   <TailTint>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
   <TailOffset>k__BackingField: 0

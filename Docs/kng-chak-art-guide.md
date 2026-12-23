@@ -6,6 +6,7 @@ Agreed 2026-10-24. Reference for drawing assets and building the arena in Unity.
 - Flat shapes with 2–3 tones of cel shading: base, shadow and an optional highlight. No outlines and no gradients on solid objects.
 - **The ship is an exception:** it's a 3D dragon with scales, leather wings and real shading, so it can roll in a dash. Its flame stays flat cel fire. See [Docs/ship/dragon](ship/dragon/README.md).
 - **So is the planet:** Ember is smooth and more realistic, to match the dragon. See [Docs/planet](planet/README.md).
+- **And the rocks:** dark, craggy stone with pale ridges and round craters, to match both. When one is primed, its craters and cracks light up. See [Docs/rocks](rocks/README.md).
 - Light comes from the **top left** on every object, so shadows sit bottom right.
 - **Glow means "this matters".** Only energy glows: the flame, primed rocks, the orbit band, PERFECT and combo callouts. Rocks, the ship and the planet's surface never glow on their own.
 - Readability beats detail. Every rock type must be recognisable by **shape alone** (colour-blind safe) at phone size, about 15–40 px on screen.
@@ -23,6 +24,8 @@ Agreed 2026-10-24. Reference for drawing assets and building the arena in Unity.
 | AI | Moodboards, concept references and shipped art. AI art must follow the style and palette in this guide and be cleaned up in a vector tool where needed |
 
 ## Palette
+The rock colours are the ones on the radar (`Tint`). The rock sprites have their own colours, close to these.
+
 | Use | Colour |
 |---|---|
 | Space background | `#141a33` (deep), `#0e0f22` (darker) |
@@ -40,7 +43,7 @@ Agreed 2026-10-24. Reference for drawing assets and building the arena in Unity.
 | Primed rock | gold shifting to magenta |
 
 ## Tint, don't redraw
-Anything whose colour changes in play is drawn **white or greyscale** and tinted in Unity: rocks, their prime overlay, the shield ring, the HP bar. One sprite then covers every state. The planet is drawn in its own colours, because there's only one.
+Anything whose colour changes in play is drawn **white or greyscale** and tinted in Unity: the glow on a primed rock, the shield ring, the HP bar. One sprite then covers every state. The planet and the rocks are drawn in their own colours.
 
 ## Scale and export
 - 1 Unity unit = 1 prototype unit. Planet radius 10, orbit band up to 4.5 above the surface (radius 14.5), arena edge at radius 66.

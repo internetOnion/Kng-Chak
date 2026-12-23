@@ -94,7 +94,7 @@ namespace KngChak.Rocks
                 Vector2 offset = _look.PieceOffsets[i];
                 SpriteRenderer piece = MakeSprite("RockPiece", null, 2);
                 piece.sprite = _look.Pieces[i];
-                piece.color = _rock.RockType.Tint;
+                piece.color = _rock.RockType.SpriteColor;
                 piece.transform.position = transform.TransformPoint(offset);
                 piece.transform.localScale = transform.lossyScale;
                 piece.gameObject.AddComponent<RockPiece>().Launch(

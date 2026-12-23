@@ -10,7 +10,7 @@ namespace KngChak.UI
 {
     /// <summary>
     /// The How to Play screen, opened from the title screen and the pause menu: controls, heating and breaking rocks,
-    /// combos, orbit, the rock types and a few tips, one page each. The controls page shows the device being used.
+    /// combos, orbit, the rock types, the boss and a few tips, one page each. The controls page shows the device being used.
     /// Its words are in HowToPlayText. Builds its own canvas from code the first time it opens.
     /// </summary>
     public class HowToPlayPanel : MonoBehaviour
@@ -24,6 +24,7 @@ namespace KngChak.UI
         [SerializeField] private CombatConfig _combat;
         [SerializeField] private ShipConfig _shipConfig;
         [SerializeField] private RockTypeDefinition[] _rocks;   // in the order they are shown; the first is the one in the heat pictures
+        [SerializeField] private InfernoConfig _inferno;
 
         [Header("Pictures")]
         [SerializeField] private Sprite _dragon;           // flying, nose up, the ship's centre in the middle
@@ -51,6 +52,7 @@ namespace KngChak.UI
         private Button _next;
         private GameObject _touchControls;
         private GameObject _mouseControls;
+        private ScrollRect _scroll;   // the rocks page's, when there are too many to fit
         private (string Title, GameObject Root)[] _pages;
 
         public bool IsOpen => _root != null && _root.activeSelf;
@@ -100,6 +102,7 @@ namespace KngChak.UI
             _touchControls.SetActive(touch);
             _mouseControls.SetActive(!touch);
             ShowPage(0);
+            if (_scroll != null) _scroll.content.anchoredPosition = Vector2.zero;   // back to the top
             _root.SetActive(true);
         }
 
@@ -163,6 +166,7 @@ namespace KngChak.UI
                 AddPage(root, "BREAKS AND COMBOS", BuildBreaks),
                 AddPage(root, "ORBIT AND SLINGSHOT", BuildOrbit),
                 AddPage(root, "ROCKS", BuildRocks),
+                AddPage(root, "THE INFERNO", BuildInferno),
                 AddPage(root, "TIPS", page => Rows(page, HowToPlayText.Tips(_shipConfig), -700f, 330f, 1070f, 106f)),
             };
             ShowPage(0);
@@ -294,18 +298,91 @@ namespace KngChak.UI
             Rows(page, HowToPlayText.Orbit(_shipConfig), -260f, 280f, 760f, 116f);
         }
 
+        // A grid: picture on the left of each card, text on the right. Three rows (nine rocks) fit the page; with more it scrolls
         private void BuildRocks(RectTransform page)
         {
-            if (_rocks == null) return;
+            if (_rocks == null || _rocks.Length == 0) return;
+            const int columns = 3;
+            const float gap = 20f;
+            const float gridHeight = 580f;   // clear of the counter above and the buttons below
+            const int rowsThatFit = 3;
+            int rows = Mathf.Max(2, Mathf.CeilToInt(_rocks.Length / (float)columns));
+            float width = (page.sizeDelta.x - gap * (columns - 1)) / columns;
+            float rowGap = gap;
+            float height = (gridHeight - rowGap * (rows - 1)) / rows;
+            RectTransform grid = page;
+            if (rows > rowsThatFit)
+            {
+                // a little tighter, so the top of the next row shows that there is more
+                rowGap = 12f;
+                height = 174f;
+                grid = ScrollArea(page, page.sizeDelta.x, 600f, rows * height + (rows - 1) * rowGap);
+            }
             for (int i = 0; i < _rocks.Length; i++)
             {
                 RockTypeDefinition rock = _rocks[i];
-                var card = Card(page, rock.DisplayName, (i - (_rocks.Length - 1) * 0.5f) * 316f, 0f, 300f, 560f);
-                Rock(card, rock, 0f, 165f, 90f + rock.Size * 25f, hot: false);
-                Line(card, "Name", rock.DisplayName.ToUpperInvariant(), 0f, 45f, 280f, 60f, 44, UiBuild.Ice);
-                Paragraph(card, "Stats", HowToPlayText.RockStats(rock), 0f, -45f, 270f, 100f, 34, UiBuild.Muted);
-                Paragraph(card, "Note", HowToPlayText.RockNote(rock), 0f, -175f, 270f, 140f, 32, rock.NeedsPrime ? BreakCallouts.PushColor : UiBuild.Ice);
+                float x = (i % columns - (columns - 1) * 0.5f) * (width + gap);
+                float y = ((rows - 1) * 0.5f - i / columns) * (height + rowGap);
+                var card = Card(grid, rock.DisplayName, x, y, width, height);
+                Rock(card, rock, -152f, 0f, Mathf.Min(117f + rock.Size * 32f, height - 10f), hot: false);
+                var name = Line(card, "Name", rock.DisplayName.ToUpperInvariant(), 102f, 61f, 305f, 48f, 44, UiBuild.Ice);
+                var stats = Line(card, "Stats", HowToPlayText.RockStats(rock), 102f, 19f, 305f, 36f, 28, UiBuild.Muted);
+                var note = Paragraph(card, "Note", HowToPlayText.RockNote(rock), 102f, -43f, 305f, 86f, 30, rock.NeedsPrime ? BreakCallouts.PushColor : UiBuild.Ice);
+                name.alignment = stats.alignment = TextAnchor.MiddleLeft;
+                note.alignment = TextAnchor.UpperLeft;
             }
+        }
+
+        // The boss's three phases, drawn from its own config
+        private void BuildInferno(RectTransform page)
+        {
+            if (_inferno == null) return;
+            string[] steps = HowToPlayText.InfernoSteps(_inferno);
+            for (int i = 0; i < steps.Length; i++)
+            {
+                var card = Card(page, "Step" + (i + 1), (i - 1) * 530f, 60f, 500f, 440f);
+                Boss(card, i, -50f, 75f);
+                Line(card, "Number", (i + 1).ToString(), -205f, 170f, 60f, 60f, 48, UiBuild.Atmos);
+                Paragraph(card, "Caption", steps[i], 0f, -130f, 440f, 120f, 40, UiBuild.Ice);
+            }
+            Paragraph(page, "Note", HowToPlayText.InfernoNote(_inferno), 0f, -240f, 1560f, 100f, 36, UiBuild.Muted);
+        }
+
+        // phase: 0 armour, 1 burn-off, 2 core. It falls to the left, so its fire trails to the right
+        private void Boss(RectTransform card, int phase, float x, float y)
+        {
+            const float scale = 9f;   // per unit: the fire's 24-unit trail stays on the card
+            if (_inferno.Fire.Length > 0)
+                Part(card, "Fire", _inferno.Fire[0], x, y, scale, Color.white).localRotation = Quaternion.Euler(0f, 0f, -90f);
+            Part(card, "Body", _inferno.Bodies[phase], x, y, scale, Color.white);
+
+            if (phase == 2)
+            {
+                Sprite core = _inferno.Core.Sprites[0];
+                Part(card, "Core", core, x, y, scale, Color.white);
+                Part(card, "CoreGlow", _inferno.Core.LookFor(core).Prime, x, y, scale, HotGlow);
+                return;
+            }
+
+            // the plates that are left are the last ones, away from the rocks it sheds
+            int plates = _inferno.PlateOffsets.Length;
+            for (int i = phase == 0 ? 0 : Mathf.Max(0, plates - _inferno.BurnOffPlates); i < plates; i++)
+            {
+                Sprite plate = _inferno.Plate.Sprites[i];
+                Vector2 offset = _inferno.PlateOffsets[i] * scale;
+                Part(card, "Plate", plate, x + offset.x, y + offset.y, scale, Color.white);
+                if (phase == 0) Part(card, "PlateGlow", _inferno.Plate.LookFor(plate).Prime, x + offset.x, y + offset.y, scale, HotGlow);
+            }
+            if (phase == 0) return;
+            for (int i = 0; i < _inferno.ShedTypes.Length; i++)   // bigger than they are next to it, so they can be told apart
+                Rock(card, _inferno.ShedTypes[i], -195f, y - 20f + ((_inferno.ShedTypes.Length - 1) * 0.5f - i) * 85f, 45f + _inferno.ShedTypes[i].Size * 12f, hot: false);
+        }
+
+        // A sprite at its size in the game, times scale
+        private static RectTransform Part(RectTransform parent, string name, Sprite sprite, float x, float y, float scale, Color color)
+        {
+            Vector2 size = sprite.rect.size / sprite.pixelsPerUnit * scale;
+            return Picture(parent, name, sprite, x, y, size.x, size.y, color).rectTransform;
         }
 
         // ── Pieces the pages are made of (positions from the middle of their parent) ─
@@ -315,6 +392,34 @@ namespace KngChak.UI
             var box = UiBuild.Place(UiBuild.Rect(parent, name), Middle, new Vector2(width, height));
             box.anchoredPosition = new Vector2(x, y);
             return box;
+        }
+
+        // A window in the middle of the page, with a thin bar on its right. Drag it or use the wheel. Returns what scrolls in it
+        private RectTransform ScrollArea(RectTransform page, float width, float height, float contentHeight)
+        {
+            var window = UiBuild.Image(page, "Scroll", Color.clear);   // takes the drags between the cards too
+            UiBuild.Place(window.rectTransform, Middle, new Vector2(width, height));
+            window.gameObject.AddComponent<RectMask2D>();
+
+            var content = UiBuild.Place(UiBuild.Rect(window.rectTransform, "Content"), new Vector2(0.5f, 1f), new Vector2(width, contentHeight));
+            content.pivot = new Vector2(0.5f, 1f);
+
+            var track = UiBuild.Image(page, "Scrollbar", UiBuild.Panel);
+            UiBuild.Place(track.rectTransform, Middle, new Vector2(8f, height)).anchoredPosition = new Vector2(width * 0.5f + 14f, 0f);
+            var handle = UiBuild.Image(track.rectTransform, "Handle", UiBuild.Atmos);
+            UiBuild.Stretch(handle.rectTransform);
+            var bar = track.gameObject.AddComponent<Scrollbar>();
+            bar.direction = Scrollbar.Direction.BottomToTop;
+            bar.targetGraphic = handle;
+            bar.handleRect = handle.rectTransform;
+
+            _scroll = window.gameObject.AddComponent<ScrollRect>();
+            _scroll.horizontal = false;
+            _scroll.viewport = window.rectTransform;
+            _scroll.content = content;
+            _scroll.verticalScrollbar = bar;
+            _scroll.scrollSensitivity = 30f;   // about a row for each notch of the wheel
+            return content;
         }
 
         private static RectTransform Card(RectTransform parent, string name, float x, float y, float width, float height)
@@ -381,7 +486,7 @@ namespace KngChak.UI
         {
             if (type == null || type.Sprites == null || type.Sprites.Length == 0) return;
             Sprite sprite = type.Sprites[0];
-            Picture(parent, "Rock", sprite, x, y, size, size, type.Tint);
+            Picture(parent, "Rock", sprite, x, y, size, size, type.SpriteColor);
             RockLook look = hot ? type.LookFor(sprite) : null;
             if (look?.Prime != null) Picture(parent, "Cracks", look.Prime, x, y, size, size, HotGlow);
         }

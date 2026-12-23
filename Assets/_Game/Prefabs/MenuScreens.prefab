@@ -86,6 +86,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 635aee839aab74a27847d2b17cea6390, type: 2}
   - {fileID: 11400000, guid: c29aa2810b99448d387bdf69dad8f40c, type: 2}
   - {fileID: 11400000, guid: 00c7ecea88edc4a66a3b54a6690d1962, type: 2}
+  - {fileID: 11400000, guid: 0c581235915d4d20828dd980851ab75b, type: 2}
+  _inferno: {fileID: 11400000, guid: a644e9cef8ace4c87a69c4edbf3b5420, type: 2}
   _dragon: {fileID: 21300000, guid: f5edf6a9f6ce46209c1a6f41ccc361e6, type: 3}
   _dragonBoost: {fileID: 21300000, guid: ded7d88c204d4444b9f37262bb95f856, type: 3}
   _flame: {fileID: 3846120957731264458, guid: 9b4fa7d9607424c7f9cd533158bdafe8, type: 3}

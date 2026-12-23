@@ -246,7 +246,7 @@ namespace KngChak.Rocks
         {
             if (_rockType == null) return;
             if (_sr == null) _sr = GetComponent<SpriteRenderer>();
-            _sr.color = _rockType.Tint;
+            _sr.color = _rockType.SpriteColor;
 
             // the type's own shape, so every type can be told apart by silhouette;
             // keeps a look Init already picked from the same list
