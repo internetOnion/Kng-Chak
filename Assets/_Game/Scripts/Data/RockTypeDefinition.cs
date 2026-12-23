@@ -13,7 +13,7 @@ namespace KngChak.Data
         [field: SerializeField] public int Score { get; private set; }
         [field: SerializeField] public float PushMass { get; private set; }
         [field: SerializeField] public bool NeedsPrime { get; private set; }
-        [field: SerializeField] public bool Clangs { get; private set; }   // spearing it unprimed bounces the ship hard and stuns it (iron)
+        [field: SerializeField] public bool Clangs { get; private set; }   // spearing it unprimed stuns the ship (iron)
         [field: SerializeField]
         public Color Tint { get; private set; } = Color.white;
         [field: SerializeField] public Sprite[] Sprites { get; private set; }

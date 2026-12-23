@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using KngChak.Data;
@@ -47,7 +46,7 @@ namespace KngChak.Ship
         /// True while the ship is locked into orbit: it circles the planet by itself and refuels faster.
         /// Leaving goes in three stages. On a quick pass, steering outward or boosting launches a slingshot dive
         /// (a plain exit while the dive cools down). Then steering outward just leaves.
-        /// In the end the orbit holds the ship until it boosts. A bump always ends it.
+        /// In the end the orbit holds the ship until it boosts. A stun always ends it.
         /// </summary>
         public bool IsInOrbit { get; private set; }
 
@@ -62,6 +61,11 @@ namespace KngChak.Ship
         public bool IsStunned => _stunTimeLeft > 0f;
 
         /// <summary>
+        /// True while the ship blinks after touching a rock it didn't break. It flies as usual meanwhile.
+        /// </summary>
+        public bool IsBlinking => _blinkTimeLeft > 0f;
+
+        /// <summary>
         /// The direction the player is holding (stick or cursor), length 1. Zero when none is held or the ship is stunned.
         /// </summary>
         public Vector2 HeldDirection { get; private set; }
@@ -70,12 +74,6 @@ namespace KngChak.Ship
         /// Degrees the nose steers away from the held direction. Set by the spear's aim assist, 0 = raw aim.
         /// </summary>
         public float AimBend { get; set; }
-
-        /// <summary>
-        /// Raised after the ship is bumped. The value is the impulse:
-        /// the direction the ship is pushed, with its length as the strength.
-        /// </summary>
-        public event Action<Vector2> Bumped;
 
         [SerializeField] private ShipConfig _config;
 
@@ -93,11 +91,14 @@ namespace KngChak.Ship
         private bool _burstIsSlingshot; // the current (or last) burst is a slingshot dive, not a boost
         private float _slingshotCooldownLeft; // counts down after a launch; ≤ 0 = ready
         private float _stunTimeLeft;    // counts down while stunned; ≤ 0 = not stunned
+        private float _blinkTimeLeft;   // counts down while blinking; ≤ 0 = not blinking
+        private float _blinkTotal;      // how long the current blink lasts
 
         private float _orbitTime;       // seconds since the ship locked on
         private float _orbitDir = 1f;   // which way the ship circles: 1 = counter-clockwise, -1 = clockwise
         private float _relockTimeLeft;  // counts down after leaving orbit; > 0 = can't lock on yet
 
+        private const float BlinkSeconds = 0.1f; // time the ship is hidden, then shown
         private static readonly Color StunGrey = new Color(0.5f, 0.5f, 0.5f);
         private SpriteRenderer _sprite;
         private Color _spriteColor;     // the ship's own tint, put back when the stun ends
@@ -169,7 +170,13 @@ namespace KngChak.Ship
         /// </summary>
         public void Step(bool hasWant, Vector2 want, float wantThrottle, bool boostPressed, bool braking, float dt)
         {
-            // stunned: the ship drifts on its bounce, ignoring every control
+            if (IsBlinking)
+            {
+                _blinkTimeLeft -= dt;
+                ShowBlink();
+            }
+
+            // stunned: the ship drifts on, ignoring every control
             if (IsStunned)
             {
                 hasWant = boostPressed = braking = false;
@@ -359,24 +366,32 @@ namespace KngChak.Ship
 
 
         /// <summary>
-        /// Bumps the ship away with an impulse (direction × strength),
-        /// for example when a rock hits its back half.
+        /// Makes the ship blink for <paramref name="seconds"/>, to show it touched a rock. Doesn't change how it flies.
         /// </summary>
-        public void Bump(Vector2 impulse)
+        public void Blink(float seconds)
         {
-            _boostTimeLeft = 0f; // a bump cuts a boost short, or the boost would overwrite the shove next frame
-            IsBoosting = false;
-            if (IsInOrbit) LeaveOrbit(); // knocked off the track, or the orbit would overwrite the shove
-            Velocity += impulse;
-            Bumped?.Invoke(impulse);
+            _blinkTimeLeft = seconds;
+            _blinkTotal = seconds;
+            ShowBlink();
+        }
+
+        // Hidden first, so the hit shows at once, and always shown again when the blink ends
+        private void ShowBlink()
+        {
+            if (_sprite != null)
+                _sprite.enabled = !IsBlinking || Mathf.Repeat(_blinkTotal - _blinkTimeLeft, 2f * BlinkSeconds) >= BlinkSeconds;
         }
 
         /// <summary>
         /// Stuns the ship for <paramref name="seconds"/>: it can't steer, thrust, brake or boost, and shows grey.
-        /// A longer stun already running is kept.
+        /// It ends a boost or an orbit, so the ship drifts on at cruise speed. A longer stun already running is kept.
         /// </summary>
         public void Stun(float seconds)
         {
+            if (IsBoosting) Velocity = Velocity.normalized * _config.MaxSpeed;
+            _boostTimeLeft = 0f;
+            IsBoosting = false;
+            if (IsInOrbit) LeaveOrbit();
             _stunTimeLeft = Mathf.Max(_stunTimeLeft, seconds);
             if (IsStunned && _sprite != null) _sprite.color = StunGrey;
         }
@@ -399,6 +414,8 @@ namespace KngChak.Ship
             _boostTimeLeft = 0f;
             IsBoosting = false;
             _stunTimeLeft = 0f;
+            _blinkTimeLeft = 0f;
+            ShowBlink();
             IsInOrbit = false;
             _relockTimeLeft = 0f;
             _slingshotCooldownLeft = 0f;

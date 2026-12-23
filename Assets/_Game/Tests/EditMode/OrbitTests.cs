@@ -15,7 +15,7 @@ namespace KngChak.Tests
     /// <summary>
     /// The orbit lock: flying into the band locks the ship on, it circles and refuels by itself,
     /// and leaving soon after launches a slingshot dive. A bit later steering outward just leaves,
-    /// and after a long stay only a boost or a bump lets it go.
+    /// and after a long stay only a boost or a stun lets it go.
     /// </summary>
     public class OrbitTests
     {
@@ -234,16 +234,15 @@ namespace KngChak.Tests
         }
 
         [Test]
-        public void A_bump_knocks_the_ship_out_of_orbit()
+        public void A_stun_knocks_the_ship_out_of_orbit()
         {
             LockOn();
             Vector2 before = _ship.Velocity;
-            Vector2 shove = FromOut(0f) * 12f;
 
-            _ship.Bump(shove);
+            _ship.Stun(0.6f);
 
             Assert.IsFalse(_ship.IsInOrbit);
-            Assert.AreEqual(0f, Vector2.Distance(before + shove, _ship.Velocity), 1e-3f);
+            Assert.AreEqual(before, _ship.Velocity);
             Coast();
             Assert.IsFalse(_ship.IsInOrbit, "locked straight back on");
         }
@@ -325,7 +324,7 @@ namespace KngChak.Tests
             LockOn();
             Steer(FromOut(0f));
             Assert.IsTrue(_ship.IsSlingshotting);
-            _ship.Bump(Vector2.zero); // cut the dive short
+            _ship.Stun(0f); // cut the dive short
 
             const float pass = 0.5f;
             Place(new Vector2(30f, 0f), Vector2.zero); // wait outside, so only the cooldown can stop the next launch
@@ -419,7 +418,7 @@ namespace KngChak.Tests
             LockOn(HoldDelay + 1f);
             _ship.Step(true, FromOut(0f), 1f, true, false, Dt);
             Assert.IsFalse(_ship.IsInOrbit, "test setup: still in orbit");
-            _ship.Bump(Vector2.zero); // cut the boost short
+            _ship.Stun(0f); // cut the boost short
 
             LockOn();
             Steer(FromOut(0f));
@@ -432,7 +431,7 @@ namespace KngChak.Tests
         {
             LockOn();
             Steer(FromOut(0f)); // the last burst was a dive
-            _ship.Bump(Vector2.zero);
+            _ship.Stun(0f);
             Place(new Vector2(30f, 0f), Vector2.zero);
 
             _ship.Step(true, Vector2.right, 1f, true, false, Dt);
@@ -442,13 +441,14 @@ namespace KngChak.Tests
         }
 
         [Test]
-        public void A_bump_ends_the_dive()
+        public void A_stun_ends_the_dive_at_cruise_speed()
         {
             LockOn();
             Steer(FromOut(0f));
 
-            _ship.Bump(FromOut(180f) * 12f);
+            _ship.Stun(0.6f);
             Assert.IsFalse(_ship.IsSlingshotting);
+            Assert.AreEqual(MaxSpeed, _ship.Velocity.magnitude, 1e-3f);
             Coast();
             Assert.IsFalse(_ship.IsSlingshotting);
         }

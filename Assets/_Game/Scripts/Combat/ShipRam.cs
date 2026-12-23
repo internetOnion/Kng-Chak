@@ -9,7 +9,7 @@ namespace KngChak.Combat
 {
     /// <summary>
     /// Lives on the Ship. Boosting snaps the soft nose into a spear for a short time.
-    /// Only a front hit with the spear out breaks a rock; every other touch bumps.
+    /// Only a front hit with the spear out breaks a rock; on every other touch the ship flies on and blinks.
     /// </summary>
     [DefaultExecutionOrder(1)] // after ShipController, so the spear is out on the same frame the boost starts
     [RequireComponent(typeof(ShipController))]
@@ -117,21 +117,27 @@ namespace KngChak.Combat
             if (rock != null) Ram(rock);
         }
 
+        // The ship flies through rocks it doesn't break, so the spear can come out while it's still on one: break that too.
+        private void OnTriggerStay2D(Collider2D other)
+        {
+            if (!IsSpearOut) return;
+            var rock = other.GetComponentInParent<Rock>();
+            if (rock != null && CanBreak(rock)) Ram(rock);
+        }
+
         /// <summary>
         /// Resolves the ship touching <paramref name="rock"/>: a rock in the front half
-        /// (within 90° of the nose) breaks if the spear is out; otherwise the ship bounces off it.
+        /// (within 90° of the nose) breaks if the spear is out; otherwise the ship flies on through it and blinks.
         /// The soft nose also knocks the rock away. A rock that needs priming and isn't primed yet
-        /// never breaks; spearing an unprimed iron clangs: a harder bounce and a short stun.
+        /// never breaks; spearing an unprimed iron clangs, which stuns the ship for a moment.
+        /// While the ship blinks, only the spear does anything.
         /// </summary>
         public void Ram(Rock rock)
         {
             if (rock.IsBroken) return;
             FindShip();
 
-            Vector2 toRock = rock.transform.position - transform.position;
-            bool front = Vector2.Dot(_ship.Facing, toRock) >= 0f;
-            bool armored = IsArmored(rock);
-            if (front && IsSpearOut && !armored)
+            if (CanBreak(rock))
             {
                 BreakKind kind = _spearFromDive
                     ? (rock.IsPrimed ? BreakKind.Perfect : BreakKind.DiveBreak)
@@ -142,13 +148,12 @@ namespace KngChak.Combat
                 return;
             }
 
-            // back hit, soft nose, or an armored rock that must be primed first: bounce off it
-            bool clang = front && IsSpearOut && armored && rock.RockType.Clangs;
-            Vector2 away = toRock.sqrMagnitude > 0.0001f ? -toRock.normalized : -_ship.Facing;
-            // cancel the speed toward the rock first, or a fast ship would slide through it
-            float approach = Mathf.Max(0f, -Vector2.Dot(_ship.Velocity, away));
-            _ship.Bump(away * (approach + (clang ? _config.ClangBumpStrength : _config.RamBumpStrength)));
-            _wasBoosting = false; // the bump ended the boost, so a new one right after counts as a new start
+            // back hit, soft nose, or an armored rock that must be primed first: fly on through it
+            bool front = InFront(rock);
+            bool clang = front && IsSpearOut && rock.RockType != null && rock.RockType.Clangs;
+            // still blinking from the last hit: without this the ship would nudge the same rock along
+            if (_ship.IsBlinking && !clang) return;
+            _ship.Blink(_config.HitBlinkTime);
 
             if (clang)
             {
@@ -157,16 +162,25 @@ namespace KngChak.Combat
                 GameEvents.RockClanged();
             }
 
-            if (front && !IsSpearOut && !clang) KnockAway(rock, -away);
+            if (front && !IsSpearOut && !clang) KnockAway(rock);
         }
+
+        // Only the spear breaks a rock, and only one in front that doesn't need priming first
+        private bool CanBreak(Rock rock) => IsSpearOut && InFront(rock) && !IsArmored(rock);
+
+        // In the front half: within 90° of the nose
+        private bool InFront(Rock rock) =>
+            Vector2.Dot(_ship.Facing, rock.transform.position - transform.position) >= 0f;
 
         // A rock that must be primed before the spear can break it
         private static bool IsArmored(Rock rock) =>
             rock.RockType != null && rock.RockType.NeedsPrime && !rock.IsPrimed;
 
         // Heavier rocks (lower PushMass) are knocked less, same as with the flame
-        private void KnockAway(Rock rock, Vector2 direction)
+        private void KnockAway(Rock rock)
         {
+            Vector2 toRock = rock.transform.position - transform.position;
+            Vector2 direction = toRock.sqrMagnitude > 0.0001f ? toRock.normalized : _ship.Facing;
             float pushMass = rock.RockType != null ? rock.RockType.PushMass : 1f;
             rock.Fling(direction * (_config.RockBumpSpeed * pushMass), _config.RockBumpTime);
         }
