@@ -14,6 +14,8 @@ namespace KngChak.Data
         [field: SerializeField] public float PushMass { get; private set; }
         [field: SerializeField] public bool NeedsPrime { get; private set; }
         [field: SerializeField] public bool Clangs { get; private set; }   // spearing it unprimed stuns the ship (iron)
+        [field: SerializeField] public bool PerfectOnly { get; private set; }   // only a PERFECT breaks it: primed, then hit by a slingshot
+        [field: SerializeField, Min(0)] public int BreakHeal { get; private set; }   // planet heal for breaking it, in percent, instead of the break kind's own heal; 0: use the kind's (see CombatConfig.HealFor)
         [field: SerializeField]
         public Color Tint { get; private set; } = Color.white;
         [field: SerializeField] public Sprite[] Sprites { get; private set; }

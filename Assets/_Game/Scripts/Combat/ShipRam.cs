@@ -68,7 +68,7 @@ namespace KngChak.Combat
             Vector2 target = Vector2.zero;
             foreach (Rock rock in rocks)
             {
-                if (rock == null || rock.IsBroken || IsArmored(rock)) continue;
+                if (rock == null || rock.IsBroken || Resists(rock)) continue;
                 Vector2 toRock = rock.transform.position - transform.position;
                 float distance = toRock.magnitude;
                 if (distance > nearest || Mathf.Abs(Vector2.SignedAngle(_ship.Facing, toRock)) > halfCone) continue;
@@ -131,6 +131,7 @@ namespace KngChak.Combat
         /// (within 90° of the nose) breaks if the spear is out; otherwise the ship flies on through it and blinks.
         /// The soft nose also knocks the rock away. A rock that needs priming and isn't primed yet
         /// never breaks; spearing an unprimed iron clangs, which stuns the ship for a moment.
+        /// A PerfectOnly rock (golden) also needs the spear to come from a slingshot dive.
         /// While the ship blinks, only the spear does anything.
         /// </summary>
         public void Ram(Rock rock)
@@ -146,14 +147,15 @@ namespace KngChak.Combat
                 rock.Break(kind); // the chain hears this first, so the score below already counts this break
                 int rockScore = rock.RockType != null ? rock.RockType.Score : 0;
                 GameEvents.ScoreAdded(_config.ScoreFor(rockScore, kind, _combo != null ? _combo.Count : 0));
-                GameEvents.PlanetHealRequested(_config.HealFor(kind));
+                GameEvents.PlanetHealRequested(HealFor(rock.RockType, kind));
                 return;
             }
 
-            // back hit, soft nose, or an armored rock that must be primed first: fly on through it
+            // back hit, soft nose, or a rock this spear can't break yet: fly on through it
             bool front = InFront(rock);
-            bool clang = front && IsSpearOut && rock.RockType != null && rock.RockType.Clangs;
-            if (front && IsSpearOut) GameEvents.RockTooCold(rock.transform.position); // only a cold armored rock survives this
+            bool cold = !rock.IsPrimed; // a heated PerfectOnly rock survives a boost too, but it isn't too cold
+            bool clang = front && IsSpearOut && cold && rock.RockType != null && rock.RockType.Clangs;
+            if (front && IsSpearOut && cold) GameEvents.RockTooCold(rock.transform.position);
             // still blinking from the last hit: without this the ship would nudge the same rock along
             if (_ship.IsBlinking && !clang) return;
             _ship.Blink(_config.HitBlinkTime);
@@ -168,16 +170,25 @@ namespace KngChak.Combat
             if (front && !IsSpearOut && !clang) KnockAway(rock);
         }
 
-        // Only the spear breaks a rock, and only one in front that doesn't need priming first
-        private bool CanBreak(Rock rock) => IsSpearOut && InFront(rock) && !IsArmored(rock);
+        // Only the spear breaks a rock, and only one in front that doesn't resist it
+        private bool CanBreak(Rock rock) => IsSpearOut && InFront(rock) && !Resists(rock);
 
         // In the front half: within 90° of the nose
         private bool InFront(Rock rock) =>
             Vector2.Dot(_ship.Facing, rock.transform.position - transform.position) >= 0f;
 
-        // A rock that must be primed before the spear can break it
-        private static bool IsArmored(Rock rock) =>
-            rock.RockType != null && rock.RockType.NeedsPrime && !rock.IsPrimed;
+        // A rock the spear can't break as things are: it must be primed first, or only a PERFECT breaks it
+        private bool Resists(Rock rock)
+        {
+            RockTypeDefinition type = rock.RockType;
+            if (type == null) return false;
+            if (type.PerfectOnly) return !rock.IsPrimed || !_spearFromDive;
+            return type.NeedsPrime && !rock.IsPrimed;
+        }
+
+        // The rock type's own heal if it has one (golden), otherwise the heal for this kind of break
+        private int HealFor(RockTypeDefinition type, BreakKind kind) =>
+            type != null && type.BreakHeal > 0 ? type.BreakHeal : _config.HealFor(kind);
 
         // Heavier rocks (lower PushMass) are knocked less, same as with the flame
         private void KnockAway(Rock rock)

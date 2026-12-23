@@ -31,6 +31,6 @@ To see every variant normal, primed and broken, open `preview.html` in a browser
 - The sprites are in `Assets/_Game/Art/Rocks/`. Each `RockType_*` asset lists its 3 sprites in `Sprites`, and the prime mask and pieces for each one in `Looks`, in the same order.
 - `RockArt` on `Rock.prefab` adds the cracks, the comet's tail and the break pieces. `PrimeGlow` colours the cracks. A cluster's pieces aren't used, because it splits into real shards.
 - After exporting again, copy the PNGs over the ones in `Art/Rocks/` and update the piece offsets in `Looks` from `rocks_pieces.json`.
-- There is no `RockType_Golden` yet (#52), but its sprites are imported. They assume `Size` 1.4 and tint `#ffc42e`. If the size changes, change it in `build_rocks.py` and export again.
+- The golden sprites assume `Size` 1.4 and tint `#ffc42e`, as in `RockType_Golden`. If the size changes, change it in `build_rocks.py` and export again.
 - Each canvas is 2 × `Size` wide at 32 px per unit, because `Rock.cs` fits the sprite's width to the hit circle. Don't trim it.
 - The light is baked from the top left, so the rocks shouldn't spin. Pieces can.

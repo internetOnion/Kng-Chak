@@ -117,6 +117,7 @@
   <tr><td>Comet</td><td>Small and very fast, glowing trail; must be primed, and falls at half speed while primed</td><td>8%</td><td>150</td></tr>
   <tr><td>Iron</td><td>Heavy and slow; must be primed</td><td>15%</td><td>200</td></tr>
   <tr><td>Cluster</td><td>Largest rock; splits into 3 shards when broken</td><td>10%</td><td>100</td></tr>
+  <tr><td>Golden</td><td>Rare bonus rock; only a PERFECT breaks it, and that heals the planet 15%. The flame heats it but doesn't push it</td><td>0%</td><td>300</td></tr>
   <tr><td>Inferno (boss)</td><td>Large burning rock after wave 3 (planned): heat and break its 6 plates, then crack its core with 3 PERFECTs</td><td>40%, then it bounces back to the edge</td><td></td></tr>
 </table>
 <h3 id="waves">Waves</h3>
@@ -131,12 +132,13 @@
   <li>A wave opens with its new rock types, and a hint under the wave banner says how to deal with them.</li>
   <li>When no rock is left in flight, the next one comes within 1 second, except in the lull.</li>
   <li>At most 10, 13 and 16 rocks are in flight at once in waves 1, 2 and 3. Shards from a Cluster can go over that.</li>
+  <li>Waves 2 and 3 each have a 50% chance of one Golden rock, on top of the rocks in the table. The wave ends once it is gone too.</li>
 </ul>
 <h3>Win and lose</h3>
 <ul>
   <li><strong>Win:</strong> clear all 3 waves and break the Inferno. The win counts straight away, whatever happens in endless mode afterwards.</li>
   <li><strong>Lose:</strong> the planet's HP reaches 0 from rock impacts.</li>
-  <li><strong>Healing:</strong> a heated break heals the planet by 3%, a slingshot break 2%, a PERFECT 4% and clearing one of waves 1–3 10%. A plain ram heals nothing. Healing past 100% builds a shield of up to 25%.</li>
+  <li><strong>Healing:</strong> a heated break heals the planet by 3%, a slingshot break 2%, a PERFECT 4% (15% on a Golden rock) and clearing one of waves 1–3 10%. A plain ram heals nothing. Healing past 100% builds a shield of up to 25%.</li>
   <li><strong>Score:</strong> the rock's score × how it was broken (ram 1, heated or slingshot 2, PERFECT 3) × the combo multiplier. A PERFECT on a Comet at ×1.5 is 150 × 3 × 1.5 = 675.</li>
   <li><strong>Combo:</strong> every heated break, slingshot break or PERFECT in a row adds 1. Every 5 in a row add 0.5 to the multiplier, up to ×3. A plain ram, a planet hit or 6 seconds without a combo break puts it back to 0. The 6 seconds stop when a wave is cleared and start again with the first combo break of the next one.</li>
 </ul>

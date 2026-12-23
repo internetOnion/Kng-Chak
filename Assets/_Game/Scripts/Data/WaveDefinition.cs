@@ -23,6 +23,10 @@ namespace KngChak.Data
         [field: SerializeField, Min(0f)] public float EmptyInterval { get; private set; } = 1f; // with no rock left in flight the next one comes this soon, so a fast player isn't kept waiting
         [field: SerializeField, Range(0f, 360f)] public float SideWidthDeg { get; private set; } = 70f; // how wide each side is, for sections with Sides
 
+        [Header("Bonus rock")]
+        [field: SerializeField] public RockTypeDefinition BonusRock { get; private set; } // an extra rock on top of TotalRocks, at most one per wave (golden); empty: none
+        [field: SerializeField, Range(0f, 1f)] public float BonusChance { get; private set; } // how likely the wave has it
+
         [Header("Reward")]
         [field: SerializeField, Min(0)] public int ClearHeal { get; private set; } // planet heal for clearing the wave, in percent; past full HP it builds the shield
 
@@ -68,6 +72,16 @@ namespace KngChak.Data
             if (index < Openers.Length && Openers[index] != null) return Openers[index];
             RockWeight[] sectionMix = SectionOf(index, out _).RockMix;
             return Pick(sectionMix != null && sectionMix.Length > 0 ? sectionMix : RockMix);
+        }
+
+        /// <summary>
+        /// Rolls for the bonus rock: the index of the rock it comes together with, or -1 for none this time.
+        /// Never the first rock, which may be the new type the hint is about.
+        /// </summary>
+        public int RollBonusIndex()
+        {
+            if (BonusRock == null || TotalRocks < 2 || Random.value >= BonusChance) return -1;
+            return Random.Range(1, TotalRocks);
         }
 
         // Picks a rock type by weight. Null when the mix is empty or every weight is 0.
