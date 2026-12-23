@@ -217,7 +217,7 @@ namespace KngChak.Effects
                 if (rock.IsPrimed && !rock.IsBroken && _hot.Add(rock)) ShowSlice(rock.RockType, rock.transform.position, heat);
         }
 
-        private static bool IsCold(Rock rock) => rock == null || !rock.IsPrimed;
+        private static readonly Predicate<Rock> IsCold = rock => rock == null || !rock.IsPrimed; // kept, so no garbage each frame
 
         private void RememberColdRock(Vector2 position) => _coldRock = position;
 

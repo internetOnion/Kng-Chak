@@ -2,7 +2,7 @@
 
 ![Every effect in the game, just after it starts and a moment later](preview_unity.png)
 
-From left to right: ram, push break, dive break, PERFECT, boost, clang, planet impact, shield hit, slingshot dive. The second row is the same effect a moment later. In the last picture the dive also breaks a rock. The picture is older than the slice, and still shows the round boost ring and a thin trail behind the dive that are gone now.
+From left to right: ram, push break, dive break, PERFECT, boost through a rock (with the slash), boost, clang, planet impact, shield hit, slingshot dive. The second row is the same effect a moment later.
 
 | Effect | Shows when |
 |---|---|
