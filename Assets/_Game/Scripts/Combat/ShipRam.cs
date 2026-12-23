@@ -18,6 +18,7 @@ namespace KngChak.Combat
         [SerializeField] private CombatConfig _config;
 
         private ShipController _ship;
+        private ComboChain _combo; // on the same ship; without one every break scores as if there were no chain
         private RockSpawner _spawner; // the rocks the aim assist can turn toward
         // shortcut: the window comes straight from CombatConfig; read it from the run values once #76 lands (Tempered Tip)
         private float _spearTimeLeft; // counts down while the spear is out
@@ -142,8 +143,9 @@ namespace KngChak.Combat
                 BreakKind kind = _spearFromDive
                     ? (rock.IsPrimed ? BreakKind.Perfect : BreakKind.DiveBreak)
                     : (rock.IsPrimed ? BreakKind.PushBreak : BreakKind.Ram);
-                rock.Break(kind);
-                GameEvents.ScoreAdded(_config.ScoreFor(kind));
+                rock.Break(kind); // the chain hears this first, so the score below already counts this break
+                int rockScore = rock.RockType != null ? rock.RockType.Score : 0;
+                GameEvents.ScoreAdded(_config.ScoreFor(rockScore, kind, _combo != null ? _combo.Count : 0));
                 GameEvents.PlanetHealRequested(_config.HealFor(kind));
                 return;
             }
@@ -151,6 +153,7 @@ namespace KngChak.Combat
             // back hit, soft nose, or an armored rock that must be primed first: fly on through it
             bool front = InFront(rock);
             bool clang = front && IsSpearOut && rock.RockType != null && rock.RockType.Clangs;
+            if (front && IsSpearOut) GameEvents.RockTooCold(rock.transform.position); // only a cold armored rock survives this
             // still blinking from the last hit: without this the ship would nudge the same rock along
             if (_ship.IsBlinking && !clang) return;
             _ship.Blink(_config.HitBlinkTime);
@@ -189,6 +192,7 @@ namespace KngChak.Combat
         private void FindShip()
         {
             if (_ship == null) _ship = GetComponent<ShipController>();
+            if (_combo == null) _combo = GetComponent<ComboChain>();
         }
     }
 }

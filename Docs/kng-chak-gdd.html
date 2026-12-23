@@ -122,7 +122,9 @@
 <ul>
   <li><strong>Win:</strong> clear all 3 waves and break the Inferno. The win counts straight away, whatever happens in endless mode afterwards.</li>
   <li><strong>Lose:</strong> the planet's HP reaches 0 from rock impacts.</li>
-  <li><strong>Score:</strong> points per rock broken, multiplied by the current combo.</li>
+  <li><strong>Healing:</strong> a heated break heals the planet by 3%, a slingshot break 2%, a PERFECT 4% and clearing one of waves 1–3 10%. A plain ram heals nothing. Healing past 100% builds a shield of up to 25%.</li>
+  <li><strong>Score:</strong> the rock's score × how it was broken (ram 1, heated or slingshot 2, PERFECT 3) × the combo multiplier.</li>
+  <li><strong>Combo:</strong> every heated break, slingshot break or PERFECT in a row adds 1. Every 5 in a row add 0.5 to the multiplier, up to ×3. A plain ram, a planet hit or 6 seconds without a combo break puts it back to 0. The 6 seconds don't run between waves.</li>
 </ul>
 <h3>Endless mode</h3>
 <ul>
@@ -137,7 +139,7 @@
 <ol>
   <li><strong>Main Menu</strong> (MainMenu scene): Play, How to Play, Settings (music and SFX volume), Quit.</li>
   <li><strong>Start of run</strong> (Arena scene): short countdown, then wave 1 begins.</li>
-  <li><strong>Waves 1–3</strong> (about 2 minutes each): rocks spawn from all sides; the HUD shows planet HP, wave number, score, combo and fuel. A short break between waves shows "Wave cleared".</li>
+  <li><strong>Waves 1–3</strong> (about 2 minutes each): each wave has a build-up, a burst, a lull and a fast finale, and opens with its new rock types. Rocks come from anywhere, except in a burst (one side) and a finale (two opposite sides). Breaking every rock in flight brings the next one early, except in the lull. Clearing a wave heals the planet by 10%. The HUD shows planet HP, wave number, score, combo and fuel. A short break between waves shows "Wave cleared".</li>
   <li><strong>Boss:</strong> after wave 3 the Inferno arrives.</li>
   <li><strong>Win screen:</strong> "Planet saved" once the boss is broken, with the score so far. The player picks <strong>Keep going</strong> or finishes.</li>
   <li><strong>Endless mode</strong> (after Keep going): waves 4, 5, 6 and so on, until the planet's HP reaches 0.</li>

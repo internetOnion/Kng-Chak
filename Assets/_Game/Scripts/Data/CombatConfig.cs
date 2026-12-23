@@ -7,7 +7,7 @@ namespace KngChak.Data
     public class CombatConfig : ScriptableObject
     {
         [Header("Ram")]
-        [field: SerializeField] public int RamScore { get; private set; } = 1;              // score for a plain ram break
+        [field: SerializeField] public int RamScoreFactor { get; private set; } = 1;        // a break scores the rock type's Score × this × the combo multiplier
         [field: SerializeField] public float HitBlinkTime { get; private set; } = 0.8f;     // seconds the ship blinks after touching a rock it didn't break
         [field: SerializeField] public float SpearWindow { get; private set; } = 0.6f;      // seconds the nose stays a spear after a boost starts
         [field: SerializeField] public float RockBumpSpeed { get; private set; } = 12f;     // speed the soft nose knocks a rock with PushMass 1 away at
@@ -20,14 +20,17 @@ namespace KngChak.Data
         [field: SerializeField] public float AimAssistMaxBendDeg { get; private set; } = 20f; // most the assist can turn the nose away from the direction the player holds
 
         [Header("Combo breaks")]
-        [field: SerializeField] public int PushBreakScore { get; private set; } = 3;        // score for breaking a primed rock
-        [field: SerializeField] public int DiveBreakScore { get; private set; } = 3;        // score for a break during a slingshot dive
-        [field: SerializeField] public int PerfectScore { get; private set; } = 6;          // score for a primed rock broken by a slingshot
+        [field: SerializeField] public int PushBreakScoreFactor { get; private set; } = 2;  // for breaking a primed rock
+        [field: SerializeField] public int DiveBreakScoreFactor { get; private set; } = 2;  // for a break during a slingshot dive
+        [field: SerializeField] public int PerfectScoreFactor { get; private set; } = 3;    // for a primed rock broken by a slingshot
         [field: SerializeField] public int PushBreakHeal { get; private set; } = 3;         // planet heal in percent; a plain ram heals nothing
         [field: SerializeField] public int DiveBreakHeal { get; private set; } = 2;         // planet heal in percent
         // shortcut: PERFECT heal comes straight from here; read it from the run values once #76 lands (Firebreak adds 2%)
-        [field: SerializeField] public int PerfectHeal { get; private set; } = 6;           // planet heal in percent
+        [field: SerializeField] public int PerfectHeal { get; private set; } = 4;           // planet heal in percent
         [field: SerializeField] public float ComboWindow { get; private set; } = 6f;        // seconds without a combo break until the combo chain resets
+        [field: SerializeField, Min(1)] public int ComboStepBreaks { get; private set; } = 5;          // the score multiplier goes up after every this many combo breaks in a row
+        [field: SerializeField, Min(0f)] public float ComboStepBonus { get; private set; } = 0.5f;     // how much it goes up by
+        [field: SerializeField, Min(1f)] public float ComboMaxMultiplier { get; private set; } = 3f;   // and where it stops
 
         [Header("Clang")]
         [field: SerializeField] public float ClangStunTime { get; private set; } = 0.6f;    // seconds the ship can't steer or boost after a clang
@@ -46,13 +49,23 @@ namespace KngChak.Data
         [field: SerializeField] public float FlareReach { get; private set; } = 12f;        // how far the fan reaches from the ship
         [field: SerializeField] public float FlareHangTime { get; private set; } = 2f;      // seconds a rock hangs still after the fan last touched it; keep it well under one lap (about 4.4 s), or circling holds rocks up forever
 
-        /// <summary>Score for breaking a rock this way.</summary>
-        public int ScoreFor(BreakKind kind) => kind switch
+        /// <summary>
+        /// Score for breaking a rock worth <paramref name="rockScore"/> this way, with the combo multiplier
+        /// for a chain of <paramref name="comboCount"/> (this break included).
+        /// </summary>
+        public int ScoreFor(int rockScore, BreakKind kind, int comboCount) =>
+            Mathf.RoundToInt(rockScore * ScoreFactorFor(kind) * ComboMultiplier(comboCount));
+
+        /// <summary>Score multiplier for a chain of <paramref name="comboCount"/> combo breaks: 1 at first, up by ComboStepBonus every ComboStepBreaks.</summary>
+        public float ComboMultiplier(int comboCount) =>
+            Mathf.Min(ComboMaxMultiplier, 1f + comboCount / Mathf.Max(1, ComboStepBreaks) * ComboStepBonus); // whole steps only
+
+        private int ScoreFactorFor(BreakKind kind) => kind switch
         {
-            BreakKind.PushBreak => PushBreakScore,
-            BreakKind.DiveBreak => DiveBreakScore,
-            BreakKind.Perfect => PerfectScore,
-            _ => RamScore
+            BreakKind.PushBreak => PushBreakScoreFactor,
+            BreakKind.DiveBreak => DiveBreakScoreFactor,
+            BreakKind.Perfect => PerfectScoreFactor,
+            _ => RamScoreFactor
         };
 
         /// <summary>Planet heal, in percent of max HP, for breaking a rock this way. A plain ram heals nothing.</summary>

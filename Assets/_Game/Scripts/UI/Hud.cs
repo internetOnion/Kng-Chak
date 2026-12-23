@@ -43,6 +43,7 @@ namespace KngChak.UI
         private WaveBanner _banner;
         private int _score;
         private string _waveHint;   // for the next WaveStarted
+        private int _waveHeal;      // for the next WaveCleared
 
         public HpBar Bar => _bar;
         public WaveBanner Banner => _banner;
@@ -63,6 +64,7 @@ namespace KngChak.UI
             GameEvents.OnShieldChanged += SetShield;
             GameEvents.OnWaveHint += SetWaveHint;
             GameEvents.OnWaveStarted += WaveStarted;
+            GameEvents.OnWaveHeal += SetWaveHeal;
             GameEvents.OnWaveCleared += WaveCleared;
             GameEvents.OnScoreAdded += AddScore;
             GameEvents.OnRunStarted += ResetRun;
@@ -77,6 +79,7 @@ namespace KngChak.UI
             GameEvents.OnShieldChanged -= SetShield;
             GameEvents.OnWaveHint -= SetWaveHint;
             GameEvents.OnWaveStarted -= WaveStarted;
+            GameEvents.OnWaveHeal -= SetWaveHeal;
             GameEvents.OnWaveCleared -= WaveCleared;
             GameEvents.OnScoreAdded -= AddScore;
             GameEvents.OnRunStarted -= ResetRun;
@@ -117,10 +120,12 @@ namespace KngChak.UI
             _banner.ShowStart(wave, _displayFont, BannerSize, _waveHint);
         }
 
+        public void SetWaveHeal(int amount) => _waveHeal = amount;
+
         public void WaveCleared(int wave)
         {
             Build();
-            _banner.ShowClear(wave, _uiFont, ClearSize);
+            _banner.ShowClear(wave, _uiFont, ClearSize, _waveHeal);
         }
 
         public void AddScore(int points)

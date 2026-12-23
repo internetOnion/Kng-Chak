@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: WaveDefinition_Test2
   m_EditorClassIdentifier: KngChak.Runtime::KngChak.Data.WaveDefinition
   <WaveNumber>k__BackingField: 2
-  <TotalRocks>k__BackingField: 3
+  <Openers>k__BackingField: []
   <RockMix>k__BackingField:
   - <Type>k__BackingField: {fileID: 11400000, guid: 503e8600f9eaa473193b4113d544f112, type: 2}
     <Weight>k__BackingField: 1
-  <SpawnInterval>k__BackingField: 1
+  <Sections>k__BackingField:
+  - <Name>k__BackingField: All
+    <Rocks>k__BackingField: 3
+    <SpawnInterval>k__BackingField: 1
   <MaxInFlight>k__BackingField: 4

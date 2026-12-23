@@ -13,10 +13,37 @@ MonoBehaviour:
   m_Name: WaveDefinition_01
   m_EditorClassIdentifier: KngChak.Runtime::KngChak.Data.WaveDefinition
   <WaveNumber>k__BackingField: 1
-  <Hint>k__BackingField: 
-  <TotalRocks>k__BackingField: 26
+  <Hint>k__BackingField: HEAT ROCKS, THEN BREAK THEM TO HEAL
+  <Openers>k__BackingField: []
   <RockMix>k__BackingField:
   - <Type>k__BackingField: {fileID: 11400000, guid: 503e8600f9eaa473193b4113d544f112, type: 2}
     <Weight>k__BackingField: 1
-  <SpawnInterval>k__BackingField: 4
-  <MaxInFlight>k__BackingField: 5
+  <Sections>k__BackingField:
+  - <Name>k__BackingField: Build-up
+    <Rocks>k__BackingField: 10
+    <SpawnInterval>k__BackingField: 5
+    <KeepsGaps>k__BackingField: 0
+    <Sides>k__BackingField: 0
+    <RockMix>k__BackingField: []
+  - <Name>k__BackingField: Burst
+    <Rocks>k__BackingField: 5
+    <SpawnInterval>k__BackingField: 2.5
+    <KeepsGaps>k__BackingField: 0
+    <Sides>k__BackingField: 1
+    <RockMix>k__BackingField: []
+  - <Name>k__BackingField: Lull
+    <Rocks>k__BackingField: 4
+    <SpawnInterval>k__BackingField: 5
+    <KeepsGaps>k__BackingField: 1
+    <Sides>k__BackingField: 0
+    <RockMix>k__BackingField: []
+  - <Name>k__BackingField: Finale
+    <Rocks>k__BackingField: 7
+    <SpawnInterval>k__BackingField: 2
+    <KeepsGaps>k__BackingField: 0
+    <Sides>k__BackingField: 2
+    <RockMix>k__BackingField: []
+  <MaxInFlight>k__BackingField: 10
+  <EmptyInterval>k__BackingField: 1
+  <SideWidthDeg>k__BackingField: 70
+  <ClearHeal>k__BackingField: 10

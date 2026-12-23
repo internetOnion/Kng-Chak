@@ -101,6 +101,19 @@ namespace KngChak.Tests
         }
 
         [Test]
+        public void Wave_cleared_banner_shows_the_heal_if_there_is_one()
+        {
+            _hud.SetWaveHeal(10);
+            _hud.WaveCleared(1);
+            StringAssert.StartsWith("WAVE 1 CLEAR\n", _hud.Banner.Text);
+            StringAssert.Contains("PLANET +10%", _hud.Banner.Text);
+
+            _hud.SetWaveHeal(0);
+            _hud.WaveCleared(2);
+            Assert.AreEqual("WAVE 2 CLEAR", _hud.Banner.Text);
+        }
+
+        [Test]
         public void New_run_resets_score_and_keeps_the_wave_1_banner()
         {
             _hud.AddScore(120);

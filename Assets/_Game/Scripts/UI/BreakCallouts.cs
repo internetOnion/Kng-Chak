@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using KngChak.Data;
 using KngChak.Flow;
 using UnityEngine;
@@ -8,7 +9,8 @@ namespace KngChak.UI
 {
     /// <summary>
     /// The combo counter (top centre, under the HUD) and a callout where each rock breaks: "BREAK", "PUSH BREAK",
-    /// "DIVE" or a big "PERFECT", with the planet's heal from that break (e.g. "+6%") when there is one.
+    /// "DIVE" or a big "PERFECT", with the planet's heal from that break (e.g. "+4%") when there is one.
+    /// Spearing a rock that is still too cold to break says so with "HEAT IT FIRST".
     /// The counter follows GameEvents.ComboChanged (#64); callouts follow GameEvents.RockBroken.
     /// Builds its own canvas from code, so the prefab only needs this component and the fonts.
     /// </summary>
@@ -24,6 +26,8 @@ namespace KngChak.UI
         public const float FadeFrom = 0.55f;   // it fades out after this
         public const float Rise = 70f;         // reference pixels it floats up over its life
         public const float Punch = 1.35f;      // starting scale, settles to 1
+        public const string ColdLabel = "HEAT IT FIRST";
+        public const int ColdSize = 48;
         public const int MaxCallouts = 8;      // the oldest is reused when a cluster breaks all at once
 
         public static readonly Color PushColor = new Color32(0xff, 0xe0, 0x8a, 0xff);    // boost white-gold
@@ -31,6 +35,7 @@ namespace KngChak.UI
         public static readonly Color PerfectColor = new Color32(0xff, 0xff, 0xff, 0xff);
         public static readonly Color PerfectGlow = new Color32(0xff, 0x6a, 0xd5, 0xc0);  // primed magenta
         public static readonly Color RamColor = new Color32(0xdf, 0xee, 0xf5, 0xd0);     // ice, quieter
+        public static readonly Color ColdColor = UiBuild.Ember;                          // the flame's orange: use the flame
         public static readonly Color HealColor = new Color32(0x6b, 0xe0, 0x7a, 0xff);    // green: HP back
 
         private class Callout
@@ -48,10 +53,13 @@ namespace KngChak.UI
         private RectTransform _canvas;
         private GameFlow _flow;
         private Text _combo;
+        private Callout _lastBreak;     // the callout a heal goes on; null when the next heal isn't from a break
         private float _comboPunchAt = float.NegativeInfinity;
         private int _lastHP = -1;
         private int _pendingHeal;       // a heal raised this frame before its break
         private int _pendingHealFrame = -1;
+
+        private float _multiplier = 1f;
 
         public int Combo { get; private set; }
         public string ComboLabel => _combo != null ? _combo.text : null;
@@ -82,8 +90,14 @@ namespace KngChak.UI
             }
         }
 
-        /// <summary>The counter's text: nothing below a chain of 2.</summary>
-        public static string ComboText(int count) => count >= 2 ? $"×{count} COMBO" : "";
+        /// <summary>The counter's text: nothing below a chain of 2, and the score multiplier once there is one. "×" always means score.</summary>
+        public static string ComboText(int count, float multiplier)
+        {
+            if (count < 2) return "";
+            return multiplier > 1f
+                ? $"{count} COMBO  ×{multiplier.ToString("0.#", CultureInfo.InvariantCulture)}"
+                : $"{count} COMBO";
+        }
 
         /// <summary>A callout's alpha <paramref name="age"/> seconds after it appeared.</summary>
         public static float Alpha(float age) =>
@@ -96,24 +110,24 @@ namespace KngChak.UI
 
         public void RockBroken(BreakKind kind, RockTypeDefinition type, Vector2 position)
         {
-            Build();
-            var c = NextCallout();
-            c.World = position;
-            c.Born = Time.unscaledTime;
-            c.Frame = Time.frameCount;
-            c.Label = Label(kind);
-            c.Text.text = c.Label;
-            c.Text.font = UiBuildFont(kind == BreakKind.Perfect ? _displayFont : _uiFont);
-            c.Text.fontSize = FontSize(kind);
-            c.Text.color = ColorFor(kind);
-            c.Glow.enabled = kind == BreakKind.Perfect;
+            bool perfect = kind == BreakKind.Perfect;
+            var c = Show(Label(kind), position, perfect ? _displayFont : _uiFont, FontSize(kind), ColorFor(kind), glow: perfect);
+            _lastBreak = c;
             if (_pendingHealFrame == Time.frameCount && _pendingHeal > 0)
             {
                 AddHeal(c, _pendingHeal);
                 _pendingHeal = 0;
             }
-            Place(c);
         }
+
+        public void RockTooCold(Vector2 position)
+        {
+            var c = Show(ColdLabel, position, _uiFont, ColdSize, ColdColor, glow: false);
+            if (c == _lastBreak) _lastBreak = null; // it took over the callout of the last break
+        }
+
+        /// <summary>The heal for clearing the wave comes next, often in the frame of the last break. It isn't that break's heal.</summary>
+        public void WaveCleared(int wave) => _lastBreak = null;
 
         /// <summary>
         /// A rise in HP during the same frame as a break is that break's heal, shown on its callout.
@@ -123,8 +137,7 @@ namespace KngChak.UI
             int gained = _lastHP >= 0 ? hp - _lastHP : 0;
             _lastHP = hp;
             if (gained <= 0) return;
-            var latest = Latest();
-            if (latest != null && latest.Frame == Time.frameCount) AddHeal(latest, gained);
+            if (_lastBreak != null && _lastBreak.Frame == Time.frameCount) AddHeal(_lastBreak, gained);
             else
             {
                 _pendingHeal = gained;
@@ -137,12 +150,21 @@ namespace KngChak.UI
             Build();
             if (count > Combo) _comboPunchAt = Time.unscaledTime;
             Combo = count;
-            _combo.text = ComboText(count);
+            _combo.text = ComboText(count, _multiplier);
+        }
+
+        public void ScoreMultiplierChanged(float multiplier)
+        {
+            Build();
+            _multiplier = multiplier;
+            _combo.text = ComboText(Combo, multiplier);
         }
 
         public void ResetRun()
         {
             _lastHP = -1;
+            _multiplier = 1f;
+            _lastBreak = null;
             ComboChanged(0);
             foreach (var c in _pool) c.Born = float.NegativeInfinity;
         }
@@ -168,7 +190,10 @@ namespace KngChak.UI
         private void OnEnable()
         {
             GameEvents.OnRockBroken += RockBroken;
+            GameEvents.OnRockTooCold += RockTooCold;
+            GameEvents.OnWaveCleared += WaveCleared;
             GameEvents.OnComboChanged += ComboChanged;
+            GameEvents.OnScoreMultiplierChanged += ScoreMultiplierChanged;
             GameEvents.OnPlanetHPChanged += PlanetHPChanged;
             GameEvents.OnRunStarted += ResetRun;
             if (_flow == null) return;
@@ -179,7 +204,10 @@ namespace KngChak.UI
         private void OnDisable()
         {
             GameEvents.OnRockBroken -= RockBroken;
+            GameEvents.OnRockTooCold -= RockTooCold;
+            GameEvents.OnWaveCleared -= WaveCleared;
             GameEvents.OnComboChanged -= ComboChanged;
+            GameEvents.OnScoreMultiplierChanged -= ScoreMultiplierChanged;
             GameEvents.OnPlanetHPChanged -= PlanetHPChanged;
             GameEvents.OnRunStarted -= ResetRun;
             if (_flow != null) _flow.StateChanged -= ShowFor;
@@ -228,6 +256,23 @@ namespace KngChak.UI
             _combo.text = "";
         }
 
+        private Callout Show(string label, Vector2 position, Font font, int size, Color color, bool glow)
+        {
+            Build();
+            var c = NextCallout();
+            c.World = position;
+            c.Born = Time.unscaledTime;
+            c.Frame = Time.frameCount;
+            c.Label = label;
+            c.Text.text = label;
+            c.Text.font = UiBuildFont(font);
+            c.Text.fontSize = size;
+            c.Text.color = color;
+            c.Glow.enabled = glow;
+            Place(c);
+            return c;
+        }
+
         private Callout NextCallout()
         {
             Callout oldest = null;
@@ -246,13 +291,6 @@ namespace KngChak.UI
             var callout = new Callout { Rect = text.rectTransform, Text = text, Glow = glow };
             _pool.Add(callout);
             return callout;
-        }
-
-        private Callout Latest()
-        {
-            Callout latest = null;
-            foreach (var c in _pool) if (latest == null || c.Born > latest.Born) latest = c;
-            return latest;
         }
 
         private static void AddHeal(Callout c, int amount)

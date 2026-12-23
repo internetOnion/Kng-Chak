@@ -10,7 +10,7 @@ namespace KngChak.Data
         [field: SerializeField] public float FallSpeed { get; private set; }
         [field: SerializeField, Range(0f, 1f)] public float PrimedSpeedFactor { get; private set; } = 1f;   // fall speed while primed, as a share of FallSpeed (1: no slowdown)
         [field: SerializeField] public int DamagePercent { get; private set; }
-        [field: SerializeField] public int Score { get; private set; }
+        [field: SerializeField] public int Score { get; private set; }   // points for a plain ram; combo breaks multiply it (see CombatConfig.ScoreFor)
         [field: SerializeField] public float PushMass { get; private set; }
         [field: SerializeField] public bool NeedsPrime { get; private set; }
         [field: SerializeField] public bool Clangs { get; private set; }   // spearing it unprimed stuns the ship (iron)
