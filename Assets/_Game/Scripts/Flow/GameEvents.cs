@@ -154,6 +154,15 @@ namespace KngChak.Flow
         public static void AllWavesCleared() => OnAllWavesCleared?.Invoke();
 
         /// <summary>
+        /// Fired when the player keeps going after a win: the same run carries on with endless waves.
+        /// Ignored until the last wave of the run is cleared.
+        /// Producers: the win screen's Keep going button, through GameFlow (#75, not raised yet)
+        /// Consumers: WaveDirector
+        /// </summary>
+        public static event Action OnEndlessRequested;
+        public static void EndlessRequested() => OnEndlessRequested?.Invoke();
+
+        /// <summary>
         /// Fired when planet HP reaches zero. Game is lost.
         /// Producers: PlanetHealth
         /// Consumers: GameOverUI, Audio

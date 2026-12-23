@@ -16,5 +16,15 @@ namespace KngChak.Data
         [field: SerializeField] public bool KeepsGaps { get; private set; } // for a breather: the next rock never comes early, even with no rock left in flight
         [field: SerializeField, Min(0)] public int Sides { get; private set; } // how many sides its rocks come from, evenly spread around the planet and taking turns; 0: from anywhere
         [field: SerializeField] public RockWeight[] RockMix { get; private set; } // instead of the wave's own mix; empty: use the wave's
+
+        /// <summary>The same section with other numbers, for a wave made while playing (endless).</summary>
+        public WaveSection With(int rocks, float spawnInterval, RockWeight[] rockMix)
+        {
+            WaveSection section = this; // a struct, so this is a copy
+            section.Rocks = rocks;
+            section.SpawnInterval = spawnInterval;
+            section.RockMix = rockMix;
+            return section;
+        }
     }
 }

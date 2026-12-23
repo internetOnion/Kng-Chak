@@ -118,7 +118,7 @@
   <tr><td>Iron</td><td>Heavy and slow; must be primed</td><td>15%</td><td>200</td></tr>
   <tr><td>Cluster</td><td>Largest rock; splits into 3 shards when broken</td><td>10%</td><td>100</td></tr>
   <tr><td>Golden</td><td>Rare bonus rock; only a PERFECT breaks it, and that heals the planet 15%. The flame heats it but doesn't push it</td><td>0%</td><td>300</td></tr>
-  <tr><td>Inferno (boss)</td><td>Large burning rock after wave 3 (planned): heat and break its 6 plates, then crack its core with 3 PERFECTs</td><td>40%, then it bounces back to the edge</td><td></td></tr>
+  <tr><td>Inferno (boss)</td><td>Large burning rock after wave 3: heat and break its 6 plates, then crack its core with 3 PERFECTs</td><td>40%, then it bounces back to the edge</td><td></td></tr>
 </table>
 <h3 id="waves">Waves</h3>
 <p>Each wave plays four sections in order. Numbers are rocks and the seconds between them; they are starting values for the playtest.</p>
@@ -147,6 +147,7 @@
   <li>After a win, the player chooses <strong>Keep going</strong> or finishes the run.</li>
   <li>Keep going carries on the same run: planet HP, score and the wave number stay as they are.</li>
   <li>Endless waves have no end and no boss. Each one is a bit harder than the last (more rocks, faster spawning, a tougher mix), up to a limit on how many rocks are in flight at once.</li>
+  <li>Wave 4 is wave 3 with 10% more rocks, spawning 7% faster and with 1 more in flight; each later wave adds the same step again. Spawning stops at 0.6 seconds and in flight at 24. Endless waves don't heal the planet.</li>
   <li>It ends when the planet's HP reaches 0. The result is the final score and the wave reached.</li>
 </ul>
 
@@ -206,8 +207,9 @@
   <li><code>ShipController</code>, <code>ShipInput</code>: flight, boost fuel, brake, orbit and slingshot, and the controls for them</li>
   <li><code>FlamePush</code>, <code>ShipRam</code>, <code>ComboChain</code>: pushing and heating rocks, breaking them, and the combo</li>
   <li><code>Rock</code>, <code>RockSpawner</code>: rock types, prime and break, spawning each wave's sections, and the heal for clearing a wave</li>
-  <li><code>WaveDirector</code>: runs the 3 waves from <code>RunDefinition</code> and <code>WaveDefinition</code> data (boss and endless waves planned)</li>
+  <li><code>WaveDirector</code>: runs the 3 waves from <code>RunDefinition</code> and <code>WaveDefinition</code> data, hands over to the Inferno, and makes the endless waves from <code>EndlessConfig</code> (their Keep going button is planned)</li>
   <li><code>PlanetHealth</code>: planet HP, damage, healing and shield</li>
+  <li><code>Inferno</code>: the boss after wave 3; its phases, plates and core are tuned in <code>InfernoConfig</code></li>
   <li><code>GameFlow</code>, <code>GameEvents</code>: the run's states (start, playing, paused, cleared, game over) and game-wide events</li>
   <li><code>ArenaCamera</code>, <code>ArenaRings</code>, <code>Backdrop</code>: camera follow, orbit band and arena edge, background</li>
   <li><code>Hud</code>, <code>WaveBanner</code>, <code>BreakCallouts</code>, <code>Radar</code>, <code>FuelArc</code>: planet HP, wave number and score; wave start and clear; combo counter, its time bar and break labels; off-screen rocks; boost fuel</li>

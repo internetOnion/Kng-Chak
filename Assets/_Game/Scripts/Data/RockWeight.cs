@@ -12,5 +12,11 @@ namespace KngChak.Data
     {
         [field: SerializeField] public RockTypeDefinition Type { get; private set; }
         [field: SerializeField, Min(0f)] public float Weight { get; private set; }
+
+        public RockWeight(RockTypeDefinition type, float weight)
+        {
+            Type = type;
+            Weight = weight;
+        }
     }
 }
