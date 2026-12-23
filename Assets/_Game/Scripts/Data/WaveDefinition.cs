@@ -26,6 +26,23 @@ namespace KngChak.Data
         [Header("Reward")]
         [field: SerializeField, Min(0)] public int ClearHeal { get; private set; } // planet heal for clearing the wave, in percent; past full HP it builds the shield
 
+        /// <summary>
+        /// Makes a new wave out of <paramref name="source"/> with other numbers, for a wave made while playing (endless).
+        /// It has no hint, no openers and no heal. It isn't an asset: whoever makes it destroys it.
+        /// </summary>
+        public static WaveDefinition Make(WaveDefinition source, int waveNumber, RockWeight[] rockMix, WaveSection[] sections, int maxInFlight)
+        {
+            var wave = CreateInstance<WaveDefinition>();
+            wave.name = $"Wave {waveNumber}";
+            wave.WaveNumber = waveNumber;
+            wave.RockMix = rockMix;
+            wave.Sections = sections;
+            wave.MaxInFlight = maxInFlight;
+            wave.EmptyInterval = source.EmptyInterval;
+            wave.SideWidthDeg = source.SideWidthDeg;
+            return wave;
+        }
+
         /// <summary>How many rocks the wave spawns: every section's rocks, openers included. Cluster pieces aren't counted.</summary>
         public int TotalRocks
         {

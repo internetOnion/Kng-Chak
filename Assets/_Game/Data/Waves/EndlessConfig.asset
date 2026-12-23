@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58ab95ead78047f1bad1c931adfbecb1, type: 3}
+  m_Name: EndlessConfig
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.Data.EndlessConfig
+  <BaseWave>k__BackingField: {fileID: 11400000, guid: 13ff933339684454846eceecd0cd8f98, type: 2}
+  <RocksStep>k__BackingField: 0.1
+  <IntervalFactor>k__BackingField: 0.93
+  <InFlightStep>k__BackingField: 1
+  <MixStep>k__BackingField:
+  - <Type>k__BackingField: {fileID: 11400000, guid: 635aee839aab74a27847d2b17cea6390, type: 2}
+    <Weight>k__BackingField: 0.3
+  - <Type>k__BackingField: {fileID: 11400000, guid: c29aa2810b99448d387bdf69dad8f40c, type: 2}
+    <Weight>k__BackingField: 0.3
+  - <Type>k__BackingField: {fileID: 11400000, guid: 00c7ecea88edc4a66a3b54a6690d1962, type: 2}
+    <Weight>k__BackingField: 0.3
+  <MinInterval>k__BackingField: 0.6
+  <MaxInFlight>k__BackingField: 24
+  <MaxMixSteps>k__BackingField: 10
