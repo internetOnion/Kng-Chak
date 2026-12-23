@@ -38,6 +38,15 @@ namespace KngChak.Flow
         public static void ComboChanged(int count) => OnComboChanged?.Invoke(count);
 
         /// <summary>
+        /// Fired just after ComboChanged(0) when the player loses the chain. Not fired for a new run.
+        /// Parameters: how long the chain was, and why it ended.
+        /// Producers: ComboChain
+        /// Consumers: BreakCallouts ("COMBO LOST")
+        /// </summary>
+        public static event Action<int, ComboLoss> OnComboLost;
+        public static void ComboLost(int count, ComboLoss reason) => OnComboLost?.Invoke(count, reason);
+
+        /// <summary>
         /// Fired when the combo chain gets long enough to raise the score multiplier, and when the chain resets.
         /// Parameter: the multiplier now, 1 for no bonus.
         /// Producers: ComboChain

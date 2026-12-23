@@ -82,7 +82,7 @@ Anything whose colour changes in play is drawn **white or greyscale** and tinted
 - [x] World UI: fuel arc, threat ring, chevron, edge ripple (code)
 
 **Phase 3: UI**
-- [x] Font assets (Atomic Age, Jost), logo, HUD, radar, title, pause, settings and results screens
+- [x] Font assets (Atomic Age, Jost), logo, HUD, radar, title, pause, how to play, settings and results screens
 - [ ] Upgrade card frame and Flame/Spear/Orbit icons (on hold)
 
 **Phase 4: later**

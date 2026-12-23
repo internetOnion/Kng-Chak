@@ -28,7 +28,7 @@ namespace KngChak.Tests
                 Assert.AreEqual(200f, sprite.pixelsPerUnit, property.Name);
                 sprites++;
             }
-            Assert.AreEqual(17, sprites);
+            Assert.AreEqual(19, sprites);
         }
 
         [Test]

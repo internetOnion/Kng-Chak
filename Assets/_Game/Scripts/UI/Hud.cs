@@ -28,8 +28,8 @@ namespace KngChak.UI
         private const float BarHeight = 22f;
         private const float WaveLabelSize = 54f;
         private const float NumberSize = 30f;
-        private const float BannerSize = 150f;
-        private const float ClearSize = 72f;
+        private const float BannerSize = 100f;
+        private const float ClearSize = 60f;
 
         private GameObject _canvas;
         private GameFlow _flow;
@@ -236,10 +236,9 @@ namespace KngChak.UI
             Place(_scoreText.rectTransform, new Vector2(0f, -Margin - 112f), new Vector2(BarWidth, 40f));
             ShowScore();
 
-            // banner, a little above the planet so it doesn't cover the ship's orbit
+            // banner, right under the combo counter and its bar, so it stays well above the ship in mid-screen
             var bannerRoot = NewRect("WaveBanner", _safeRoot);
-            bannerRoot.anchorMin = bannerRoot.anchorMax = new Vector2(0.5f, 0.68f);
-            bannerRoot.sizeDelta = new Vector2(1400f, 200f);
+            Place(bannerRoot, new Vector2(0f, -282f), new Vector2(1400f, 140f));
             var group = bannerRoot.gameObject.AddComponent<CanvasGroup>();
             group.blocksRaycasts = group.interactable = false;
             var bannerText = MakeText(bannerRoot, "Text", "", _displayFont, BannerSize);

@@ -112,7 +112,7 @@ namespace KngChak.UI
             var again = UiBuild.Button(root, "PlayAgain", "PLAY AGAIN", _uiFont, 52, () => { if (_flow != null) _flow.Play(); }, main: true);
             var a = UiBuild.Place((RectTransform)again.transform, new Vector2(0.5f, 0.15f), new Vector2(440f, 120f));
             a.anchoredPosition = new Vector2(-250f, 0f);
-            var title = UiBuild.Button(root, "Title", "TITLE", _uiFont, 52, () => { if (_flow != null) _flow.ToTitle(); });
+            var title = UiBuild.Button(root, "Title", "HOME", _uiFont, 52, () => { if (_flow != null) _flow.ToTitle(); });
             var t = UiBuild.Place((RectTransform)title.transform, new Vector2(0.5f, 0.15f), new Vector2(440f, 120f));
             t.anchoredPosition = new Vector2(250f, 0f);
             _root.SetActive(false);

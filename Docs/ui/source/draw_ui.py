@@ -86,6 +86,34 @@ def icon_sign(plus, r=20, t=5.5):
     return f'<path d="{p(pts)}" fill="{ICE}"/><path d="{p(low)}" fill="{ICE_LOW}"/>'
 
 
+def mouse(w=280, h=430, cable=46):
+    """How to Play's mouse: orange left button to boost, blue right button to brake, arrows for moving it. Origin = the top left of its body."""
+    half = [(.50, 0), (.76, 0), (.93, .10), (1, .34), (.98, .72), (.84, .93), (.64, 1), (.50, 1)]     # the right side, from the top
+    body = lambda k: [(w * (.5 + sx * (x - .5)) - sx * k * (0 if x == .5 else 1), k + y * (h - 2 * k)) for sx, side in ((1, half), (-1, half[-2:0:-1])) for x, y in side]
+    o, i, m, split = body(0), body(11), w / 2, h * .44
+    clip = lambda n, pts, g: f'<clipPath id="{n}"><path d="{p(pts)}"/></clipPath><g clip-path="url(#{n})">{g}</g>'
+    s = f'<rect x="{m - 9}" y="{-cable}" width="18" height="{cable + 6}" fill="{IRON_LOW}"/><rect x="{m - 9}" y="{-cable}" width="7" height="{cable + 6}" fill="{IRON}"/>'
+    s += f'<rect x="{m - 17}" y="-14" width="34" height="22" fill="{IRON}"/><rect x="{m - 17}" y="-14" width="34" height="5" fill="{IRON_HI}"/>'
+    lit = [(-9, -9), (w * .8, -9), (w * .1, h), (-9, h)]                                           # the top left part of the rim
+    edge = lambda c: f'<path d="{p(o)}" fill="{IRON}" stroke="{c}" stroke-width="10"/>'
+    s += clip("mouse_out", o, edge(IRON_LOW) + clip("mouse_lit", lit, edge(IRON_HI)))
+    keys = ""
+    for x, c, low in ((0, "#ff6a2a", "#e2481a"), (m, "#2f8fa8", "#226d86")):
+        keys += f'<rect x="{x}" width="{m}" height="{split}" fill="{c}"/><rect x="{x}" y="{split * .56}" width="{m}" height="{split * .44}" fill="{low}"/>'
+    keys += f'<rect y="{split}" width="{w}" height="{h}" fill="{PLATE}"/><rect y="{h * .74}" width="{w}" height="{h}" fill="{PLATE_LOW}"/>'
+    keys += f'<rect x="{m - 5}" width="10" height="{split}" fill="{IRON_LOW}"/><rect y="{split - 4}" width="{w}" height="9" fill="{IRON_LOW}"/>'
+    s += clip("mouse_in", i, keys)
+    s += f'<path d="{p(chamfer(m - 19, h * .11, 38, 92, 12))}" fill="{IRON_LOW}"/><path d="{p(chamfer(m - 13, h * .11 + 6, 26, 80, 8))}" fill="{ICE_LOW}"/>'
+    s += "".join(f'<rect x="{m - 13}" y="{h * .11 + 16 + 14 * k}" width="26" height="5" fill="{IRON}"/>' for k in range(5))
+    arrow = p([(0, -50), (17, -31), (6, -31), (6, -12), (-6, -12), (-6, -31), (-17, -31)])
+    return s + f'<g transform="translate({m} {h * .70})">' + "".join(f'<path d="{arrow}" transform="rotate({90 * k})" fill="{ICE_LOW if k == 2 else ICE}"/>' for k in range(4)) + "</g>"
+
+
+def phone(w=720, h=350):
+    """How to Play's phone, held sideways. The game puts the thumbs and the pause button on top."""
+    return plate(w, h, 40, 16, "#1a2042", "#141934", rivets=False, tilt=.05)
+
+
 def button(size=94, main=False):
     """The square that stretches into every button. The tone changes along a level line, so stretching keeps it clean."""
     return plate(size, size, 26, 8, *(("#ff6a2a", "#e2481a") if main else ()), line="#ffd36a" if main else CYAN, tilt=0)

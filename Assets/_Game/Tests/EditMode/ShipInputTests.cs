@@ -152,6 +152,29 @@ namespace KngChak.Tests
         }
 
         [Test]
+        public void The_touch_controls_can_follow_the_finger()
+        {
+            Frame();
+            Assert.IsFalse(_input.IsTouch);
+
+            Vector2 start = OnScreen(0.2f, 0.4f), end = OnScreen(0.3f, 0.6f);
+            Touch(1, TouchPhase.Began, start);
+            Frame();
+            Touch(1, TouchPhase.Moved, end);
+            Frame();
+            Assert.IsTrue(_input.IsTouch);
+            Assert.IsTrue(_input.IsStickHeld);
+            Assert.Less(Vector2.Distance(start, _input.StickOrigin), 0.1f);
+            Assert.Less(Vector2.Distance(end, _input.StickPosition), 0.1f);
+
+            Touch(1, TouchPhase.Ended, end);
+            Frame();
+            Frame();
+            Assert.IsTrue(_input.IsTouch);
+            Assert.IsFalse(_input.IsStickHeld);
+        }
+
+        [Test]
         public void Letting_go_of_the_stick_brakes()
         {
             Touch(1, TouchPhase.Began, OnScreen(0.2f, 0.4f));

@@ -116,6 +116,14 @@ namespace KngChak.Tests
         }
 
         [Test]
+        public void Results_offer_play_again_and_home()
+        {
+            var labels = System.Array.ConvertAll(_go.transform.Find("ResultsCanvas").GetComponentsInChildren<UnityEngine.UI.Button>(true),
+                b => b.GetComponentInChildren<UnityEngine.UI.Text>(true).text);
+            CollectionAssert.AreEqual(new[] { "PLAY AGAIN", "HOME" }, labels);
+        }
+
+        [Test]
         public void Title_run_results_title_loop()
         {
             _flow.Play();

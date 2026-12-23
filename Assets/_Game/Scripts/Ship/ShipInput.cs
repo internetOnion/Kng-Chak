@@ -30,6 +30,17 @@ namespace KngChak.Ship
         private PointerEventData _uiPointer;                          // reused for UI checks, so no garbage each tap
         private readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
 
+        // What the on-screen touch controls show
+        /// <summary>True while the ship is flown by touch: on a phone, or after a finger touched the screen.</summary>
+        public bool IsTouch => _touchMode || Application.isMobilePlatform;
+        public bool IsStickHeld => _touchMode && _stickTouchId >= 0;
+        /// <summary>Where the stick's finger landed, in screen pixels.</summary>
+        public Vector2 StickOrigin => _stickOrigin;
+        /// <summary>Where the stick's finger is now, in screen pixels.</summary>
+        public Vector2 StickPosition { get; private set; }
+        /// <summary>The drag for full throttle, as a fraction of screen height.</summary>
+        public float StickRadius => _config.StickRadius;
+
         private void Awake() => _cam = Camera.main;
 
         // EnhancedTouch reports a touch's Began phase even when it goes down and up within one frame
@@ -137,9 +148,10 @@ namespace KngChak.Ship
                 }
 
                 // screen and world share axes (the camera never rotates), so the drag is the direction
-                if (touch.touchId == _stickTouchId && touch.isInProgress)
-                    move = ToMove((pos - _stickOrigin) / Screen.height,
-                        _config.StickDeadzone, _config.StickRadius - _config.StickDeadzone);
+                if (touch.touchId != _stickTouchId || !touch.isInProgress) continue;
+                StickPosition = pos;
+                move = ToMove((pos - _stickOrigin) / Screen.height,
+                    _config.StickDeadzone, _config.StickRadius - _config.StickDeadzone);
             }
 
             brake = _stickTouchId < 0;   // no finger on the stick: brake

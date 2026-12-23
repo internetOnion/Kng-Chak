@@ -143,6 +143,43 @@ namespace KngChak.Tests
             Assert.AreEqual("2 COMBO", _callouts.ComboLabel);
         }
 
+        [TestCase(ComboLoss.ColdBreak, "COLD BREAK")]
+        [TestCase(ComboLoss.PlanetHit, "PLANET HIT")]
+        [TestCase(ComboLoss.TimeUp, "OUT OF TIME")]
+        public void Losing_a_combo_says_why(ComboLoss reason, string text)
+        {
+            _callouts.ComboLost(3, reason);
+
+            StringAssert.StartsWith("COMBO LOST", _callouts.LostLabel);
+            StringAssert.Contains(text, _callouts.LostLabel);
+
+            _callouts.ComboChanged(2);   // the counter takes its place back
+            Assert.IsEmpty(_callouts.LostLabel);
+        }
+
+        [Test]
+        public void A_chain_of_one_was_never_shown_so_losing_it_says_nothing()
+        {
+            _callouts.ComboLost(1, ComboLoss.ColdBreak);
+            Assert.IsEmpty(_callouts.LostLabel);
+        }
+
+        [Test]
+        public void Combo_bar_shows_only_with_the_counter()
+        {
+            _callouts.ComboChanged(1);
+            _callouts.ShowComboTime(1f);
+            Assert.IsFalse(_callouts.ShowsComboBar);
+
+            _callouts.ComboChanged(2);
+            _callouts.ShowComboTime(0.5f);
+            Assert.IsTrue(_callouts.ShowsComboBar);
+
+            _callouts.ComboChanged(0);
+            _callouts.ShowComboTime(0f);
+            Assert.IsFalse(_callouts.ShowsComboBar);
+        }
+
         [Test]
         public void New_run_clears_the_combo_and_callouts()
         {
