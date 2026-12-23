@@ -229,13 +229,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f62e13695b7940918867ad9df92b4581, type: 3}
   m_Name: 
   m_EditorClassIdentifier: KngChak.Runtime::KngChak.Combat.FlameView
+  _shader: {fileID: 4800000, guid: fecf7ee219b95f69987516fa61c37dc3, type: 3}
   _jetSprite: {fileID: 21300000, guid: efe10904215249e48e146c73b89f7295, type: 3}
   _jetStart: 0.6
   _jetWidth: 3
-  _normal: {r: 1, g: 0.5411765, b: 0.12156863, a: 1}
-  _boost: {r: 1, g: 0.8784314, b: 0.5411765, a: 1}
   _jetAlpha: 0.9
-  _fanAlpha: 0.25
+  _fanAlpha: 0.1
 --- !u!114 &6402518837190264731
 MonoBehaviour:
   m_ObjectHideFlags: 0

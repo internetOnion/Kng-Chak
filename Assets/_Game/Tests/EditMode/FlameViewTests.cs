@@ -29,11 +29,10 @@ namespace KngChak.Tests
         [TearDown]
         public void TearDown()
         {
-            var fan = _go.GetComponentInChildren<MeshFilter>(true);
-            if (fan != null)
+            foreach (var mesh in _go.GetComponentsInChildren<MeshFilter>(true)) // the fan and the fire
             {
-                Object.DestroyImmediate(fan.GetComponent<MeshRenderer>().sharedMaterial);
-                Object.DestroyImmediate(fan.sharedMesh);
+                Object.DestroyImmediate(mesh.GetComponent<MeshRenderer>().sharedMaterial);
+                Object.DestroyImmediate(mesh.sharedMesh);
             }
             Object.DestroyImmediate(_go);
         }
@@ -88,8 +87,10 @@ namespace KngChak.Tests
         [TestCase(0f, false, true)]
         public void Jet_tip_ends_at_the_reach(float throttle, bool boosting, bool inOrbit = false)
         {
+            SetPrivate(_view, "_shader", null); // a phone that can't run it
             SetShip(throttle, boosting, inOrbit);
             _view.Refresh();
+            Assert.IsTrue(Jet.enabled);
 
             // the middle of the sprite's bottom edge, so a pivot that isn't centred fails too
             Bounds sprite = Jet.sprite.bounds;
@@ -100,33 +101,101 @@ namespace KngChak.Tests
         }
 
         [Test]
-        public void Boost_changes_the_colour()
+        public void The_shader_draws_the_fire_instead_of_the_jet_sprite()
         {
             SetShip(throttle: 1f, boosting: false);
             _view.Refresh();
-            Color normal = Jet.color;
 
-            SetShip(throttle: 1f, boosting: true);
-            _view.Refresh();
-
-            Assert.AreNotEqual(normal, Jet.color);
+            Assert.IsFalse(Jet.enabled);
+            Assert.AreEqual("Kng Chak/Cel Flame", Fire.sharedMaterial.shader.name);
+            Assert.IsFalse(ShaderUtil.ShaderHasError(Fire.sharedMaterial.shader));
         }
 
+        [TestCase(0.1f, false)]
+        [TestCase(1f, false)]
+        [TestCase(1f, true)]
+        [TestCase(0f, false, true)]
+        public void Fire_has_the_reach_and_cone_that_push(float throttle, bool boosting, bool inOrbit = false)
+        {
+            SetShip(throttle, boosting, inOrbit);
+            _view.Refresh();
+
+            Assert.That(Fire.transform.lossyScale.x, Is.EqualTo(_flame.Reach).Within(1e-3f));
+            Assert.That(Fire.sharedMaterial.GetFloat("_HalfCone") * 2f * Mathf.Rad2Deg, Is.EqualTo(_flame.ConeDeg).Within(0.01f));
+        }
+
+        [Test]
+        public void Each_state_has_its_own_colour()
+        {
+            SetShip(throttle: 1f, boosting: false);
+            Color soft = Middle(FlameView.Look.Soft);
+            SetShip(throttle: 1f, boosting: true);
+            Color boost = Middle(FlameView.Look.Boost);
+            SetPrivate(_ship, "_burstIsSlingshot", true);
+            Color slingshot = Middle(FlameView.Look.Slingshot);
+            SetShip(throttle: 0f, boosting: false);
+            SetPrivate(_ship, "_stunTimeLeft", 1f);
+            Color stunned = Middle(FlameView.Look.Stunned);
+            SetPrivate(_view, "_clankLeft", 0.1f);
+            Color clank = Middle(FlameView.Look.Clank);
+
+            CollectionAssert.AllItemsAreUnique(new[] { soft, boost, slingshot, stunned, clank });
+        }
+
+        [Test]
+        public void A_stunned_ship_sputters_without_showing_a_push_area()
+        {
+            SetShip(throttle: 0f, boosting: false);
+            SetPrivate(_ship, "_stunTimeLeft", 1f);
+            _view.Refresh();
+
+            Assert.IsTrue(Fire.gameObject.activeInHierarchy);
+            Assert.IsFalse(Fan.gameObject.activeInHierarchy);
+        }
+
+        [Test]
+        public void Tip_lags_behind_a_turn_and_swings_back()
+        {
+            SetShip(throttle: 1f, boosting: false);
+            _view.Refresh();
+            for (int i = 0; i < 60; i++) _view.TickBend(0.02f); // settle
+            for (int i = 0; i < 5; i++)
+            {
+                _go.transform.Rotate(0f, 0f, 4f); // turning left
+                _view.Refresh();
+                _view.TickBend(0.02f);
+            }
+            _view.Refresh();
+            Assert.Less(Fire.sharedMaterial.GetFloat("_Bend"), -0.05f);
+
+            for (int i = 0; i < 60; i++) _view.TickBend(0.02f);
+            _view.Refresh();
+            Assert.That(Fire.sharedMaterial.GetFloat("_Bend"), Is.EqualTo(0f).Within(1e-3f));
+        }
+
+        private Color Middle(FlameView.Look look)
+        {
+            _view.Refresh();
+            Assert.AreEqual(look, _view.Current);
+            return Fire.sharedMaterial.GetColor("_Middle");
+        }
+
+        private MeshRenderer Fire => _go.transform.Find("Flame/Fire").GetComponent<MeshRenderer>();
         private SpriteRenderer Jet => _go.transform.Find("Flame/Jet").GetComponent<SpriteRenderer>();
         private MeshFilter Fan => _go.transform.Find("Flame/PushArea").GetComponent<MeshFilter>();
 
         private void SetShip(float throttle, bool boosting, bool inOrbit = false)
         {
-            SetPrivate("_throttle", throttle);
-            SetPrivate("<IsBoosting>k__BackingField", boosting);
-            SetPrivate("<IsInOrbit>k__BackingField", inOrbit);
+            SetPrivate(_ship, "_throttle", throttle);
+            SetPrivate(_ship, "<IsBoosting>k__BackingField", boosting);
+            SetPrivate(_ship, "<IsInOrbit>k__BackingField", inOrbit);
         }
 
-        private void SetPrivate(string name, object value)
+        private static void SetPrivate(object target, string name, object value)
         {
-            var field = typeof(ShipController).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic);
-            Assert.IsNotNull(field, $"no field {name} on ShipController");
-            field.SetValue(_ship, value);
+            var field = target.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(field, $"no field {name} on {target.GetType().Name}");
+            field.SetValue(target, value);
         }
     }
 }

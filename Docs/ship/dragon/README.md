@@ -32,3 +32,14 @@ Both read materials or the flame from `Docs/ship/source/build_ship.py`.
 - **Flame start:** the push cone starts at the ship's centre, but the flame starts at the tail, about 1.1 units behind it. `FlameView`'s `Jet Start` (0.6) needs to move back to match.
 - **Export:** bake the procedural materials to textures, and test how the 3D model sorts and shades in the 2D renderer.
 - **Flame:** the four drawings here are the target look. In game the flame is a shader (#81).
+
+## The flame in Unity (#81)
+
+![In Sandbox_Onion: low and full throttle, bending in a turn, boost, slingshot, orbit flare, stunned, magenta skin](preview_flame_unity.png)
+
+- **`CelFlame.shader`** draws the three bands and the moving tongues. It copies the look of the drawings here, but uses no texture.
+- **`FlameView`** on `Ship.prefab` sets its reach and cone from `FlamePush`, so the fire follows the push area in cruise, boost and the orbit flare. The faint fan under it shows the exact area.
+- **Where it starts:** `Jet Start` on `FlameView`. It fits the current ship in the prefab, and the dragon in `Sandbox_Onion`, which sets its own value (1.7, just inside the tail tip at 2.1).
+- **Bend:** the tip lags up to 12 degrees behind a turn. Only the drawing bends; the push area stays straight.
+- **Colours:** orange when soft, white-gold in a boost, blue in a slingshot, a white flash on a clang, then a short grey sputter while stunned. They're all on `FlameView` in the Inspector. The MAGENTA FLAME skin replaces the orange.
+- **Fallback:** a phone that can't run the shader gets the old jet sprite in the same colours.
