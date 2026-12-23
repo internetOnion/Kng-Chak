@@ -79,6 +79,10 @@ MonoBehaviour:
     <Clip>k__BackingField: {fileID: 8300000, guid: d9f320638d115fd18b2303dc77589750, type: 3}
     <Volume>k__BackingField: 0.6
     <PitchJitter>k__BackingField: 0.03
+  - <Id>k__BackingField: 16
+    <Clip>k__BackingField: {fileID: 8300000, guid: 4d689785f3ed502b8d49e66d1fcac245, type: 3}
+    <Volume>k__BackingField: 1
+    <PitchJitter>k__BackingField: 0
   <EngineLoop>k__BackingField: {fileID: 8300000, guid: 0e71ee75c07353f9bc1fc690d4ce28fd, type: 3}
   <EngineVolume>k__BackingField: 0.35
   <FlameLoop>k__BackingField: {fileID: 8300000, guid: 3a7131ac831f51a0a17fc143c693b405, type: 3}

@@ -21,6 +21,7 @@ namespace KngChak.Audio
         public const float MinGap = 0.05f;   // seconds; the same sound inside this gap is dropped, so a cluster isn't one loud bang
         public const int LowHp = 25;         // the alarm plays when the planet drops to this
         private const int Voices = 10;       // one-off sounds that can overlap
+        private const float VictoryDelay = 1.2f; // seconds; lets the Inferno's explosion be heard first
         private const float LoopFade = 6f;   // how fast the loops follow the throttle, per second
 
         private SoundBank _bank;
@@ -120,8 +121,8 @@ namespace KngChak.Audio
             if (pressed != null && pressed.TryGetComponent(out Button button) && button.IsInteractable()) Play(SoundId.Click);
         }
 
-        /// <summary>Plays a sound, unless the same one started less than <see cref="MinGap"/> ago.</summary>
-        public void Play(SoundId id)
+        /// <summary>Plays a sound after <paramref name="delay"/> seconds, unless the same one started less than <see cref="MinGap"/> ago.</summary>
+        public void Play(SoundId id, float delay = 0f)
         {
             SoundBank.Sound sound = _bank.Find(id);
             if (sound == null || sound.Clip == null) return;
@@ -134,7 +135,7 @@ namespace KngChak.Audio
             voice.clip = sound.Clip;
             voice.volume = sound.Volume;
             voice.pitch = 1f + Random.Range(-sound.PitchJitter, sound.PitchJitter);
-            voice.Play();
+            voice.PlayDelayed(delay);
         }
 
         /// <summary>The sound a broken rock makes.</summary>
@@ -155,7 +156,12 @@ namespace KngChak.Audio
         private void HandleRockClanged() => Play(SoundId.Clang);
         private void HandlePlanetHit(int damage) => Play(SoundId.PlanetHit);
         private void HandleWaveStarted(int wave) => Play(SoundId.WaveStart);
-        private void HandleInfernoBeaten() => Play(SoundId.Victory);
+        private void HandleInfernoBeaten()
+        {
+            Play(SoundId.InfernoExplode);
+            Play(SoundId.Victory, VictoryDelay);
+        }
+
         private void HandleGameOver() => Play(SoundId.GameOver);
 
         private void HandlePlanetHP(int hp)

@@ -18,6 +18,7 @@ namespace KngChak.Audio
         WaveClear = 12,
         Victory = 13,
         GameOver = 14,
-        Click = 15
+        Click = 15,
+        InfernoExplode = 16
     }
 }

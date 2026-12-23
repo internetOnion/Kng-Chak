@@ -141,8 +141,62 @@ def flame_loop():
     return noise(2.0, 250, 1500) * (1 + 0.3 * np.sin(2 * np.pi * 4 * x) + 0.15 * np.sin(2 * np.pi * 11 * x)) + 0.4 * noise(2.0, 60, 200)
 
 
+def swell(sec, peak, power=2.0):
+    """Volume curve that rises to a peak, then falls to 0."""
+    x = t(sec)
+    return np.where(x < peak, (x / peak) ** 1.5, np.clip(1 - (x - peak) / (sec - peak), 0, 1) ** power)
+
+
+def snap(sec=0.03, lo=1500, hi=10000):
+    """A very short, hard crack."""
+    return noise(sec, lo, hi) * env(sec, 0.0004, 4)
+
+
+def roar(sec, lo, hi, rate=40):
+    """Fire: rough noise that flutters."""
+    x = t(sec)
+    return np.tanh(2.4 * noise(sec, lo, hi) * (1 - 0.45 * np.abs(np.sin(np.pi * rate * x + 2 * np.sin(2 * np.pi * 7 * x)))))
+
+
+def flyby(sec, f0, f1, lo=250, steps=6):
+    """Noise that gets darker as it goes, like something fast flying away."""
+    x = np.linspace(0, steps - 1, int(sec * SR))
+    return sum(np.clip(1 - np.abs(x - i), 0, 1) * noise(sec, lo, f0 * (f1 / f0) ** (i / (steps - 1))) for i in range(steps))
+
+
+def crackle(sec, count):
+    """Embers popping."""
+    return mix(*[(rng.random() ** 1.4 * sec, noise(0.02, 900, 6000) * env(0.02, 0.0006) * rng.uniform(0.2, 0.8)) for _ in range(count)])
+
+
+def drive(a, amount=2.4, low=0.35):
+    """Turns deep bass down and adds overtones, so a phone speaker can play the hit too."""
+    f = np.fft.rfftfreq(len(a), 1 / SR)
+    a = np.fft.irfft(np.fft.rfft(a) * (low + (1 - low) / (1 + (170 / np.maximum(f, 1)) ** 4)), len(a))
+    return np.tanh(amount * a / np.abs(a).max())
+
+
+def overtones(a, amount):
+    """Adds higher tones made from the bass, so a phone speaker that can't play the bass still gives a feel of it."""
+    low = lowpass(a, 220)
+    low = low / np.abs(low).max()
+    f = np.fft.rfftfreq(len(a), 1 / SR)
+    high = np.fft.irfft(np.fft.rfft(np.tanh(4 * low) - np.tanh(1.2 * low)) / (1 + (200 / np.maximum(f, 1)) ** 4), len(a))
+    return a / np.abs(a).max() + amount * high / np.abs(high).max()
+
+
+def ring_out(freq, sec, fall=3.0, drop=0.2):
+    """A deep note that sinks a little and fades slowly, like the air after a big hit."""
+    x = t(sec)
+    return np.sin(2 * np.pi * np.cumsum(freq * np.exp(-drop * x)) / SR) * np.exp(-fall * x) * np.clip((sec - x) / (0.2 * sec), 0, 1)
+
+
 def boost():
-    return 0.8 * noise(0.5, 300, 3500) * env(0.5, 0.02, 2) + 0.7 * np.sin(sweep(0.5, 90, 420, 0.5)) * env(0.5, 0.01, 2)
+    """The dash: one long, smooth swoosh that rises, falls and fades."""
+    sec = 0.85
+    tone_ = np.sin(sweep(sec, 330, 62, 0.5) + 0.5 * np.sin(sweep(sec, 165, 50, 0.5)))
+    swoosh = (1.3 * tone_ + 0.6 * flyby(sec, 5000, 500, 250) + 0.4 * roar(sec, 70, 600, 26)) * swell(sec, 0.2, 1.2)
+    return fade(reverb(overtones(drive(swoosh, 1.4, 0.9), 0.45), 0.6, 0.16, 250, 4500)[:SR], 0.15)
 
 
 def slingshot():
@@ -154,7 +208,11 @@ def rock_primed():
 
 
 def rock_break():
-    return mix((0, noise(0.32, 120, 2600) * env(0.32, 0.001, 4)), (0, np.sin(sweep(0.25, 170, 55)) * env(0.25, 0.002, 2)), (0.03, rubble(0.35, 16)))
+    """A bass hit: a crack, a drop, then the boom fades away."""
+    hit = mix((0, 0.8 * snap(0.03, 1200, 9000)), (0, 1.2 * np.sin(sweep(0.16, 330, 62, 0.4)) * env(0.16, 0.0008, 1.4)),
+              (0.09, 1.2 * np.sin(sweep(0.45, 230, 78, 0.6)) * env(0.45, 0.03, 1.0)), (0.12, 1.0 * ring_out(80, 1.6, 2.2)),
+              (0.02, 0.4 * noise(1.3, 60, 520) * env(1.3, 0.01, 3)), (0.02, 0.35 * rubble(0.5, 18)))
+    return fade(reverb(overtones(drive(hit, 3.6, 0.6), 0.6), 0.9, 0.14, 100, 2800)[:int(1.75 * SR)], 0.3)
 
 
 def rock_split():
@@ -173,7 +231,22 @@ def perfect():
 
 
 def planet_hit():
-    return mix((0, np.sin(sweep(0.8, 110, 32)) * env(0.8, 0.003, 2)), (0, 0.8 * noise(0.6, 40, 700) * env(0.6, 0.002, 3)))
+    """A rock slams into the ground: a dull crunch, a heavy boom and falling dirt."""
+    hit = mix((0, 0.7 * snap(0.05, 500, 4500)), (0, 1.4 * np.sin(sweep(0.9, 150, 38, 0.45)) * env(0.9, 0.001, 1.1)), (0, 0.7 * roar(0.9, 60, 1000, 23) * env(0.9, 0.003, 1.8)),
+              (0.15, 1.1 * ring_out(52, 1.6, 1.8)), (0.1, 0.55 * rubble(1.0, 44)), (0.05, 0.45 * noise(1.4, 90, 900) * env(1.4, 0.03, 3)))
+    return fade(reverb(overtones(drive(hit, 2.8, 0.7), 0.7), 0.9, 0.16, 80, 2600)[:int(1.8 * SR)], 0.3)
+
+
+def inferno_explode():
+    """The Inferno blows up: a short breath in, a huge blast, two smaller ones, then the fire dies down."""
+    def blast(f, sec):
+        return mix((0, 0.9 * snap(0.06, 700, 9000)), (0, 1.3 * np.sin(sweep(sec, f, 30, 0.35)) * env(sec, 0.001, 1.6)), (0, 1.1 * roar(sec, 70, 2200, 19) * env(sec, 0.002, 2)))
+    gather = 0.3
+    breath = flyby(gather, 700, 6000, 200) * np.linspace(0, 1, int(gather * SR)) ** 2
+    parts = mix((0, 0.5 * breath), (gather, 1.3 * blast(200, 1.6)), (gather + 0.42, 0.6 * blast(150, 0.9)), (gather + 0.85, 0.45 * blast(120, 0.8)),
+                (gather, 1.2 * ring_out(46, 4.6, 0.75)), (gather, 0.8 * roar(4.6, 60, 800, 13) * env(4.6, 0.02, 1.9)),
+                (gather + 0.1, 0.5 * rubble(2.6, 90)), (gather + 0.2, 0.4 * crackle(3.0, 80)))
+    return fade(reverb(drive(parts, 2.8, 0.75), 2.2, 0.28, 80, 3000)[:int(5.2 * SR)], 0.8)
 
 
 def low_hp():
@@ -207,7 +280,7 @@ SOUNDS = {
     "kc_sfx_boost": (boost, 0.8), "kc_sfx_slingshot": (slingshot, 0.85),
     "kc_sfx_rock_primed": (rock_primed, 0.5), "kc_sfx_rock_break": (rock_break, 0.85), "kc_sfx_rock_split": (rock_split, 0.85),
     "kc_sfx_clang": (clang, 0.8), "kc_sfx_perfect": (perfect, 0.9),
-    "kc_sfx_planet_hit": (planet_hit, 0.95), "kc_sfx_low_hp": (low_hp, 0.6),
+    "kc_sfx_planet_hit": (planet_hit, 0.95), "kc_sfx_inferno_explode": (inferno_explode, 0.95), "kc_sfx_low_hp": (low_hp, 0.6),
     "kc_sfx_combo_up": (lambda: tune([79, 84], 0.05, 0.25), 0.5), "kc_sfx_combo_lost": (lambda: tune([67, 62], 0.09, 0.35), 0.5),
     "kc_sfx_wave_start": (lambda: tune([60, 67, 72], 0.12, 0.6), 0.7), "kc_sfx_wave_clear": (lambda: tune([67, 72, 76, 79], 0.1, 0.7), 0.7),
     "kc_sfx_victory": (victory, 0.85), "kc_sfx_game_over": (game_over, 0.85), "kc_sfx_click": (click, 0.5),
@@ -215,8 +288,10 @@ SOUNDS = {
 
 
 def main():
+    global rng
     os.makedirs(OUT, exist_ok=True)
     for name, (make, peak) in SOUNDS.items():
+        rng = np.random.default_rng(sum(name.encode()))  # its own seed, so changing one sound leaves the others alone
         a = make()
         a = a / np.abs(a).max() * peak
         with wave.open(os.path.join(OUT, name + ".wav"), "wb") as f:
