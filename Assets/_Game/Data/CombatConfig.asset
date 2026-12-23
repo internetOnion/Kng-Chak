@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95bcdca39e3f54cf597f5abb781c0fff, type: 3}
   m_Name: CombatConfig
   m_EditorClassIdentifier: KngChak.Runtime::KngChak.Data.CombatConfig
-  <RamScore>k__BackingField: 1
+  <RamScoreFactor>k__BackingField: 1
   <HitBlinkTime>k__BackingField: 0.8
   <SpearWindow>k__BackingField: 0.6
   <RockBumpSpeed>k__BackingField: 12
@@ -21,13 +21,16 @@ MonoBehaviour:
   <AimAssistRange>k__BackingField: 10
   <AimAssistTurnRate>k__BackingField: 120
   <AimAssistMaxBendDeg>k__BackingField: 20
-  <PushBreakScore>k__BackingField: 3
-  <DiveBreakScore>k__BackingField: 3
-  <PerfectScore>k__BackingField: 6
+  <PushBreakScoreFactor>k__BackingField: 2
+  <DiveBreakScoreFactor>k__BackingField: 2
+  <PerfectScoreFactor>k__BackingField: 3
   <PushBreakHeal>k__BackingField: 3
   <DiveBreakHeal>k__BackingField: 2
-  <PerfectHeal>k__BackingField: 6
+  <PerfectHeal>k__BackingField: 4
   <ComboWindow>k__BackingField: 6
+  <ComboStepBreaks>k__BackingField: 5
+  <ComboStepBonus>k__BackingField: 0.5
+  <ComboMaxMultiplier>k__BackingField: 3
   <ClangStunTime>k__BackingField: 0.6
   <FlameReachMin>k__BackingField: 5
   <FlameReachMax>k__BackingField: 10

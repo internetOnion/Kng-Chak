@@ -99,7 +99,11 @@ namespace KngChak.Tests
         {
             var type = AssetDatabase.LoadAssetAtPath<RockTypeDefinition>(RocksPath + typeName + ".asset");
             var wave = Make(ScriptableObject.CreateInstance<WaveDefinition>());
-            Set(wave, "<TotalRocks>k__BackingField", p => p.intValue = 1);
+            Set(wave, "<Sections>k__BackingField", p =>
+            {
+                p.arraySize = 1;
+                p.GetArrayElementAtIndex(0).FindPropertyRelative("<Rocks>k__BackingField").intValue = 1;
+            });
             Set(wave, "<RockMix>k__BackingField", p =>
             {
                 p.arraySize = 1;

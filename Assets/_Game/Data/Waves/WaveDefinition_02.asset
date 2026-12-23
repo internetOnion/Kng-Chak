@@ -14,11 +14,45 @@ MonoBehaviour:
   m_EditorClassIdentifier: KngChak.Runtime::KngChak.Data.WaveDefinition
   <WaveNumber>k__BackingField: 2
   <Hint>k__BackingField: 'NEW: COMETS. HEAT THEM FIRST'
-  <TotalRocks>k__BackingField: 34
+  <Openers>k__BackingField:
+  - {fileID: 11400000, guid: 635aee839aab74a27847d2b17cea6390, type: 2}
   <RockMix>k__BackingField:
   - <Type>k__BackingField: {fileID: 11400000, guid: 503e8600f9eaa473193b4113d544f112, type: 2}
     <Weight>k__BackingField: 3
   - <Type>k__BackingField: {fileID: 11400000, guid: 635aee839aab74a27847d2b17cea6390, type: 2}
     <Weight>k__BackingField: 1
-  <SpawnInterval>k__BackingField: 3.2
-  <MaxInFlight>k__BackingField: 7
+  <Sections>k__BackingField:
+  - <Name>k__BackingField: Build-up
+    <Rocks>k__BackingField: 12
+    <SpawnInterval>k__BackingField: 4
+    <KeepsGaps>k__BackingField: 0
+    <Sides>k__BackingField: 0
+    <RockMix>k__BackingField: []
+  - <Name>k__BackingField: Burst
+    <Rocks>k__BackingField: 7
+    <SpawnInterval>k__BackingField: 1.9
+    <KeepsGaps>k__BackingField: 0
+    <Sides>k__BackingField: 1
+    <RockMix>k__BackingField:
+    - <Type>k__BackingField: {fileID: 11400000, guid: 503e8600f9eaa473193b4113d544f112, type: 2}
+      <Weight>k__BackingField: 1
+    - <Type>k__BackingField: {fileID: 11400000, guid: 635aee839aab74a27847d2b17cea6390, type: 2}
+      <Weight>k__BackingField: 1
+  - <Name>k__BackingField: Lull
+    <Rocks>k__BackingField: 4
+    <SpawnInterval>k__BackingField: 5
+    <KeepsGaps>k__BackingField: 1
+    <Sides>k__BackingField: 0
+    <RockMix>k__BackingField:
+    - <Type>k__BackingField: {fileID: 11400000, guid: 503e8600f9eaa473193b4113d544f112, type: 2}
+      <Weight>k__BackingField: 1
+  - <Name>k__BackingField: Finale
+    <Rocks>k__BackingField: 11
+    <SpawnInterval>k__BackingField: 1.7
+    <KeepsGaps>k__BackingField: 0
+    <Sides>k__BackingField: 2
+    <RockMix>k__BackingField: []
+  <MaxInFlight>k__BackingField: 13
+  <EmptyInterval>k__BackingField: 1
+  <SideWidthDeg>k__BackingField: 70
+  <ClearHeal>k__BackingField: 10

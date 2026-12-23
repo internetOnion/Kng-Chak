@@ -65,6 +65,27 @@ namespace KngChak.Tests
         }
 
         [Test]
+        public void The_heal_for_clearing_a_wave_is_not_credited_to_the_last_break()
+        {
+            _callouts.PlanetHPChanged(80);
+            _callouts.RockBroken(BreakKind.Ram, null, Vector2.zero);
+            _callouts.WaveCleared(1);
+            _callouts.PlanetHPChanged(90);
+
+            CollectionAssert.AreEqual(new[] { "BREAK" }, _callouts.ActiveLabels());
+        }
+
+        [Test]
+        public void Spearing_a_cold_rock_says_to_heat_it()
+        {
+            _callouts.PlanetHPChanged(80);
+            _callouts.RockTooCold(Vector2.zero);
+            _callouts.PlanetHPChanged(84);
+
+            CollectionAssert.AreEqual(new[] { "HEAT IT FIRST" }, _callouts.ActiveLabels());
+        }
+
+        [Test]
         public void Damage_never_shows_as_a_heal()
         {
             _callouts.PlanetHPChanged(80);
@@ -99,10 +120,27 @@ namespace KngChak.Tests
             Assert.AreEqual("", _callouts.ComboLabel);
 
             _callouts.ComboChanged(3);
-            Assert.AreEqual("×3 COMBO", _callouts.ComboLabel);
+            Assert.AreEqual("3 COMBO", _callouts.ComboLabel);
 
             _callouts.ComboChanged(0);
             Assert.AreEqual("", _callouts.ComboLabel);
+        }
+
+        [Test]
+        public void Combo_counter_shows_the_score_multiplier_once_there_is_one()
+        {
+            _callouts.ComboChanged(5);
+            _callouts.ScoreMultiplierChanged(1.5f);
+            Assert.AreEqual("5 COMBO  ×1.5", _callouts.ComboLabel);
+
+            _callouts.ComboChanged(10);
+            _callouts.ScoreMultiplierChanged(2f);
+            Assert.AreEqual("10 COMBO  ×2", _callouts.ComboLabel);
+
+            _callouts.ComboChanged(0);
+            _callouts.ScoreMultiplierChanged(1f);
+            _callouts.ComboChanged(2);
+            Assert.AreEqual("2 COMBO", _callouts.ComboLabel);
         }
 
         [Test]

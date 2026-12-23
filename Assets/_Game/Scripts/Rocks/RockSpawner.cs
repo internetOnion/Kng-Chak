@@ -25,6 +25,7 @@ namespace KngChak.Rocks
         private int _waveNumber;
         private float _timer;
         private int _spawned;      // rocks spawned so far in this wave
+        private float _heading;    // degrees; where the first side of the section playing now is
         private bool _running;     // true from WaveStarted until WaveCleared or game over
         private PlanetHealth _planet;
         private readonly List<Rock> _rockInFlight = new List<Rock>();
@@ -103,20 +104,24 @@ namespace KngChak.Rocks
             if (!_running) return;
 
             RemoveGoneRocks();
+            if (_rockInFlight.Count == 0 && _spawned > 0) _timer = Mathf.Min(_timer, _wave.EmptyIntervalAfter(_spawned - 1));
             _timer -= Time.deltaTime;
 
             bool allSpawned = _spawned >= _wave.TotalRocks;
             if (!allSpawned && _timer <= 0f && _rockInFlight.Count < _wave.MaxInFlight)
 
             {
+                _timer = _wave.IntervalAfter(_spawned);
                 spawnRock();
-                _timer = _wave.SpawnInterval;
             }
 
             if (allSpawned && _rockInFlight.Count == 0)
             {
                 _running = false;
+                int heal = _wave.ClearHeal;
+                GameEvents.WaveHeal(heal);
                 GameEvents.WaveCleared(_waveNumber);
+                GameEvents.PlanetHealRequested(heal); // after WaveCleared, so it doesn't look like the last break's heal
             }
 
         }
@@ -163,12 +168,24 @@ namespace KngChak.Rocks
 
         private void spawnRock()
         {
-            float angle = Random.Range(0f, Mathf.PI * 2f);
+            float angle = NextAngle() * Mathf.Deg2Rad;
             Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
             Vector2 position = Center + direction * SpawnRadius;
 
-            AddRock(_wave.PickRockType(), position);
+            AddRock(_wave.TypeFor(_spawned), position);
             _spawned++;
+        }
+
+        // Degrees around the planet for the next rock. Each section picks a new heading, so its sides can't be learned.
+        private float NextAngle()
+        {
+            WaveSection section = _wave.SectionOf(_spawned, out int place);
+            if (place == 0) _heading = Random.Range(0f, 360f);
+            if (section.Sides == 0) return Random.Range(0f, 360f);
+
+            float side = _heading + 360f / section.Sides * (place % section.Sides);
+            float halfWidth = _wave.SideWidthDeg * 0.5f;
+            return side + Random.Range(-halfWidth, halfWidth);
         }
 
         private Rock AddRock(RockTypeDefinition type, Vector2 position)

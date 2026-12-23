@@ -15,6 +15,7 @@ namespace KngChak.UI
         public const float StartHold = 1.2f;
         public const float HintHold = 3f;     // longer, so there is time to read the hint
         public const float ClearHold = 0.6f;
+        public const float HealHold = 1.2f;   // longer, so there is time to read the heal
         public const float Punch = 1.25f;   // starting scale, settles to 1 by the end of the fade in
 
         private TMP_Text _text;
@@ -47,6 +48,8 @@ namespace KngChak.UI
 
         public static string StartText(int wave) => $"WAVE {wave}";
         public static string ClearText(int wave) => $"WAVE {wave} CLEAR";
+        public static string HealText(int amount) =>
+            $"<color=#{ColorUtility.ToHtmlStringRGB(BreakCallouts.HealColor)}>PLANET +{amount}%</color>";
 
         /// <summary>True from the moment a banner is shown until it has faded out.</summary>
         public bool IsShowing => _t != float.MaxValue;
@@ -75,10 +78,12 @@ namespace KngChak.UI
             else Show($"{StartText(wave)}\n<size=35%>{hint}</size>", HintHold, font, size);
         }
 
-        public void ShowClear(int wave, TMP_FontAsset font, float size)
+        /// <summary>Shows "WAVE n CLEAR", with the planet's heal for it in smaller text under it if there is one.</summary>
+        public void ShowClear(int wave, TMP_FontAsset font, float size, int heal = 0)
         {
             _showingClear = true;
-            Show(ClearText(wave), ClearHold, font, size);
+            if (heal > 0) Show($"{ClearText(wave)}\n<size=70%>{HealText(heal)}</size>", HealHold, font, size);
+            else Show(ClearText(wave), ClearHold, font, size);
         }
 
         public void Hide()

@@ -127,6 +127,79 @@ namespace KngChak.Tests
             Assert.AreEqual("start 1", _log.Last());
         }
 
+        [Test]
+        public void Real_waves_heal_the_planet_after_they_are_cleared()
+        {
+            var planet = Object.FindFirstObjectByType<PlanetHealth>();
+            Call(planet, "OnEnable");
+            int hpWhenCleared = -1;
+            System.Action<int> onCleared = _ => hpWhenCleared = planet.HP;
+            GameEvents.OnWaveCleared += onCleared;
+            try
+            {
+                _spawner.StartWave(LoadWave(1), 1);
+                planet.TakeDamage(30);
+                BeatWave();
+            }
+            finally
+            {
+                GameEvents.OnWaveCleared -= onCleared;
+                Call(planet, "OnDisable");
+            }
+
+            Assert.AreEqual(70, hpWhenCleared);
+            Assert.AreEqual(70 + LoadWave(1).ClearHeal, planet.HP);
+        }
+
+        [Test]
+        public void Next_rock_comes_early_once_no_rock_is_left()
+        {
+            WaveDefinition wave = LoadWave(1);
+            _spawner.StartWave(wave, 1);
+            Call(_spawner, "Update");
+            Call(_spawner, "Update"); // one rock in flight: the full gap
+            Assert.Greater(Timer, wave.EmptyInterval);
+
+            _spawner.ActiveRocks[0].Break(BreakKind.Ram);
+            Call(_spawner, "Update");
+            Assert.LessOrEqual(Timer, wave.EmptyInterval);
+        }
+
+        [Test]
+        public void Burst_comes_from_one_side_and_the_finale_from_two_opposite_ones()
+        {
+            WaveDefinition wave = LoadWave(1);
+            var angles = new List<float>();
+            _spawner.StartWave(wave, 1);
+            for (int i = 0; i < wave.TotalRocks; i++)
+            {
+                Step();
+                Rock rock = _spawner.ActiveRocks.Single();
+                angles.Add(Vector2.SignedAngle(Vector2.right, rock.transform.position));
+                rock.Break(BreakKind.Ram);
+            }
+
+            int burst = wave.Sections[0].Rocks;
+            for (int i = 1; i < wave.Sections[1].Rocks; i++)
+                Assert.LessOrEqual(Gap(angles[burst], angles[burst + i]), wave.SideWidthDeg + 0.1f);
+
+            int finale = wave.TotalRocks - wave.Sections.Last().Rocks;
+            for (int i = finale + 1; i < wave.TotalRocks; i++)
+            {
+                bool sameSide = (i - finale) % 2 == 0;
+                float fromSide = Gap(angles[finale] + (sameSide ? 0f : 180f), angles[i]);
+                Assert.LessOrEqual(fromSide, wave.SideWidthDeg + 0.1f, $"finale rock {i - finale}");
+            }
+        }
+
+        private static float Gap(float a, float b) => Mathf.Abs(Mathf.DeltaAngle(a, b));
+
+        private float Timer => (float)typeof(RockSpawner)
+            .GetField("_timer", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(_spawner);
+
+        private static WaveDefinition LoadWave(int wave) =>
+            AssetDatabase.LoadAssetAtPath<WaveDefinition>($"Assets/_Game/Data/Waves/WaveDefinition_0{wave}.asset");
+
         // Breaks every rock as it spawns, until the wave playing now is cleared
         private void BeatWave()
         {

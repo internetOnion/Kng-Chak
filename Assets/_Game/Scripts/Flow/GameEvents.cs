@@ -38,6 +38,15 @@ namespace KngChak.Flow
         public static void ComboChanged(int count) => OnComboChanged?.Invoke(count);
 
         /// <summary>
+        /// Fired when the combo chain gets long enough to raise the score multiplier, and when the chain resets.
+        /// Parameter: the multiplier now, 1 for no bonus.
+        /// Producers: ComboChain
+        /// Consumers: BreakCallouts (combo counter)
+        /// </summary>
+        public static event Action<float> OnScoreMultiplierChanged;
+        public static void ScoreMultiplierChanged(float multiplier) => OnScoreMultiplierChanged?.Invoke(multiplier);
+
+        /// <summary>
         /// Fired when a rock reaches the planet and is removed (not broken by the player).
         /// A wave is cleared once every rock is either broken or landed.
         /// Producers: Rock
@@ -53,6 +62,15 @@ namespace KngChak.Flow
         /// </summary>
         public static event Action OnRockClanged;
         public static void RockClanged() => OnRockClanged?.Invoke();
+
+        /// <summary>
+        /// Fired when the spear hits a rock that has to be heated (primed) before it can break.
+        /// Parameter: where the rock is (world position).
+        /// Producers: ShipRam
+        /// Consumers: BreakCallouts
+        /// </summary>
+        public static event Action<Vector2> OnRockTooCold;
+        public static void RockTooCold(Vector2 position) => OnRockTooCold?.Invoke(position);
 
         /// <summary>
         /// Fired when the player earns score.
@@ -89,6 +107,15 @@ namespace KngChak.Flow
         /// </summary>
         public static event Action<string> OnWaveHint;
         public static void WaveHint(string hint) => OnWaveHint?.Invoke(hint);
+
+        /// <summary>
+        /// Fired just before WaveCleared.
+        /// Parameter: how much the planet heals for clearing the wave, in HP percent. 0 when it doesn't.
+        /// Producers: RockSpawner (it asks for the heal itself through PlanetHealRequested, after WaveCleared)
+        /// Consumers: HUD (wave banner)
+        /// </summary>
+        public static event Action<int> OnWaveHeal;
+        public static void WaveHeal(int amount) => OnWaveHeal?.Invoke(amount);
 
         /// <summary>
         /// Fired when every rock in the wave has spawned and none is left in flight.

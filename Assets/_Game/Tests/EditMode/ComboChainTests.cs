@@ -94,6 +94,51 @@ namespace KngChak.Tests
         }
 
         [Test]
+        public void Chain_waits_between_waves_until_the_next_combo_break()
+        {
+            Break(BreakKind.PushBreak);
+            GameEvents.WaveCleared(1);
+            _chain.Tick(_window * 5f);
+            Assert.AreEqual(1, _chain.Count);
+
+            Break(BreakKind.PushBreak); // the countdown runs again from here
+            Assert.AreEqual(2, _chain.Count);
+            _chain.Tick(_window * 1.1f);
+
+            Assert.AreEqual(0, _chain.Count);
+        }
+
+        [Test]
+        public void Planet_hit_between_waves_still_resets_the_chain()
+        {
+            Break(BreakKind.PushBreak);
+            GameEvents.WaveCleared(1);
+
+            GameEvents.PlanetHit(8);
+
+            Assert.AreEqual(0, _chain.Count);
+        }
+
+        [Test]
+        public void Multiplier_is_raised_only_when_it_changes()
+        {
+            var multipliers = new List<float>();
+            System.Action<float> onMultiplier = multipliers.Add;
+            GameEvents.OnScoreMultiplierChanged += onMultiplier;
+            try
+            {
+                for (int i = 0; i < 11; i++) Break(BreakKind.PushBreak);
+                Break(BreakKind.Ram);
+            }
+            finally
+            {
+                GameEvents.OnScoreMultiplierChanged -= onMultiplier;
+            }
+
+            CollectionAssert.AreEqual(new[] { 1.5f, 2f, 1f }, multipliers);
+        }
+
+        [Test]
         public void No_event_when_there_is_no_chain_to_reset()
         {
             Break(BreakKind.Ram);

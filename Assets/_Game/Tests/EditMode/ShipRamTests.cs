@@ -15,6 +15,7 @@ namespace KngChak.Tests
     {
         private const float BlinkTime = 0.8f;
         private const float MaxSpeed = 22f;
+        private const int RockScore = 100;
         private static readonly Vector2 Flying = new Vector2(3f, 22f); // the ship's speed before a hit
 
         private readonly List<Object> _made = new List<Object>();
@@ -31,7 +32,6 @@ namespace KngChak.Tests
             Settings.Clear();
 
             var combat = Make(ScriptableObject.CreateInstance<CombatConfig>());
-            SetField(combat, "<RamScore>k__BackingField", 1);
             SetField(combat, "<HitBlinkTime>k__BackingField", BlinkTime);
             SetField(combat, "<SpearWindow>k__BackingField", 0.6f);
             SetField(combat, "<RockBumpSpeed>k__BackingField", 12f);
@@ -191,7 +191,7 @@ namespace KngChak.Tests
         }
 
         [Test]
-        public void Front_break_raises_RockBroken_and_scores_one()
+        public void Front_break_raises_RockBroken_and_scores_the_rock()
         {
             StartBoost();
             var rock = MakeRock(new Vector2(0.5f, 1f));
@@ -212,7 +212,7 @@ namespace KngChak.Tests
             }
 
             Assert.AreEqual(1, broken);
-            CollectionAssert.AreEqual(new[] { 1 }, scores);
+            CollectionAssert.AreEqual(new[] { RockScore }, scores);
         }
 
         [Test]
@@ -273,6 +273,29 @@ namespace KngChak.Tests
             Assert.AreEqual(0, clangs);
             Assert.IsFalse(_ship.IsStunned);
             AssertFliesOnBlinking();
+        }
+
+        [TestCase(true, false, 1)]  // spear on a cold rock: say what to do
+        [TestCase(true, true, 0)]   // heated: it just breaks
+        [TestCase(false, false, 0)] // soft nose: the player wasn't trying to break it
+        public void Only_spearing_a_cold_rock_asks_for_heat(bool spear, bool primed, int expected)
+        {
+            if (spear) StartBoost();
+            var rock = MakeRock(new Vector2(0f, 1f), needsPrime: true);
+            if (primed) rock.Prime();
+            int asked = 0;
+            System.Action<Vector2> onTooCold = _ => asked++;
+            GameEvents.OnRockTooCold += onTooCold;
+            try
+            {
+                _ram.Ram(rock);
+            }
+            finally
+            {
+                GameEvents.OnRockTooCold -= onTooCold;
+            }
+
+            Assert.AreEqual(expected, asked);
         }
 
         [Test]
@@ -368,10 +391,10 @@ namespace KngChak.Tests
             CollectionAssert.AreEqual(new[] { (expected, rock.RockType, new Vector2(0.5f, 1f)) }, events);
         }
 
-        [TestCase(false, false, 1, new int[0])]
-        [TestCase(true, false, 3, new[] { 3 })]
-        [TestCase(false, true, 3, new[] { 2 })]
-        [TestCase(true, true, 6, new[] { 6 })]
+        [TestCase(false, false, 100, new int[0])]
+        [TestCase(true, false, 200, new[] { 3 })]
+        [TestCase(false, true, 200, new[] { 2 })]
+        [TestCase(true, true, 300, new[] { 4 })]
         public void Break_scores_and_heals_by_kind(bool primed, bool diving, int score, int[] heals)
         {
             StartBoost(diving);
@@ -427,15 +450,57 @@ namespace KngChak.Tests
             CollectionAssert.AreEqual(new[] { expected }, kinds);
         }
 
-        [TestCase(BreakKind.Ram, 1, 0)]
-        [TestCase(BreakKind.PushBreak, 3, 3)]
-        [TestCase(BreakKind.DiveBreak, 3, 2)]
-        [TestCase(BreakKind.Perfect, 6, 6)]
+        [Test]
+        public void The_break_that_reaches_a_combo_step_already_scores_with_it()
+        {
+            var chain = _ship.gameObject.AddComponent<ComboChain>();
+            SetField(chain, "_config", Make(ScriptableObject.CreateInstance<CombatConfig>()));
+            typeof(ComboChain).GetMethod("OnEnable", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(chain, null);
+            var scores = new List<int>();
+            System.Action<int> onScore = scores.Add;
+            GameEvents.OnScoreAdded += onScore;
+            try
+            {
+                StartBoost();
+                for (int i = 0; i < 5; i++)
+                {
+                    var rock = MakeRock(new Vector2(0f, 1f));
+                    rock.Prime();
+                    _ram.Ram(rock);
+                }
+                _ram.Ram(MakeRock(new Vector2(0f, 1f))); // a plain ram ends the chain, so it gets no bonus
+            }
+            finally
+            {
+                GameEvents.OnScoreAdded -= onScore;
+                typeof(ComboChain).GetMethod("OnDisable", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(chain, null);
+            }
+
+            CollectionAssert.AreEqual(new[] { 200, 200, 200, 200, 300, 100 }, scores);
+        }
+
+        [TestCase(0, 1f)]
+        [TestCase(4, 1f)]
+        [TestCase(5, 1.5f)]
+        [TestCase(10, 2f)]
+        [TestCase(20, 3f)]
+        [TestCase(99, 3f)] // capped
+        public void Combo_multiplier_goes_up_in_steps(int count, float multiplier)
+        {
+            var config = AssetDatabase.LoadAssetAtPath<CombatConfig>("Assets/_Game/Data/CombatConfig.asset");
+
+            Assert.AreEqual(multiplier, config.ComboMultiplier(count), 1e-5f);
+        }
+
+        [TestCase(BreakKind.Ram, 200, 0)]
+        [TestCase(BreakKind.PushBreak, 400, 3)]
+        [TestCase(BreakKind.DiveBreak, 400, 2)]
+        [TestCase(BreakKind.Perfect, 600, 4)]
         public void Config_gives_score_and_heal_per_kind(BreakKind kind, int score, int heal)
         {
             var config = Make(ScriptableObject.CreateInstance<CombatConfig>());
 
-            Assert.AreEqual(score, config.ScoreFor(kind));
+            Assert.AreEqual(score, config.ScoreFor(200, kind, 0));
             Assert.AreEqual(heal, config.HealFor(kind));
         }
 
@@ -611,6 +676,7 @@ namespace KngChak.Tests
             SetField(type, "<NeedsPrime>k__BackingField", needsPrime);
             SetField(type, "<Clangs>k__BackingField", clangs);
             SetField(type, "<PushMass>k__BackingField", 1f);
+            SetField(type, "<Score>k__BackingField", RockScore);
 
             var go = Make(new GameObject("Rock"));
             go.transform.position = position;
