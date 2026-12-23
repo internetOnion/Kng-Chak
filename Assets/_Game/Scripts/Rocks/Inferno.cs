@@ -79,6 +79,7 @@ namespace KngChak.Rocks
             GameEvents.OnInfernoStarted += Begin;
             GameEvents.OnRunStarted += Stop;
             GameEvents.OnGameOver += Stop;
+            GameEvents.OnReturnedToTitle += Stop;
         }
 
         private void OnDisable()
@@ -86,6 +87,7 @@ namespace KngChak.Rocks
             GameEvents.OnInfernoStarted -= Begin;
             GameEvents.OnRunStarted -= Stop;
             GameEvents.OnGameOver -= Stop;
+            GameEvents.OnReturnedToTitle -= Stop;
         }
 
         private void Update() => Tick(Time.deltaTime);
@@ -138,7 +140,7 @@ namespace KngChak.Rocks
             if (Distance <= ImpactDistance) HitPlanet();
         }
 
-        // Out of play, with nothing left behind. Called when a run starts or is lost, too.
+        // Out of play, with nothing left behind. Called when a run starts, is lost or is quit to the title, too.
         private void Stop()
         {
             Current = Phase.None;

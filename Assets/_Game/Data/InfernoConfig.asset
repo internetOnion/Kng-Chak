@@ -137,7 +137,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 635aee839aab74a27847d2b17cea6390, type: 2}
   - {fileID: 11400000, guid: 00c7ecea88edc4a66a3b54a6690d1962, type: 2}
   <Core>k__BackingField: {fileID: -2535693432782880758}
-  <CoreDistance>k__BackingField: 24
+  <CoreDistance>k__BackingField: 22
   <CoreMoveSeconds>k__BackingField: 2
   <CoreSafeSeconds>k__BackingField: 1
   <Bodies>k__BackingField:

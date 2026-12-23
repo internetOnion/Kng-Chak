@@ -228,6 +228,16 @@ namespace KngChak.Tests
         }
 
         [Test]
+        public void Quitting_to_the_title_puts_it_away()
+        {
+            GameEvents.ReturnedToTitle();
+
+            Assert.AreEqual(Inferno.Phase.None, _boss.Current);
+            Assert.IsEmpty(_boss.Plates);
+            Assert.IsTrue(_boss.GetComponentsInChildren<SpriteRenderer>().All(sprite => !sprite.enabled));
+        }
+
+        [Test]
         public void Every_part_has_its_own_sprite_and_cracks()
         {
             foreach (RockTypeDefinition type in new[] { _config.Plate, _config.Core })

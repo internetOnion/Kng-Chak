@@ -30,7 +30,7 @@ namespace KngChak.Data
 
         [Header("Core")]
         [field: SerializeField] public RockTypeDefinition Core { get; private set; }   // one sprite per PERFECT it takes
-        [field: SerializeField, Min(0f)] public float CoreDistance { get; private set; } = 24f; // from the planet's centre when the core opens; the orbit flare reaches about 24.6
+        [field: SerializeField, Min(0f)] public float CoreDistance { get; private set; } = 22f; // from the planet's centre when the core opens; the orbit flare reaches about 22.6
         [field: SerializeField, Min(0.1f)] public float CoreMoveSeconds { get; private set; } = 2f; // to get there
         [field: SerializeField, Min(0f)] public float CoreSafeSeconds { get; private set; } = 1f; // after a crack nothing touches the core for this long; longer than the spear window, so one dive can't crack it twice
 
