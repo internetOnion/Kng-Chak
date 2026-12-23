@@ -6,7 +6,7 @@ namespace KngChak.UI
 {
     /// <summary>
     /// The settings panel, opened from the title screen and the pause menu: music and SFX volume (− and + in 10% steps),
-    /// haptics on/off and aim assist on/off. Every change is saved straight away through Settings.
+    /// haptics on/off, aim assist on/off, and a button to the ship skins (SkinsPanel). Every change is saved straight away through Settings.
     /// Builds its own canvas from code, so the prefab only needs this component and the fonts.
     /// </summary>
     public class SettingsPanel : MonoBehaviour
@@ -18,7 +18,7 @@ namespace KngChak.UI
 
         private const float RowWidth = 900f;
         private const float RowHeight = 110f;
-        private const float RowGap = 24f;
+        private const float RowGap = 14f;
 
         /// <summary>The panel in the scene, for the title screen and pause menu to open. Null when there is none.</summary>
         public static SettingsPanel Instance { get; private set; }
@@ -29,6 +29,7 @@ namespace KngChak.UI
         private Text _sfx;
         private Text _haptics;
         private Text _aimAssist;
+        private SkinsPanel _skins;
 
         public bool IsOpen => _root != null && _root.activeSelf;
 
@@ -81,6 +82,7 @@ namespace KngChak.UI
         public void Close()
         {
             Build();
+            _skins.Close();
             _root.SetActive(false);
         }
 
@@ -90,6 +92,8 @@ namespace KngChak.UI
         public void SfxStep(int direction) { Settings.SfxVolume = Settings.Step(Settings.SfxVolume, direction); Refresh(); }
         public void ToggleHaptics() { Settings.Haptics = !Settings.Haptics; Refresh(); }
         public void ToggleAimAssist() { Settings.AimAssist = !Settings.AimAssist; Refresh(); }
+
+        public void OpenSkins() => _skins.Open();
 
         public static string Percent(float volume) => $"{Mathf.RoundToInt(volume * 100f)}%";
         public static string OnOff(bool on) => on ? "ON" : "OFF";
@@ -118,15 +122,19 @@ namespace KngChak.UI
             var heading = UiBuild.Text(root, "Heading", "SETTINGS", _displayFont, 96, UiBuild.Ice);
             UiBuild.Place(heading.rectTransform, new Vector2(0.5f, 1f), new Vector2(1200f, 130f)).anchoredPosition = new Vector2(0f, -85f);
 
-            float y = 210f;   // first row's offset from the centre, going down; centres the rows between the heading and Back
+            float y = 248f;   // first row's offset from the centre, going down; centres the rows between the heading and Back
             _music = StepperRow(root, "MUSIC", y, () => MusicStep(-1), () => MusicStep(1));
             _sfx = StepperRow(root, "SOUND EFFECTS", y -= RowHeight + RowGap, () => SfxStep(-1), () => SfxStep(1));
             _haptics = ToggleRow(root, "HAPTICS", y -= RowHeight + RowGap, ToggleHaptics);
             _aimAssist = ToggleRow(root, "AIM ASSIST", y -= RowHeight + RowGap, ToggleAimAssist);
+            ToggleRow(root, "SHIP SKINS", y -= RowHeight + RowGap, OpenSkins).text = "CHOOSE";
 
             var back = UiBuild.Button(root, "Back", "BACK", _uiFont, 52, Close);
             UiBuild.Place((RectTransform)back.transform, new Vector2(0.5f, 0f), new Vector2(420f, 110f)).anchoredPosition = new Vector2(0f, 85f);   // level with How to Play's buttons
             _root.SetActive(false);
+
+            _skins = gameObject.AddComponent<SkinsPanel>();
+            _skins.Build(_displayFont, _uiFont);
         }
 
         private RectTransform Row(RectTransform root, string label, float y)
@@ -158,7 +166,7 @@ namespace KngChak.UI
             return value;
         }
 
-        // label · [ ON ]
+        // label · [ ON ], or any other button
         private Text ToggleRow(RectTransform root, string label, float y, UnityEngine.Events.UnityAction toggle)
         {
             var row = Row(root, label, y);

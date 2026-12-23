@@ -14,6 +14,15 @@ The ship is a dragon whose tail burns into the flame. `kc_dragon_realistic.blend
 - **Dash** (from frame 49): the wings fold and the body does one full roll in 14 frames, about the length of a boost (0.45 s). It holds a slight curve, so it corkscrews. The flame turns white-gold.
 - The horns keep the same swept-back shape all the time.
 
+## Skins
+
+![Gold nose in Unity, and the skins screen](preview_skins.png)
+
+- **GOLD NOSE:** the same frames with a golden head, in `kc_ship_dragon_cruise_gold` and `kc_ship_dragon_dash_gold`. `make_gold_nose.py` paints them onto the normal sheets, so run it again if the frames change. `ShipArt` shows them.
+- **MAGENTA FLAME:** colours on `FlameView`, no extra art.
+- Players choose them in **Settings → Ship skins** (`SkinsPanel`). `Cosmetics` saves what is earned and worn.
+- **A new skin** needs a line in `Cosmetics.Catalogue` and its `HowToEarn` text, its look in `ShipArt` or `FlameView`, and its picture in `SkinsPanel.BuildCard`.
+
 ## Rebuild
 
 Made with Blender 5.3. No add-ons needed. Run them in this order from the project folder:

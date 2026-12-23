@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -38,20 +39,28 @@ namespace KngChak.Flow
 
     /// <summary>
     /// Ship skins earned through milestones, saved between sessions. Cosmetic only: never power.
-    /// Every part starts on "default". The skin art and showing it on the ship come with the ship art (#80).
+    /// Every part starts on "default". SkinsPanel puts skins on; ShipArt (nose) and FlameView (flame) show them.
     /// </summary>
     public static class Cosmetics
     {
         public const string Default = "default";
+        public const string MagentaFlame = "flame_magenta";
+        public const string GoldNose = "nose_gold";
 
         public static readonly Skin[] Catalogue =
         {
-            new Skin("flame_magenta", ShipPart.Flame, "MAGENTA FLAME", Milestone.FirstPerfect),
-            new Skin("nose_gold", ShipPart.Nose, "GOLD NOSE", Milestone.FlawlessClear),
+            new Skin(MagentaFlame, ShipPart.Flame, "MAGENTA FLAME", Milestone.FirstPerfect),
+            new Skin(GoldNose, ShipPart.Nose, "GOLD NOSE", Milestone.FlawlessClear),
         };
 
         /// <summary>Prefix for the saved keys. Tests change it so they never touch the player's save.</summary>
         public static string KeyPrefix = "kc.";
+
+        /// <summary>
+        /// Raised when a part changes skin.
+        /// Consumers: ShipArt, FlameView, SkinsPanel
+        /// </summary>
+        public static event Action Changed;
 
         private static string UnlockedKey => KeyPrefix + "skins";
         private static string EquippedKey(ShipPart part) => KeyPrefix + "skin." + part;
@@ -111,14 +120,28 @@ namespace KngChak.Flow
             }
             PlayerPrefs.SetString(EquippedKey(part), id);
             PlayerPrefs.Save();
+            Changed?.Invoke();
             return true;
         }
+
+        /// <summary>Puts an earned skin on, or back to the default when it's already worn.</summary>
+        public static void Toggle(Skin skin) => Equip(skin.Part, IsWorn(skin) ? Default : skin.Id);
+
+        public static bool IsWorn(Skin skin) => Equipped(skin.Part) == skin.Id;
+
+        /// <summary>What the player has to do to earn a milestone's skin.</summary>
+        public static string HowToEarn(Milestone milestone) => milestone switch
+        {
+            Milestone.FirstPerfect => "Break a rock with a PERFECT",
+            Milestone.FlawlessClear => "Save the planet without it getting hit",
+            _ => ""
+        };
 
         /// <summary>Forgets every skin. For tests and a future "reset progress" setting.</summary>
         public static void Clear()
         {
             PlayerPrefs.DeleteKey(UnlockedKey);
-            foreach (ShipPart part in System.Enum.GetValues(typeof(ShipPart))) PlayerPrefs.DeleteKey(EquippedKey(part));
+            foreach (ShipPart part in Enum.GetValues(typeof(ShipPart))) PlayerPrefs.DeleteKey(EquippedKey(part));
         }
 
         private static List<string> UnlockedIds()

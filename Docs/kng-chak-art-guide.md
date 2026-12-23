@@ -91,4 +91,4 @@ Anything whose colour changes in play is drawn **white or greyscale** and tinted
 **Phase 4: later**
 - [ ] Inferno boss: the sprites are drawn ([Docs/inferno](inferno/README.md)). Still to do: put them in the game, and its break effects
 - [ ] Golden rock: the sprites are drawn. Still to do: the rock type itself (#52)
-- [ ] Ship skins
+- [x] Ship skins: gold nose and magenta flame, chosen in Settings → Ship skins
