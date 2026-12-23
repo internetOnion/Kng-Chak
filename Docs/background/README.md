@@ -11,7 +11,13 @@
 
 - The nebula is one section of a larger panorama, busy at the sides and dark near the middle. Its bright spots are toned down so that rocks, primed cracks and the flame stay in front.
 - The stars are white on a clear background, so Unity can tint and fade them.
-- The arena edge ripple in #86 is drawn from code, so it has no sprite.
+
+## In Unity
+![The background and the edge ripple in the game](preview_unity.png)
+
+- `Resources/Backdrop.prefab` holds every layer. `Backdrop` adds it to any scene with an `ArenaCamera` when the game starts, so no scene needs it placed.
+- The nebula follows the camera with a slow drift, and grows on extra wide screens so its edge never shows. The stars lag behind for parallax.
+- `EdgeRipple` draws the arena edge from code: an arc that brightens as the ship gets close, and ripples when it touches.
 
 ## Credit
 The nebula is adapted from ["Space nebula HDRI panorama 360 skydome"](https://sketchfab.com/3d-models/none-5764c31489ad4504a8e49e1cde22ed3a) by [Aliaksandr.melas](https://sketchfab.com/alexandr.melas), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We cropped it and changed its colours. The licence needs this credit to stay with the game too. The stars are our own.

@@ -1,0 +1,5226 @@
+fileFormatVersion: 2
+guid: 9e47e8d2845f5e7ab1c9417e7067f922
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 92564234852914847
+    second: kc_bg_stars_far_0
+  - first:
+      213: 3075267708162159700
+    second: kc_bg_stars_far_1
+  - first:
+      213: -7106303877639041840
+    second: kc_bg_stars_far_2
+  - first:
+      213: -5994511945214171503
+    second: kc_bg_stars_far_3
+  - first:
+      213: 9031659431722061429
+    second: kc_bg_stars_far_4
+  - first:
+      213: 5028113695954339732
+    second: kc_bg_stars_far_5
+  - first:
+      213: 2446455316198905370
+    second: kc_bg_stars_far_6
+  - first:
+      213: -6662691429066598743
+    second: kc_bg_stars_far_7
+  - first:
+      213: 1930516899714658384
+    second: kc_bg_stars_far_8
+  - first:
+      213: 7924159433680247386
+    second: kc_bg_stars_far_9
+  - first:
+      213: 667353009113045394
+    second: kc_bg_stars_far_10
+  - first:
+      213: -6771307371138906774
+    second: kc_bg_stars_far_11
+  - first:
+      213: 1033291147684443118
+    second: kc_bg_stars_far_12
+  - first:
+      213: -2083151198441080669
+    second: kc_bg_stars_far_13
+  - first:
+      213: 2179777931360867729
+    second: kc_bg_stars_far_14
+  - first:
+      213: -7639427442380821801
+    second: kc_bg_stars_far_15
+  - first:
+      213: 160048752082682414
+    second: kc_bg_stars_far_16
+  - first:
+      213: 895935485585067094
+    second: kc_bg_stars_far_17
+  - first:
+      213: -8757509841909875772
+    second: kc_bg_stars_far_18
+  - first:
+      213: -4203134903094912709
+    second: kc_bg_stars_far_19
+  - first:
+      213: 4069691765586476908
+    second: kc_bg_stars_far_20
+  - first:
+      213: -7584568625077437476
+    second: kc_bg_stars_far_21
+  - first:
+      213: 1308517691981034271
+    second: kc_bg_stars_far_22
+  - first:
+      213: -9174474568604824826
+    second: kc_bg_stars_far_23
+  - first:
+      213: 1813531619200000424
+    second: kc_bg_stars_far_24
+  - first:
+      213: 5256722233999357095
+    second: kc_bg_stars_far_25
+  - first:
+      213: -3621174765292675294
+    second: kc_bg_stars_far_26
+  - first:
+      213: -4218006152168639623
+    second: kc_bg_stars_far_27
+  - first:
+      213: -4454297886627182713
+    second: kc_bg_stars_far_28
+  - first:
+      213: -3333000467679805774
+    second: kc_bg_stars_far_29
+  - first:
+      213: 9115338442626842788
+    second: kc_bg_stars_far_30
+  - first:
+      213: 6367497625565681331
+    second: kc_bg_stars_far_31
+  - first:
+      213: 1102318493736518013
+    second: kc_bg_stars_far_32
+  - first:
+      213: 287011122322621620
+    second: kc_bg_stars_far_33
+  - first:
+      213: 4358625950604819349
+    second: kc_bg_stars_far_34
+  - first:
+      213: -78902205203963491
+    second: kc_bg_stars_far_35
+  - first:
+      213: 7642611207850093211
+    second: kc_bg_stars_far_36
+  - first:
+      213: 1444465137684756576
+    second: kc_bg_stars_far_37
+  - first:
+      213: -1990980136479198074
+    second: kc_bg_stars_far_38
+  - first:
+      213: 8396388946690950991
+    second: kc_bg_stars_far_39
+  - first:
+      213: 4549549686655059308
+    second: kc_bg_stars_far_40
+  - first:
+      213: 6248337417208552298
+    second: kc_bg_stars_far_41
+  - first:
+      213: 5397259769439460102
+    second: kc_bg_stars_far_42
+  - first:
+      213: 899751944922993463
+    second: kc_bg_stars_far_43
+  - first:
+      213: -5357226635169679294
+    second: kc_bg_stars_far_44
+  - first:
+      213: -877450105272269035
+    second: kc_bg_stars_far_45
+  - first:
+      213: 3088350090903517302
+    second: kc_bg_stars_far_46
+  - first:
+      213: 2783806420306263302
+    second: kc_bg_stars_far_47
+  - first:
+      213: -2802754418134072522
+    second: kc_bg_stars_far_48
+  - first:
+      213: -2054804877007872023
+    second: kc_bg_stars_far_49
+  - first:
+      213: -5154639490360683050
+    second: kc_bg_stars_far_50
+  - first:
+      213: 7566980440625225297
+    second: kc_bg_stars_far_51
+  - first:
+      213: -1573652889499881719
+    second: kc_bg_stars_far_52
+  - first:
+      213: 549268837879410167
+    second: kc_bg_stars_far_53
+  - first:
+      213: 8408895507719135997
+    second: kc_bg_stars_far_54
+  - first:
+      213: 5935797029792676172
+    second: kc_bg_stars_far_55
+  - first:
+      213: -5388178187027983626
+    second: kc_bg_stars_far_56
+  - first:
+      213: 8062452304112711591
+    second: kc_bg_stars_far_57
+  - first:
+      213: 8665740198368071966
+    second: kc_bg_stars_far_58
+  - first:
+      213: 4292506673131126639
+    second: kc_bg_stars_far_59
+  - first:
+      213: 2158311924314420262
+    second: kc_bg_stars_far_60
+  - first:
+      213: 4414713283119829624
+    second: kc_bg_stars_far_61
+  - first:
+      213: -3353058493101014132
+    second: kc_bg_stars_far_62
+  - first:
+      213: -2405713022694588320
+    second: kc_bg_stars_far_63
+  - first:
+      213: -662400835039445042
+    second: kc_bg_stars_far_64
+  - first:
+      213: 603748292934043775
+    second: kc_bg_stars_far_65
+  - first:
+      213: -2581953054175509512
+    second: kc_bg_stars_far_66
+  - first:
+      213: -738315087164575280
+    second: kc_bg_stars_far_67
+  - first:
+      213: -335929705877949678
+    second: kc_bg_stars_far_68
+  - first:
+      213: -4919360152302755692
+    second: kc_bg_stars_far_69
+  - first:
+      213: -8332546671134663049
+    second: kc_bg_stars_far_70
+  - first:
+      213: -6627770233499221030
+    second: kc_bg_stars_far_71
+  - first:
+      213: -7732226809063672420
+    second: kc_bg_stars_far_72
+  - first:
+      213: 1163360154098326084
+    second: kc_bg_stars_far_73
+  - first:
+      213: 1639114989543165130
+    second: kc_bg_stars_far_74
+  - first:
+      213: -2249068456850460276
+    second: kc_bg_stars_far_75
+  - first:
+      213: 1696989638439756145
+    second: kc_bg_stars_far_76
+  - first:
+      213: -5921085859800778806
+    second: kc_bg_stars_far_77
+  - first:
+      213: 8405717634547407364
+    second: kc_bg_stars_far_78
+  - first:
+      213: 1513200821815605711
+    second: kc_bg_stars_far_79
+  - first:
+      213: 5467480749633148539
+    second: kc_bg_stars_far_80
+  - first:
+      213: 1630030395770127609
+    second: kc_bg_stars_far_81
+  - first:
+      213: -6293005602075319933
+    second: kc_bg_stars_far_82
+  - first:
+      213: 8786442887294063807
+    second: kc_bg_stars_far_83
+  - first:
+      213: 4448538627207304673
+    second: kc_bg_stars_far_84
+  - first:
+      213: 7591302614964846297
+    second: kc_bg_stars_far_85
+  - first:
+      213: -4034748983249926311
+    second: kc_bg_stars_far_86
+  - first:
+      213: 3784196131866502976
+    second: kc_bg_stars_far_87
+  - first:
+      213: -8693579303320154485
+    second: kc_bg_stars_far_88
+  - first:
+      213: 4896456986076679621
+    second: kc_bg_stars_far_89
+  - first:
+      213: -8640476565701140106
+    second: kc_bg_stars_far_90
+  - first:
+      213: -9097835991695188232
+    second: kc_bg_stars_far_91
+  - first:
+      213: -5168304425614508151
+    second: kc_bg_stars_far_92
+  - first:
+      213: 5437012448004047708
+    second: kc_bg_stars_far_93
+  - first:
+      213: 4326307928793210258
+    second: kc_bg_stars_far_94
+  - first:
+      213: 2726484270344602915
+    second: kc_bg_stars_far_95
+  - first:
+      213: 2324166225202365295
+    second: kc_bg_stars_far_96
+  - first:
+      213: 6626653591992252212
+    second: kc_bg_stars_far_97
+  - first:
+      213: -6442800272725067723
+    second: kc_bg_stars_far_98
+  - first:
+      213: -4943727937112060083
+    second: kc_bg_stars_far_99
+  - first:
+      213: 5969456387393220648
+    second: kc_bg_stars_far_100
+  - first:
+      213: -7734739750814039989
+    second: kc_bg_stars_far_101
+  - first:
+      213: -1195991889918926464
+    second: kc_bg_stars_far_102
+  - first:
+      213: -2827838866531570873
+    second: kc_bg_stars_far_103
+  - first:
+      213: 6451340021004631903
+    second: kc_bg_stars_far_104
+  - first:
+      213: 3678603028447177632
+    second: kc_bg_stars_far_105
+  - first:
+      213: -4198519555468485531
+    second: kc_bg_stars_far_106
+  - first:
+      213: -7975481784326280084
+    second: kc_bg_stars_far_107
+  - first:
+      213: 8828160566651661841
+    second: kc_bg_stars_far_108
+  - first:
+      213: -5613684809631847303
+    second: kc_bg_stars_far_109
+  - first:
+      213: 7468058507010933106
+    second: kc_bg_stars_far_110
+  - first:
+      213: -4057655198212527687
+    second: kc_bg_stars_far_111
+  - first:
+      213: -3540139734444112683
+    second: kc_bg_stars_far_112
+  - first:
+      213: -2916153569282788193
+    second: kc_bg_stars_far_113
+  - first:
+      213: -5954909468222937283
+    second: kc_bg_stars_far_114
+  - first:
+      213: 1733039875738520294
+    second: kc_bg_stars_far_115
+  - first:
+      213: 1731196396723194267
+    second: kc_bg_stars_far_116
+  - first:
+      213: -5928523873813117896
+    second: kc_bg_stars_far_117
+  - first:
+      213: -995313670624174435
+    second: kc_bg_stars_far_118
+  - first:
+      213: 1771582359275979121
+    second: kc_bg_stars_far_119
+  - first:
+      213: -6210857244875853239
+    second: kc_bg_stars_far_120
+  - first:
+      213: -4706683817676815770
+    second: kc_bg_stars_far_121
+  - first:
+      213: 4043731627424652866
+    second: kc_bg_stars_far_122
+  - first:
+      213: -2811317453342655266
+    second: kc_bg_stars_far_123
+  - first:
+      213: -4921405099273856121
+    second: kc_bg_stars_far_124
+  - first:
+      213: -4324965023736126227
+    second: kc_bg_stars_far_125
+  - first:
+      213: 8750639790052894965
+    second: kc_bg_stars_far_126
+  - first:
+      213: 5467313422732919484
+    second: kc_bg_stars_far_127
+  - first:
+      213: -589843103794263626
+    second: kc_bg_stars_far_128
+  - first:
+      213: -6730822656159400355
+    second: kc_bg_stars_far_129
+  - first:
+      213: 2538474509193502346
+    second: kc_bg_stars_far_130
+  - first:
+      213: 6318421870991618617
+    second: kc_bg_stars_far_131
+  - first:
+      213: 2822923083892156057
+    second: kc_bg_stars_far_132
+  - first:
+      213: -1180022459525818418
+    second: kc_bg_stars_far_133
+  - first:
+      213: 7168183219663074441
+    second: kc_bg_stars_far_134
+  - first:
+      213: 6311892051410800042
+    second: kc_bg_stars_far_135
+  - first:
+      213: 8606744338751819446
+    second: kc_bg_stars_far_136
+  - first:
+      213: -393512945833842646
+    second: kc_bg_stars_far_137
+  - first:
+      213: -3130328893848630454
+    second: kc_bg_stars_far_138
+  - first:
+      213: -140260062293087577
+    second: kc_bg_stars_far_139
+  - first:
+      213: -2717396954596798026
+    second: kc_bg_stars_far_140
+  - first:
+      213: 2480016816169001654
+    second: kc_bg_stars_far_141
+  - first:
+      213: 2300935528734999804
+    second: kc_bg_stars_far_142
+  - first:
+      213: -5444536327786095930
+    second: kc_bg_stars_far_143
+  - first:
+      213: 731771093861680113
+    second: kc_bg_stars_far_144
+  - first:
+      213: 5287447177528686388
+    second: kc_bg_stars_far_145
+  - first:
+      213: 6764774875483190778
+    second: kc_bg_stars_far_146
+  - first:
+      213: 2385243053431822415
+    second: kc_bg_stars_far_147
+  - first:
+      213: 3005424376437618710
+    second: kc_bg_stars_far_148
+  - first:
+      213: -6849878172763439273
+    second: kc_bg_stars_far_149
+  - first:
+      213: -5070850984978798577
+    second: kc_bg_stars_far_150
+  - first:
+      213: -3331665975322980146
+    second: kc_bg_stars_far_151
+  - first:
+      213: -3205600678257915376
+    second: kc_bg_stars_far_152
+  - first:
+      213: 6231413305572348680
+    second: kc_bg_stars_far_153
+  - first:
+      213: 3353806548923839911
+    second: kc_bg_stars_far_154
+  - first:
+      213: -4158833716888207996
+    second: kc_bg_stars_far_155
+  - first:
+      213: 5698745612162710185
+    second: kc_bg_stars_far_156
+  - first:
+      213: -8824302671082150579
+    second: kc_bg_stars_far_157
+  - first:
+      213: -2979481151680357619
+    second: kc_bg_stars_far_158
+  - first:
+      213: -3969686203787216581
+    second: kc_bg_stars_far_159
+  - first:
+      213: 4479909829149908644
+    second: kc_bg_stars_far_160
+  - first:
+      213: -2964429664695544267
+    second: kc_bg_stars_far_161
+  - first:
+      213: -610858031902838232
+    second: kc_bg_stars_far_162
+  - first:
+      213: -4992006837858563440
+    second: kc_bg_stars_far_163
+  - first:
+      213: -5605961530173760621
+    second: kc_bg_stars_far_164
+  - first:
+      213: -7839620048312323017
+    second: kc_bg_stars_far_165
+  - first:
+      213: 1398349370038909353
+    second: kc_bg_stars_far_166
+  - first:
+      213: -241946095058333747
+    second: kc_bg_stars_far_167
+  - first:
+      213: 3574562568629549848
+    second: kc_bg_stars_far_168
+  - first:
+      213: 1640195025019198051
+    second: kc_bg_stars_far_169
+  - first:
+      213: -7278481856923718833
+    second: kc_bg_stars_far_170
+  - first:
+      213: 2072888499403539946
+    second: kc_bg_stars_far_171
+  - first:
+      213: 7406240145104802061
+    second: kc_bg_stars_far_172
+  - first:
+      213: -7310648260796229887
+    second: kc_bg_stars_far_173
+  - first:
+      213: 3499136199328880046
+    second: kc_bg_stars_far_174
+  - first:
+      213: 6670381143738339655
+    second: kc_bg_stars_far_175
+  - first:
+      213: -924520843296106074
+    second: kc_bg_stars_far_176
+  - first:
+      213: -6750911959817439695
+    second: kc_bg_stars_far_177
+  - first:
+      213: 2539445400420181681
+    second: kc_bg_stars_far_178
+  - first:
+      213: 8131666296226885262
+    second: kc_bg_stars_far_179
+  - first:
+      213: 594683572480551555
+    second: kc_bg_stars_far_180
+  - first:
+      213: -6043614175637855836
+    second: kc_bg_stars_far_181
+  - first:
+      213: -8027309110167376242
+    second: kc_bg_stars_far_182
+  - first:
+      213: -8624178933945916425
+    second: kc_bg_stars_far_183
+  - first:
+      213: 6077203259015490712
+    second: kc_bg_stars_far_184
+  - first:
+      213: -8833825926651686899
+    second: kc_bg_stars_far_185
+  - first:
+      213: -191990743860873306
+    second: kc_bg_stars_far_186
+  - first:
+      213: -7203395258536058626
+    second: kc_bg_stars_far_187
+  - first:
+      213: 5291870248653243324
+    second: kc_bg_stars_far_188
+  - first:
+      213: 186351524785688814
+    second: kc_bg_stars_far_189
+  - first:
+      213: 566119971770896180
+    second: kc_bg_stars_far_190
+  - first:
+      213: -1806666774324328027
+    second: kc_bg_stars_far_191
+  - first:
+      213: 1726342731356937392
+    second: kc_bg_stars_far_192
+  - first:
+      213: 1788082107213969074
+    second: kc_bg_stars_far_193
+  - first:
+      213: -3695340522942187867
+    second: kc_bg_stars_far_194
+  - first:
+      213: 2198371544876206654
+    second: kc_bg_stars_far_195
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: kc_bg_stars_far_0
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 1014
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9650516eaad84100800000000000000
+      internalID: 92564234852914847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_1
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1018
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4543c36efab8daa20800000000000000
+      internalID: 3075267708162159700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_2
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 946
+        width: 86
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dc085b2646516d90800000000000000
+      internalID: -7106303877639041840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_3
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 1002
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1966ca765273fcca0800000000000000
+      internalID: -5994511945214171503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_4
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 992
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57e8910c666e65d70800000000000000
+      internalID: 9031659431722061429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_5
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 994
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49782a134c277c540800000000000000
+      internalID: 5028113695954339732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_6
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 979
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a16d6e0f52e83f120800000000000000
+      internalID: 2446455316198905370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_7
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 974
+        width: 37
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a6127a127d5983a0800000000000000
+      internalID: -6662691429066598743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_8
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 983
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 050716854e29aca10800000000000000
+      internalID: 1930516899714658384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_9
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 977
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5a521c550548fd60800000000000000
+      internalID: 7924159433680247386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_10
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 964
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29998f7a60ae24900800000000000000
+      internalID: 667353009113045394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_11
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 964
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a65084662db7702a0800000000000000
+      internalID: -6771307371138906774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_12
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 963
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee3794ff2dcf65e00800000000000000
+      internalID: 1033291147684443118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_13
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 968
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a87d73a5092713e0800000000000000
+      internalID: -2083151198441080669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_14
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 957
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1951008ca70204e10800000000000000
+      internalID: 2179777931360867729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_15
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 958
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da2581773d4bf590800000000000000
+      internalID: -7639427442380821801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_16
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 951
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2202a6fd7b983200800000000000000
+      internalID: 160048752082682414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_17
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 949
+        width: 33
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c07f7c3900f6c00800000000000000
+      internalID: 895935485585067094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_18
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 937
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cb79f3b233177680800000000000000
+      internalID: -8757509841909875772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_19
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 916
+        width: 41
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b395bf523177ba5c0800000000000000
+      internalID: -4203134903094912709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_20
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 922
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f3d1149137a7830800000000000000
+      internalID: 4069691765586476908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_21
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 914
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdbbfaf25033eb690800000000000000
+      internalID: -7584568625077437476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_22
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 914
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f13f7d478e9c82210800000000000000
+      internalID: 1308517691981034271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_23
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 904
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60b44710df7bda080800000000000000
+      internalID: -9174474568604824826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_24
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 803
+        width: 56
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a1ea5f2665fa2910800000000000000
+      internalID: 1813531619200000424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_25
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 876
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a4fd604501a3f840800000000000000
+      internalID: 5256722233999357095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_26
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 881
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22f1f1d9cb00fbdc0800000000000000
+      internalID: -3621174765292675294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_27
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 879
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9737397a0c1a675c0800000000000000
+      internalID: -4218006152168639623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_28
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 876
+        width: 32
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78740d70ca72f22c0800000000000000
+      internalID: -4454297886627182713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_29
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 832
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2befbbfcbbdceb1d0800000000000000
+      internalID: -3333000467679805774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_30
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 797
+        width: 53
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a04c38b400308e70800000000000000
+      internalID: 9115338442626842788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_31
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 838
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b65cff9a55ed5850800000000000000
+      internalID: 6367497625565681331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_32
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 835
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d71428864d83c4f00800000000000000
+      internalID: 1102318493736518013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_33
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 858
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b440a8581babf300800000000000000
+      internalID: 287011122322621620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_34
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 831
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b79968533fc7c30800000000000000
+      internalID: 4358625950604819349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_35
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 836
+        width: 17
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d91a2d6ccdea7eef0800000000000000
+      internalID: -78902205203963491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_36
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 849
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9ae258b662001a60800000000000000
+      internalID: 7642611207850093211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_37
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 837
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 068b22eb365cb0410800000000000000
+      internalID: 1444465137684756576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_38
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 804
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6847c425d1e9e54e0800000000000000
+      internalID: -1990980136479198074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_39
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 807
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f47c783d247f58470800000000000000
+      internalID: 8396388946690950991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_40
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 767
+        width: 58
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c658011e55f332f30800000000000000
+      internalID: 4549549686655059308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_41
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 777
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6b5f7d96cd86b650800000000000000
+      internalID: 6248337417208552298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_42
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 777
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60b12f51a2be6ea40800000000000000
+      internalID: 5397259769439460102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_43
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 783
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7331a1770af8c7c00800000000000000
+      internalID: 899751944922993463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_44
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 769
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 248337552ce47a5b0800000000000000
+      internalID: -5357226635169679294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_45
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 763
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5170e1737cba2d3f0800000000000000
+      internalID: -877450105272269035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_46
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 714
+        width: 60
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 678795e7b060cda20800000000000000
+      internalID: 3088350090903517302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_47
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 737
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60d7ec5a03112a620800000000000000
+      internalID: 2783806420306263302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_48
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 751
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6334672d4bd9a19d0800000000000000
+      internalID: -2802754418134072522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_49
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 734
+        width: 12
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ef9437e9dddb73e0800000000000000
+      internalID: -2054804877007872023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_50
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 746
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d5d9d7a1ba0778b0800000000000000
+      internalID: -5154639490360683050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_51
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 664
+        width: 42
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15e9bc18e90530960800000000000000
+      internalID: 7566980440625225297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_52
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 723
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90fa799d803492ae0800000000000000
+      internalID: -1573652889499881719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_53
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 711
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fd6eff09156f9700800000000000000
+      internalID: 549268837879410167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_54
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 715
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df22afa79e562b470800000000000000
+      internalID: 8408895507719135997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_55
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 714
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c497c9b03ff206250800000000000000
+      internalID: 5935797029792676172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_56
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 707
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f250b79c785935b0800000000000000
+      internalID: -5388178187027983626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_57
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 703
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a7fa2567a593ef60800000000000000
+      internalID: 8062452304112711591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_58
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 708
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e115d8f1cc4e24870800000000000000
+      internalID: 8665740198368071966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_59
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 700
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6f79f7931c029b30800000000000000
+      internalID: 4292506673131126639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_60
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 662
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 624304b824dd3fd10800000000000000
+      internalID: 2158311924314420262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_61
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 686
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8725e814756344d30800000000000000
+      internalID: 4414713283119829624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_62
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 679
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c838b97d01b8771d0800000000000000
+      internalID: -3353058493101014132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_63
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 675
+        width: 45
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06002ca70c03d9ed0800000000000000
+      internalID: -2405713022694588320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_64
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 652
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf3d8833fdaec6f0800000000000000
+      internalID: -662400835039445042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_65
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 647
+        width: 8
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f780516afd1f06800800000000000000
+      internalID: 603748292934043775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_66
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 575
+        width: 70
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f34223806f0b2cd0800000000000000
+      internalID: -2581953054175509512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_67
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 647
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d17e39075af0c5f0800000000000000
+      internalID: -738315087164575280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_68
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 664
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 213b4ab56b9865bf0800000000000000
+      internalID: -335929705877949678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_69
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 657
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49068cf510ceabbb0800000000000000
+      internalID: -4919360152302755692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_70
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 636
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e97a843f8dc5c80800000000000000
+      internalID: -8332546671134663049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_71
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 636
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad30f5b861e6504a0800000000000000
+      internalID: -6627770233499221030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_72
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 624
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c95f10b2fac91b490800000000000000
+      internalID: -7732226809063672420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_73
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 605
+        width: 46
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44adfda75e5152010800000000000000
+      internalID: 1163360154098326084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_74
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 612
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acc0db9066e4fb610800000000000000
+      internalID: 1639114989543165130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_75
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 608
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8174e19724b9c0e0800000000000000
+      internalID: -2249068456850460276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_76
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 615
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17168bac51bec8710800000000000000
+      internalID: 1696989638439756145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_77
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 615
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac77cf128c314dda0800000000000000
+      internalID: -5921085859800778806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_78
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 598
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40a5f6937ab17a470800000000000000
+      internalID: 8405717634547407364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_79
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 592
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc9f5225128fff410800000000000000
+      internalID: 1513200821815605711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_80
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 572
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b769b2a16c460eb40800000000000000
+      internalID: 5467480749633148539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_81
+      rect:
+        serializedVersion: 2
+        x: 725
+        y: 545
+        width: 24
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f4c7f832080f9610800000000000000
+      internalID: 1630030395770127609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_82
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 577
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 381e1c62fb0caa8a0800000000000000
+      internalID: -6293005602075319933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_83
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 566
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb49b60e047bfe970800000000000000
+      internalID: 8786442887294063807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_84
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 568
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e59b44ef426cbd30800000000000000
+      internalID: 4448538627207304673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_85
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 558
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de39730289b95960800000000000000
+      internalID: 7591302614964846297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_86
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 549
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 957058f3d21b108c0800000000000000
+      internalID: -4034748983249926311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_87
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 515
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0476f48155a248430800000000000000
+      internalID: 3784196131866502976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_88
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 536
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e0ae62fa33a5780800000000000000
+      internalID: -8693579303320154485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_89
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 538
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd8411bfa5b3f340800000000000000
+      internalID: 4896456986076679621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_90
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 523
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 671eb4bb75cd61880800000000000000
+      internalID: -8640476565701140106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_91
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 509
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fe9e323e5efdb180800000000000000
+      internalID: -9097835991695188232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_92
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 504
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ffa2cf18e7648b0800000000000000
+      internalID: -5168304425614508151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_93
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 471
+        width: 77
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5388a2d306247b40800000000000000
+      internalID: 5437012448004047708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_94
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 452
+        width: 38
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29ddca4b3222a0c30800000000000000
+      internalID: 4326307928793210258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_95
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 467
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32584939ffa66d520800000000000000
+      internalID: 2726484270344602915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_96
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 433
+        width: 23
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f63c52c2ed8114020800000000000000
+      internalID: 2324166225202365295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_97
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 464
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 437b348155a96fb50800000000000000
+      internalID: 6626653591992252212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_98
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 388
+        width: 102
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 538be6199439696a0800000000000000
+      internalID: -6442800272725067723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_99
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 459
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4fc24a52a9546bb0800000000000000
+      internalID: -4943727937112060083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_100
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 430
+        width: 33
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82072c0f4f4c7d250800000000000000
+      internalID: 5969456387393220648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_101
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 407
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b40c2a25d2fa8a490800000000000000
+      internalID: -7734739750814039989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_102
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 408
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 081622776bbf66fe0800000000000000
+      internalID: -1195991889918926464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_103
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 401
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74ba75e888f71c8d0800000000000000
+      internalID: -2827838866531570873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_104
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 406
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ffd358193c78950800000000000000
+      internalID: 6451340021004631903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_105
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 402
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ab254cd6f50d0330800000000000000
+      internalID: 3678603028447177632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_106
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 392
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56c15c185bcdbb5c0800000000000000
+      internalID: -4198519555468485531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_107
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 348
+        width: 33
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6c22a4b295615190800000000000000
+      internalID: -7975481784326280084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_108
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 381
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e2263034de38a70800000000000000
+      internalID: 8828160566651661841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_109
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 373
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97c23e0886f2812b0800000000000000
+      internalID: -5613684809631847303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_110
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 365
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 271883805afd3a760800000000000000
+      internalID: 7468058507010933106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_111
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 381
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b96689781050b7c0800000000000000
+      internalID: -4057655198212527687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_112
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 384
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d486310ba5eedec0800000000000000
+      internalID: -3540139734444112683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_113
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 342
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f94796877cdb787d0800000000000000
+      internalID: -2916153569282788193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_114
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 378
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3726fc9369eb5da0800000000000000
+      internalID: -5954909468222937283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_115
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 354
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ea4bfeb59efc0810800000000000000
+      internalID: 1733039875738520294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_116
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 344
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b994f1753f1760810800000000000000
+      internalID: 1731196396723194267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_117
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 383
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83442fa82f6a9bda0800000000000000
+      internalID: -5928523873813117896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_118
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 367
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9e1b5e6d7fef22f0800000000000000
+      internalID: -995313670624174435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_119
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 381
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1714efef4cce59810800000000000000
+      internalID: 1771582359275979121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_120
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 385
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94273880e3a9ec9a0800000000000000
+      internalID: -6210857244875853239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_121
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 331
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6624b4141008eaeb0800000000000000
+      internalID: -4706683817676815770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_122
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 337
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24e98a39d783e1830800000000000000
+      internalID: 4043731627424652866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_123
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 314
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edcb7a2dba13cf8d0800000000000000
+      internalID: -2811317453342655266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_124
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 302
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78b5cfd0328a3bbb0800000000000000
+      internalID: -4921405099273856121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_125
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 293
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4283eb933aaf3c0800000000000000
+      internalID: -4324965023736126227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_126
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 293
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f86083b684807970800000000000000
+      internalID: 8750639790052894965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_127
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 270
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb288b5479ccfdb40800000000000000
+      internalID: 5467313422732919484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_128
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 273
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b9012d72d470d7f0800000000000000
+      internalID: -589843103794263626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_129
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 235
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5eb775a4705792a0800000000000000
+      internalID: -6730822656159400355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_130
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 265
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8edcdfdd197a3320800000000000000
+      internalID: 2538474509193502346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_131
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 256
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 932b389173b8fa750800000000000000
+      internalID: 6318421870991618617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_132
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 279
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99664ab96990d2720800000000000000
+      internalID: 2822923083892156057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_133
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 271
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec71bf833d7bf9fe0800000000000000
+      internalID: -1180022459525818418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_134
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 239
+        width: 12
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 984feecd8a08a7360800000000000000
+      internalID: 7168183219663074441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_135
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 272
+        width: 26
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aadc3f00168589750800000000000000
+      internalID: 6311892051410800042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_136
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 268
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be08e7206c417770800000000000000
+      internalID: 8606744338751819446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_137
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 191
+        width: 53
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a286e098f06f98af0800000000000000
+      internalID: -393512945833842646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_138
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 226
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4bc20cc476de84d0800000000000000
+      internalID: -3130328893848630454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_139
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 226
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aaa8da6732bd0ef0800000000000000
+      internalID: -140260062293087577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_140
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 184
+        width: 56
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1978ffdddd94ad0800000000000000
+      internalID: -2717396954596798026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_141
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 214
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b2afb4972aca6220800000000000000
+      internalID: 2480016816169001654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_142
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 210
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf443592ca09eef10800000000000000
+      internalID: 2300935528734999804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_143
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 209
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ca99976e0f1174b0800000000000000
+      internalID: -5444536327786095930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_144
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 195
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f3468acee5c72a00800000000000000
+      internalID: 731771093861680113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_145
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 201
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4373d31a139c06940800000000000000
+      internalID: 5287447177528686388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_146
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 173
+        width: 33
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af5b9ae68ee41ed50800000000000000
+      internalID: 6764774875483190778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_147
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 184
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4895c66be51a1120800000000000000
+      internalID: 2385243053431822415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_148
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 182
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6183dd40c8965b920800000000000000
+      internalID: 3005424376437618710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_149
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 186
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75fbbb5181850f0a0800000000000000
+      internalID: -6849878172763439273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_150
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 157
+        width: 78
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f08266b45e7b0a9b0800000000000000
+      internalID: -5070850984978798577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_151
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 176
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec05e96827b83c1d0800000000000000
+      internalID: -3331665975322980146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_152
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 167
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01a8fa8ca2b6383d0800000000000000
+      internalID: -3205600678257915376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_153
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 170
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 803584fc26d6a7650800000000000000
+      internalID: 6231413305572348680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_154
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 49
+        width: 49
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a5fbf9794d1b8e20800000000000000
+      internalID: 3353806548923839911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_155
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 125
+        width: 20
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48df5f8d4cad846c0800000000000000
+      internalID: -4158833716888207996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_156
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 162
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aa3646e0f2061f40800000000000000
+      internalID: 5698745612162710185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_157
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 150
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d452e9b4977c98580800000000000000
+      internalID: -8824302671082150579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_158
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 144
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0bde13bda1c6a6d0800000000000000
+      internalID: -2979481151680357619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_159
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 142
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b397e711e67d8e8c0800000000000000
+      internalID: -3969686203787216581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_160
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 136
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aed2480146db2e30800000000000000
+      internalID: 4479909829149908644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_161
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 81
+        width: 97
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 536113a1dea3cd6d0800000000000000
+      internalID: -2964429664695544267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_162
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 138
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 822bc304bdbc587f0800000000000000
+      internalID: -610858031902838232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_163
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 120
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09a8e11da34d8bab0800000000000000
+      internalID: -4992006837858563440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_164
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 117
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39bdc71a0bf9332b0800000000000000
+      internalID: -5605961530173760621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_165
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 116
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73430562a13143390800000000000000
+      internalID: -7839620048312323017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_166
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 67
+        width: 40
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a97f01e75fe76310800000000000000
+      internalID: 1398349370038909353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_167
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 121
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcf4145fe4f64acf0800000000000000
+      internalID: -241946095058333747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_168
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 95
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81b7292a7b56b9130800000000000000
+      internalID: 3574562568629549848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_169
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 107
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36ad1a46fa423c610800000000000000
+      internalID: 1640195025019198051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_170
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 105
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4bafed6053adfa90800000000000000
+      internalID: -7278481856923718833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_171
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 87
+        width: 7
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae5c0f98b1164cc10800000000000000
+      internalID: 2072888499403539946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_172
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 83
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d01953a0c2048c660800000000000000
+      internalID: 7406240145104802061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_173
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 99
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 107d969e32c5b8a90800000000000000
+      internalID: -7310648260796229887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_174
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 77
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea555b585dd6f8030800000000000000
+      internalID: 3499136199328880046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_175
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 70
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 741dcfc1f44f19c50800000000000000
+      internalID: 6670381143738339655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_176
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 56
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a914ebf0317b23f0800000000000000
+      internalID: -924520843296106074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_177
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 54
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13635252751ff42a0800000000000000
+      internalID: -6750911959817439695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_178
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 44
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b66b8a132ced3320800000000000000
+      internalID: 2539445400420181681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_179
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 47
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8eae9ab96b79d070800000000000000
+      internalID: 8131666296226885262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_180
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 40
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38aa673fe8db04800800000000000000
+      internalID: 594683572480551555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_181
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 38
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a1279d7de4c02ca0800000000000000
+      internalID: -6043614175637855836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_182
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 38
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8e673215e4499090800000000000000
+      internalID: -8027309110167376242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_183
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f32fb2d3f2c05880800000000000000
+      internalID: -8624178933945916425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_184
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 26
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89ce6796a20965450800000000000000
+      internalID: 6077203259015490712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_185
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 21
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d005a429f12f76580800000000000000
+      internalID: -8833825926651686899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_186
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 0
+        width: 60
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a772088f69e55df0800000000000000
+      internalID: -191990743860873306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_187
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 7
+        width: 37
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef0a9367d26680c90800000000000000
+      internalID: -7203395258536058626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_188
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 16
+        width: 26
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb34f6024ff707940800000000000000
+      internalID: 5291870248653243324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_189
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 9
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0143679bd069200800000000000000
+      internalID: 186351524785688814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_190
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 9
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43f88a96d134bd700800000000000000
+      internalID: 566119971770896180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_191
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 11
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a9c5e0142e6de6e0800000000000000
+      internalID: -1806666774324328027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_192
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc9b1f419335f710800000000000000
+      internalID: 1726342731356937392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_193
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 6
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b678bde33b80d810800000000000000
+      internalID: 1788082107213969074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_194
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 0
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6bce58f5387bcc0800000000000000
+      internalID: -3695340522942187867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_bg_stars_far_195
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 0
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3a4ca8c54f228e10800000000000000
+      internalID: 2198371544876206654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      kc_bg_stars_far_0: 92564234852914847
+      kc_bg_stars_far_1: 3075267708162159700
+      kc_bg_stars_far_10: 667353009113045394
+      kc_bg_stars_far_100: 5969456387393220648
+      kc_bg_stars_far_101: -7734739750814039989
+      kc_bg_stars_far_102: -1195991889918926464
+      kc_bg_stars_far_103: -2827838866531570873
+      kc_bg_stars_far_104: 6451340021004631903
+      kc_bg_stars_far_105: 3678603028447177632
+      kc_bg_stars_far_106: -4198519555468485531
+      kc_bg_stars_far_107: -7975481784326280084
+      kc_bg_stars_far_108: 8828160566651661841
+      kc_bg_stars_far_109: -5613684809631847303
+      kc_bg_stars_far_11: -6771307371138906774
+      kc_bg_stars_far_110: 7468058507010933106
+      kc_bg_stars_far_111: -4057655198212527687
+      kc_bg_stars_far_112: -3540139734444112683
+      kc_bg_stars_far_113: -2916153569282788193
+      kc_bg_stars_far_114: -5954909468222937283
+      kc_bg_stars_far_115: 1733039875738520294
+      kc_bg_stars_far_116: 1731196396723194267
+      kc_bg_stars_far_117: -5928523873813117896
+      kc_bg_stars_far_118: -995313670624174435
+      kc_bg_stars_far_119: 1771582359275979121
+      kc_bg_stars_far_12: 1033291147684443118
+      kc_bg_stars_far_120: -6210857244875853239
+      kc_bg_stars_far_121: -4706683817676815770
+      kc_bg_stars_far_122: 4043731627424652866
+      kc_bg_stars_far_123: -2811317453342655266
+      kc_bg_stars_far_124: -4921405099273856121
+      kc_bg_stars_far_125: -4324965023736126227
+      kc_bg_stars_far_126: 8750639790052894965
+      kc_bg_stars_far_127: 5467313422732919484
+      kc_bg_stars_far_128: -589843103794263626
+      kc_bg_stars_far_129: -6730822656159400355
+      kc_bg_stars_far_13: -2083151198441080669
+      kc_bg_stars_far_130: 2538474509193502346
+      kc_bg_stars_far_131: 6318421870991618617
+      kc_bg_stars_far_132: 2822923083892156057
+      kc_bg_stars_far_133: -1180022459525818418
+      kc_bg_stars_far_134: 7168183219663074441
+      kc_bg_stars_far_135: 6311892051410800042
+      kc_bg_stars_far_136: 8606744338751819446
+      kc_bg_stars_far_137: -393512945833842646
+      kc_bg_stars_far_138: -3130328893848630454
+      kc_bg_stars_far_139: -140260062293087577
+      kc_bg_stars_far_14: 2179777931360867729
+      kc_bg_stars_far_140: -2717396954596798026
+      kc_bg_stars_far_141: 2480016816169001654
+      kc_bg_stars_far_142: 2300935528734999804
+      kc_bg_stars_far_143: -5444536327786095930
+      kc_bg_stars_far_144: 731771093861680113
+      kc_bg_stars_far_145: 5287447177528686388
+      kc_bg_stars_far_146: 6764774875483190778
+      kc_bg_stars_far_147: 2385243053431822415
+      kc_bg_stars_far_148: 3005424376437618710
+      kc_bg_stars_far_149: -6849878172763439273
+      kc_bg_stars_far_15: -7639427442380821801
+      kc_bg_stars_far_150: -5070850984978798577
+      kc_bg_stars_far_151: -3331665975322980146
+      kc_bg_stars_far_152: -3205600678257915376
+      kc_bg_stars_far_153: 6231413305572348680
+      kc_bg_stars_far_154: 3353806548923839911
+      kc_bg_stars_far_155: -4158833716888207996
+      kc_bg_stars_far_156: 5698745612162710185
+      kc_bg_stars_far_157: -8824302671082150579
+      kc_bg_stars_far_158: -2979481151680357619
+      kc_bg_stars_far_159: -3969686203787216581
+      kc_bg_stars_far_16: 160048752082682414
+      kc_bg_stars_far_160: 4479909829149908644
+      kc_bg_stars_far_161: -2964429664695544267
+      kc_bg_stars_far_162: -610858031902838232
+      kc_bg_stars_far_163: -4992006837858563440
+      kc_bg_stars_far_164: -5605961530173760621
+      kc_bg_stars_far_165: -7839620048312323017
+      kc_bg_stars_far_166: 1398349370038909353
+      kc_bg_stars_far_167: -241946095058333747
+      kc_bg_stars_far_168: 3574562568629549848
+      kc_bg_stars_far_169: 1640195025019198051
+      kc_bg_stars_far_17: 895935485585067094
+      kc_bg_stars_far_170: -7278481856923718833
+      kc_bg_stars_far_171: 2072888499403539946
+      kc_bg_stars_far_172: 7406240145104802061
+      kc_bg_stars_far_173: -7310648260796229887
+      kc_bg_stars_far_174: 3499136199328880046
+      kc_bg_stars_far_175: 6670381143738339655
+      kc_bg_stars_far_176: -924520843296106074
+      kc_bg_stars_far_177: -6750911959817439695
+      kc_bg_stars_far_178: 2539445400420181681
+      kc_bg_stars_far_179: 8131666296226885262
+      kc_bg_stars_far_18: -8757509841909875772
+      kc_bg_stars_far_180: 594683572480551555
+      kc_bg_stars_far_181: -6043614175637855836
+      kc_bg_stars_far_182: -8027309110167376242
+      kc_bg_stars_far_183: -8624178933945916425
+      kc_bg_stars_far_184: 6077203259015490712
+      kc_bg_stars_far_185: -8833825926651686899
+      kc_bg_stars_far_186: -191990743860873306
+      kc_bg_stars_far_187: -7203395258536058626
+      kc_bg_stars_far_188: 5291870248653243324
+      kc_bg_stars_far_189: 186351524785688814
+      kc_bg_stars_far_19: -4203134903094912709
+      kc_bg_stars_far_190: 566119971770896180
+      kc_bg_stars_far_191: -1806666774324328027
+      kc_bg_stars_far_192: 1726342731356937392
+      kc_bg_stars_far_193: 1788082107213969074
+      kc_bg_stars_far_194: -3695340522942187867
+      kc_bg_stars_far_195: 2198371544876206654
+      kc_bg_stars_far_2: -7106303877639041840
+      kc_bg_stars_far_20: 4069691765586476908
+      kc_bg_stars_far_21: -7584568625077437476
+      kc_bg_stars_far_22: 1308517691981034271
+      kc_bg_stars_far_23: -9174474568604824826
+      kc_bg_stars_far_24: 1813531619200000424
+      kc_bg_stars_far_25: 5256722233999357095
+      kc_bg_stars_far_26: -3621174765292675294
+      kc_bg_stars_far_27: -4218006152168639623
+      kc_bg_stars_far_28: -4454297886627182713
+      kc_bg_stars_far_29: -3333000467679805774
+      kc_bg_stars_far_3: -5994511945214171503
+      kc_bg_stars_far_30: 9115338442626842788
+      kc_bg_stars_far_31: 6367497625565681331
+      kc_bg_stars_far_32: 1102318493736518013
+      kc_bg_stars_far_33: 287011122322621620
+      kc_bg_stars_far_34: 4358625950604819349
+      kc_bg_stars_far_35: -78902205203963491
+      kc_bg_stars_far_36: 7642611207850093211
+      kc_bg_stars_far_37: 1444465137684756576
+      kc_bg_stars_far_38: -1990980136479198074
+      kc_bg_stars_far_39: 8396388946690950991
+      kc_bg_stars_far_4: 9031659431722061429
+      kc_bg_stars_far_40: 4549549686655059308
+      kc_bg_stars_far_41: 6248337417208552298
+      kc_bg_stars_far_42: 5397259769439460102
+      kc_bg_stars_far_43: 899751944922993463
+      kc_bg_stars_far_44: -5357226635169679294
+      kc_bg_stars_far_45: -877450105272269035
+      kc_bg_stars_far_46: 3088350090903517302
+      kc_bg_stars_far_47: 2783806420306263302
+      kc_bg_stars_far_48: -2802754418134072522
+      kc_bg_stars_far_49: -2054804877007872023
+      kc_bg_stars_far_5: 5028113695954339732
+      kc_bg_stars_far_50: -5154639490360683050
+      kc_bg_stars_far_51: 7566980440625225297
+      kc_bg_stars_far_52: -1573652889499881719
+      kc_bg_stars_far_53: 549268837879410167
+      kc_bg_stars_far_54: 8408895507719135997
+      kc_bg_stars_far_55: 5935797029792676172
+      kc_bg_stars_far_56: -5388178187027983626
+      kc_bg_stars_far_57: 8062452304112711591
+      kc_bg_stars_far_58: 8665740198368071966
+      kc_bg_stars_far_59: 4292506673131126639
+      kc_bg_stars_far_6: 2446455316198905370
+      kc_bg_stars_far_60: 2158311924314420262
+      kc_bg_stars_far_61: 4414713283119829624
+      kc_bg_stars_far_62: -3353058493101014132
+      kc_bg_stars_far_63: -2405713022694588320
+      kc_bg_stars_far_64: -662400835039445042
+      kc_bg_stars_far_65: 603748292934043775
+      kc_bg_stars_far_66: -2581953054175509512
+      kc_bg_stars_far_67: -738315087164575280
+      kc_bg_stars_far_68: -335929705877949678
+      kc_bg_stars_far_69: -4919360152302755692
+      kc_bg_stars_far_7: -6662691429066598743
+      kc_bg_stars_far_70: -8332546671134663049
+      kc_bg_stars_far_71: -6627770233499221030
+      kc_bg_stars_far_72: -7732226809063672420
+      kc_bg_stars_far_73: 1163360154098326084
+      kc_bg_stars_far_74: 1639114989543165130
+      kc_bg_stars_far_75: -2249068456850460276
+      kc_bg_stars_far_76: 1696989638439756145
+      kc_bg_stars_far_77: -5921085859800778806
+      kc_bg_stars_far_78: 8405717634547407364
+      kc_bg_stars_far_79: 1513200821815605711
+      kc_bg_stars_far_8: 1930516899714658384
+      kc_bg_stars_far_80: 5467480749633148539
+      kc_bg_stars_far_81: 1630030395770127609
+      kc_bg_stars_far_82: -6293005602075319933
+      kc_bg_stars_far_83: 8786442887294063807
+      kc_bg_stars_far_84: 4448538627207304673
+      kc_bg_stars_far_85: 7591302614964846297
+      kc_bg_stars_far_86: -4034748983249926311
+      kc_bg_stars_far_87: 3784196131866502976
+      kc_bg_stars_far_88: -8693579303320154485
+      kc_bg_stars_far_89: 4896456986076679621
+      kc_bg_stars_far_9: 7924159433680247386
+      kc_bg_stars_far_90: -8640476565701140106
+      kc_bg_stars_far_91: -9097835991695188232
+      kc_bg_stars_far_92: -5168304425614508151
+      kc_bg_stars_far_93: 5437012448004047708
+      kc_bg_stars_far_94: 4326307928793210258
+      kc_bg_stars_far_95: 2726484270344602915
+      kc_bg_stars_far_96: 2324166225202365295
+      kc_bg_stars_far_97: 6626653591992252212
+      kc_bg_stars_far_98: -6442800272725067723
+      kc_bg_stars_far_99: -4943727937112060083
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
