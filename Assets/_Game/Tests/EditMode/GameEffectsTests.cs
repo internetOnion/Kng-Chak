@@ -68,6 +68,63 @@ namespace KngChak.Tests
         }
 
         [Test]
+        public void Rock_that_gets_hot_is_sliced_once()
+        {
+            Rock rock = MakeRock(new Vector2(5f, 30f));
+            rock.Prime(6f);
+            Assert.AreEqual(2, System("Slices").particleCount); // the edge and the core
+            rock.Prime(6f); // the flame is still on it
+            Assert.AreEqual(2, System("Slices").particleCount);
+        }
+
+        [Test]
+        public void Rock_heated_again_is_sliced_again()
+        {
+            Rock rock = MakeRock(new Vector2(5f, 30f));
+            rock.Prime(1f);
+            rock.TickPrime(2f); // cooled down
+            Call("LateUpdate");
+            rock.Prime(1f);
+            Assert.AreEqual(4, System("Slices").particleCount);
+        }
+
+        [Test]
+        public void Slice_is_on_the_rock_and_bulges_away_from_the_flame()
+        {
+            var rock = new Vector2(5f, 30f);
+            var ship = new Vector2(20f, 25f);
+            _effects.ShowSlice(_type, rock, ship);
+            var particle = new ParticleSystem.Particle[1];
+            System("Slices").GetParticles(particle);
+            Assert.That(Vector2.Distance(particle[0].position, rock), Is.LessThan(0.01f));
+            // drawn bulging up; particles turn clockwise
+            Vector2 bulge = Quaternion.Euler(0f, 0f, -particle[0].rotation) * Vector2.up;
+            Assert.LessOrEqual(Vector2.Angle(bulge, rock - ship), 10.1f);
+        }
+
+        [Test]
+        public void Boost_leaves_a_cone_behind_the_tail_and_no_ring()
+        {
+            var tail = new Vector2(3f, 30f);
+            Vector2 facing = Vector2.right;
+            _effects.ShowBoost(tail, facing, false);
+            Assert.AreEqual(0, System("Rings").particleCount);
+            var particle = new ParticleSystem.Particle[1];
+            Assert.AreEqual(1, System("Cones").GetParticles(particle));
+            // drawn with its tip at the left end, opening right
+            Vector2 opens = Quaternion.Euler(0f, 0f, -particle[0].rotation) * Vector2.right;
+            Assert.That(Vector2.Angle(opens, -facing), Is.LessThan(0.1f));
+            Vector2 tip = (Vector2)particle[0].position - opens * (particle[0].startSize / 2f);
+            Assert.That(Vector2.Distance(tip, tail), Is.LessThan(0.01f));
+        }
+
+        [Test]
+        public void Nothing_trails_behind_the_ship()
+        {
+            Assert.IsEmpty(_effects.GetComponentsInChildren<TrailRenderer>(true));
+        }
+
+        [Test]
         public void Clang_shows()
         {
             GameEvents.RockTooCold(new Vector2(4f, 20f));
@@ -145,11 +202,14 @@ namespace KngChak.Tests
             return System("Sparks").particleCount;
         }
 
-        private void LandRock(Vector2 position)
+        private Rock MakeRock(Vector2 position)
         {
             _rock = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Prefabs/Rock.prefab"), position, Quaternion.identity);
-            typeof(Rock).GetField("_landed", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(_rock.GetComponent<Rock>(), true);
+            return _rock.GetComponent<Rock>();
         }
+
+        private void LandRock(Vector2 position) =>
+            typeof(Rock).GetField("_landed", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(MakeRock(position), true);
 
         private ParticleSystem System(string child) => _effects.transform.Find(child).GetComponent<ParticleSystem>();
 

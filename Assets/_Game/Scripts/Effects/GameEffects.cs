@@ -10,8 +10,8 @@ using Random = UnityEngine.Random;
 namespace KngChak.Effects
 {
     /// <summary>
-    /// The effects (#85): breaks, clang, planet and shield hits from GameEvents, and the boost ring and slingshot
-    /// trail from the ship's state. Adds itself when the game starts, from Resources/GameEffects, so no scene needs it.
+    /// The effects (#85): breaks, the slice on a rock that gets hot, clang, planet and shield hits from GameEvents, and
+    /// the boost cone from the ship's state. Adds itself when the game starts, from Resources/GameEffects, so no scene needs it.
     /// Every effect is emitted from a few shared particle systems with one material, to stay cheap on a phone.
     /// </summary>
     [DefaultExecutionOrder(100)] // after the ship has moved
@@ -41,7 +41,8 @@ namespace KngChak.Effects
         [SerializeField] private ParticleSystem _flashCores; // the inner colour, on top
         [SerializeField] private ParticleSystem _shards;
         [SerializeField] private ParticleSystem _sparks;
-        [SerializeField] private TrailRenderer[] _slingshotTrail;
+        [SerializeField] private ParticleSystem _slices; // curved like the front of the flame
+        [SerializeField] private ParticleSystem _cones;
 
         [Header("Breaks, in the order of BreakKind")]
         [SerializeField] private BreakLook[] _breaks =
@@ -55,6 +56,8 @@ namespace KngChak.Effects
         [Header("Other colours")]
         [SerializeField] private Color _boost = new Color32(0xff, 0xe0, 0x8a, 0xff);
         [SerializeField] private Color _slingshot = new Color32(0x5f, 0xb8, 0xff, 0xff);
+        [SerializeField] private Color _slice = new Color32(0xff, 0x3f, 0xc4, 0xff);     // PrimeGlow's magenta
+        [SerializeField] private Color _sliceCore = new Color32(0xff, 0xf1, 0xc4, 0xff);
         [SerializeField] private Color _steel = new Color32(0xdc, 0xe6, 0xf2, 0xff);
         [SerializeField] private Color _steelDark = new Color32(0x8f, 0xa3, 0xb8, 0xff);
         [SerializeField] private Color _fire = new Color32(0xff, 0x5a, 0x1f, 0xff);
@@ -65,6 +68,9 @@ namespace KngChak.Effects
         [Header("Sizes, in world units (the planet is at 0,0)")]
         [SerializeField] private float _shieldRadius = 12.4f; // where PlanetArt draws the plates
         [SerializeField] private float _tail = 1.9f;          // behind the ship's centre
+        [SerializeField] private float _sliceLength = 3.2f;   // in rock widths
+        [SerializeField] private float _boostCone = 10f;      // how long the cone behind a boost gets
+        [SerializeField] private float _slingshotCone = 13f;
 
         private ShipController _ship;
         private bool _wasBoosting;
@@ -74,6 +80,7 @@ namespace KngChak.Effects
         private int _soakedFrame = -1;
         private readonly HashSet<Rock> _landed = new HashSet<Rock>(); // landed this frame and already shown
         private int _landedFrame = -1;
+        private readonly HashSet<Rock> _hot = new HashSet<Rock>(); // primed, and already sliced
 
         /// <summary>How many particles are alive.</summary>
         public int Alive
@@ -86,7 +93,7 @@ namespace KngChak.Effects
             }
         }
 
-        private ParticleSystem[] Systems => _systems ??= new[] { _rings, _puffs, _flashes, _flashCores, _shards, _sparks };
+        private ParticleSystem[] Systems => _systems ??= new[] { _rings, _puffs, _flashes, _flashCores, _shards, _sparks, _slices, _cones };
         private ParticleSystem[] _systems;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -102,6 +109,7 @@ namespace KngChak.Effects
         private void OnEnable()
         {
             GameEvents.OnRockBroken += ShowBreak;
+            GameEvents.OnRockPrimed += HandleRockPrimed;
             GameEvents.OnRockTooCold += RememberColdRock;
             GameEvents.OnRockClanged += HandleClang;
             GameEvents.OnShieldChanged += HandleShield;
@@ -113,6 +121,7 @@ namespace KngChak.Effects
         private void OnDisable()
         {
             GameEvents.OnRockBroken -= ShowBreak;
+            GameEvents.OnRockPrimed -= HandleRockPrimed;
             GameEvents.OnRockTooCold -= RememberColdRock;
             GameEvents.OnRockClanged -= HandleClang;
             GameEvents.OnShieldChanged -= HandleShield;
@@ -123,6 +132,7 @@ namespace KngChak.Effects
 
         private void LateUpdate()
         {
+            _hot.RemoveWhere(IsCold); // so a rock that is heated again gets a new slice
             if (_ship == null) _ship = FindAnyObjectByType<ShipController>();
             if (_ship == null || Time.timeScale <= 0f) return; // a pause doesn't end the boost
 
@@ -130,23 +140,13 @@ namespace KngChak.Effects
             bool boosting = _ship.IsBoosting;
             if (boosting && !_wasBoosting) ShowBoost(tail, _ship.Facing, _ship.IsSlingshotting);
             _wasBoosting = boosting;
-
-            foreach (TrailRenderer trail in _slingshotTrail)
-            {
-                trail.transform.position = tail;
-                trail.emitting = _ship.IsSlingshotting;
-            }
         }
 
         /// <summary>Removes every effect that is still showing.</summary>
         public void Clear()
         {
             foreach (ParticleSystem system in Systems) system.Clear();
-            foreach (TrailRenderer trail in _slingshotTrail)
-            {
-                trail.emitting = false;
-                trail.Clear();
-            }
+            _hot.Clear();
             _wasBoosting = false;
         }
 
@@ -154,19 +154,28 @@ namespace KngChak.Effects
         public void ShowBreak(BreakKind kind, RockTypeDefinition rockType, Vector2 position)
         {
             BreakLook look = _breaks[Mathf.Clamp((int)kind, 0, _breaks.Length - 1)];
-            // grows slower than the rock, so a big one doesn't hide what is around it
-            float rockWidth = 2f * (rockType != null ? rockType.Size : 1f);
-            float width = Mathf.Min(Mathf.Sqrt(NormalWidth * rockWidth), MaxWidth);
+            float width = EffectWidth(rockType);
             Flash(position, width * look.Size, look.Outer, look.Inner);
             if (look.Ring > 0f) Ring(position, width * look.Ring, look.Spark);
             Sparks(position, Vector2.up, 360f, look.Sparks, 16f + 3f * width, look.Spark);
         }
 
-        /// <summary>The ring a boost or a slingshot dive leaves behind, with sparks out of the tail.</summary>
+        /// <summary>A cut across a rock that just got hot. It curves like the front of the flame, which comes from <paramref name="heat"/>.</summary>
+        public void ShowSlice(RockTypeDefinition rockType, Vector2 position, Vector2 heat)
+        {
+            float turn = Turn(Vector2.up, Spread(position - heat, 20f)); // the slash is drawn bulging up
+            float length = EffectWidth(rockType) * _sliceLength;
+            Slice(position, new Vector2(length, length), turn, _slice);
+            // 0.8 long and 0.8 x 0.8 high keeps the core on the edge's curve
+            Slice(position, new Vector2(length * 0.8f, length * 0.64f), turn, _sliceCore);
+        }
+
+        /// <summary>The cone a boost or a slingshot dive leaves behind, in the shape of the flame, with sparks out of the tail.</summary>
         public void ShowBoost(Vector2 tail, Vector2 facing, bool slingshot)
         {
             Color color = slingshot ? _slingshot : _boost;
-            Ring(tail, slingshot ? 11f : 8f, color);
+            float length = slingshot ? _slingshotCone : _boostCone;
+            Emit(_cones, tail - facing * (length / 2f), length, color, Vector2.zero, Turn(Vector2.right, -facing)); // drawn opening to the right
             Sparks(tail, -facing, 70f, slingshot ? 14 : 8, 24f, color);
         }
 
@@ -198,6 +207,17 @@ namespace KngChak.Effects
             for (int i = 0; i < 7; i++)
                 Emit(_shards, position, Random.Range(0.7f, 1.3f), _shield, Spread(direction, 160f) * Random.Range(6f, 13f), Random.Range(0f, 360f));
         }
+
+        // RockPrimed doesn't say which rock: it's the one that is primed and not sliced yet
+        private void HandleRockPrimed()
+        {
+            if (_ship == null) _ship = FindAnyObjectByType<ShipController>();
+            Vector2 heat = _ship != null ? (Vector2)_ship.transform.position : Vector2.zero;
+            foreach (Rock rock in FindObjectsByType<Rock>(FindObjectsSortMode.None))
+                if (rock.IsPrimed && !rock.IsBroken && _hot.Add(rock)) ShowSlice(rock.RockType, rock.transform.position, heat);
+        }
+
+        private static bool IsCold(Rock rock) => rock == null || !rock.IsPrimed;
 
         private void RememberColdRock(Vector2 position) => _coldRock = position;
 
@@ -247,6 +267,29 @@ namespace KngChak.Effects
             }
             position = default;
             return false;
+        }
+
+        // Grows slower than the rock, so the effect on a big one doesn't hide what is around it
+        private static float EffectWidth(RockTypeDefinition rockType)
+        {
+            float rockWidth = 2f * (rockType != null ? rockType.Size : 1f);
+            return Mathf.Min(Mathf.Sqrt(NormalWidth * rockWidth), MaxWidth);
+        }
+
+        // Particles turn clockwise
+        private static float Turn(Vector2 from, Vector2 to) => -Vector2.SignedAngle(from, to);
+
+        private void Slice(Vector2 position, Vector2 size, float turn, Color color)
+        {
+            var particle = new ParticleSystem.EmitParams
+            {
+                position = position,
+                startSize3D = new Vector3(size.x, size.y, 1f),
+                startColor = color,
+                velocity = Vector3.zero,
+                rotation = turn,
+            };
+            _slices.Emit(particle, 1);
         }
 
         private void Flash(Vector2 position, float size, Color outer, Color inner)

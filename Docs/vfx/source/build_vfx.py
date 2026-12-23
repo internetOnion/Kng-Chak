@@ -1,15 +1,16 @@
-"""Draws the effects sheet (#85): 8 frames across, 4 rows of 256 px cells. White, so Unity can tint it.
+"""Draws the effects sheet (#85): 8 frames across, 6 rows of 256 px cells. White, so Unity can tint it.
 
 Row 0: burst. Row 1: ring. Row 2: dust puff. Row 3: spark, then one plate shard.
+Row 4: curved slash. Row 5: cone, opening to the right.
 Run from the project folder: python Docs/vfx/source/build_vfx.py   (needs Pillow and numpy)
 """
 import math
 import random
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
-CELL, FRAMES, ROWS, K = 256, 8, 4, 4  # K: drawn 4 times bigger, then scaled down for smooth edges
+CELL, FRAMES, ROWS, K = 256, 8, 6, 4  # K: drawn 4 times bigger, then scaled down for smooth edges
 S = CELL * K
 C = S / 2
 MAX = S / 2 - 6 * K  # 6 px of padding, so neighbouring cells never bleed in
@@ -81,6 +82,58 @@ def puff(t):
     return im, light
 
 
+def slash(t):
+    """A curved cut, like the front of the flame. Drawn from left to right, then it gets thinner from the start."""
+    im, d = cell()
+    half = math.radians(50)     # the arc, to each side of the top
+    r = MAX / math.sin(half)    # its circle; the top of the arc is in the middle of the cell
+    head = min(1, .45 + t / .5)  # -1 to 1 along the arc
+    head = -1 + 2 * head
+    late = max(0, (t - .4) / .6)
+    tail = -1 + .9 * late ** 1.5
+    thick = .09 * MAX * (1 - .8 * late)
+    outer, inner = [], []
+    for i in range(81):
+        k = i / 80
+        a = (tail + (head - tail) * k) * half
+        w = thick * (1 - (2 * k ** 1.3 - 1) ** 2)  # pointed at both ends, widest near the head
+        for side, pts in ((w, outer), (-w, inner)):
+            pts.append((C + math.sin(a) * (r + side), C + r - math.cos(a) * (r + side)))
+    d.polygon(outer + inner[::-1], fill=255)
+    return im
+
+
+def cone(t):
+    """A shock wave in the flame's shape: an open cone with a round front. Grows, gets thinner, and lets go of its tip."""
+    im, d = cell()
+    half = 30                   # degrees to each side; the flame has 25
+    tip = C - MAX
+    grow = 1 - (1 - t) ** 2.2
+    r = (.35 + .65 * grow) * 2 * MAX
+    w = (.065 * (1 - t) ** 1.2 + .01) * 2 * MAX
+
+    def fan(x, radius, angle, fill):
+        d.pieslice((x - radius, C - radius, x + radius, C + radius), -angle, angle, fill=fill)
+
+    fan(tip, r, half, 255)
+    # the hole: the same cone, moved in by the line's width on every side
+    hole, dh = cell()
+    x = tip + w / math.sin(math.radians(half))
+    dh.pieslice((x - 4 * S, C - 4 * S, x + 4 * S, C + 4 * S), -half, half, fill=255)
+    front, df = cell()
+    df.ellipse((tip - r + w, C - r + w, tip + r - w, C + r - w), fill=255)
+    im.paste(0, mask=ImageChops.multiply(hole, front))
+    if t > .1:
+        gone = r * .85 * ((t - .1) / .9) ** .7
+        d = ImageDraw.Draw(im)
+        d.ellipse((tip - gone, C - gone, tip + gone, C + gone), fill=0)
+    if t > .55:
+        gap = (t - .55) / .45 * 8
+        for a in (-19, -5, 9, 23):
+            d.pieslice((tip - 2 * S, C - 2 * S, tip + 2 * S, C + 2 * S), a - gap / 2, a + gap / 2, fill=0)
+    return im
+
+
 def small(shape):
     im, d = cell()
     if shape == 0:    # spark: a diamond, stretched along its flight in Unity
@@ -104,6 +157,8 @@ for f in range(FRAMES):
     alpha, light = puff(t * .93)
     sheet[2 * CELL:3 * CELL, x, 3] = down(alpha)
     sheet[2 * CELL:3 * CELL, x, :3] = (185 + 70 * down(light) / 255)[..., None]
-    sheet[3 * CELL:, x, 3] = down(small(f))
+    sheet[3 * CELL:4 * CELL, x, 3] = down(small(f))
+    sheet[4 * CELL:5 * CELL, x, 3] = down(slash(t))
+    sheet[5 * CELL:, x, 3] = down(cone(t))
 Image.fromarray(sheet).save(OUT)
 print("wrote", OUT, sheet.shape)
