@@ -19,6 +19,8 @@ namespace KngChak.Effects
     {
         public const string PrefabPath = "GameEffects"; // in a Resources folder
 
+        private const float NormalWidth = 2.8f; // of a plain rock, in world units
+
         /// <summary>How one kind of break looks.</summary>
         [Serializable]
         public class BreakLook
@@ -46,7 +48,7 @@ namespace KngChak.Effects
             new BreakLook { Outer = new Color32(0x8f, 0xa8, 0xb8, 0xff), Inner = new Color32(0xdf, 0xee, 0xf5, 0xff), Spark = new Color32(0xdf, 0xee, 0xf5, 0xff), Size = 2f, Sparks = 8 },
             new BreakLook { Outer = new Color32(0xff, 0x9d, 0x2e, 0xff), Inner = new Color32(0xff, 0xe0, 0x8a, 0xff), Spark = new Color32(0xff, 0xe0, 0x8a, 0xff), Size = 2.4f, Sparks = 12 },
             new BreakLook { Outer = new Color32(0x2b, 0x5f, 0xe0, 0xff), Inner = new Color32(0x7f, 0xe6, 0xff, 0xff), Spark = new Color32(0x7f, 0xe6, 0xff, 0xff), Size = 2.6f, Ring = 3.4f, Sparks = 14 },
-            new BreakLook { Outer = new Color32(0xff, 0x3f, 0xc4, 0xff), Inner = Color.white, Spark = new Color32(0xff, 0xd7, 0x5a, 0xff), Size = 3.6f, Ring = 5.5f, Sparks = 26 },
+            new BreakLook { Outer = new Color32(0xff, 0x3f, 0xc4, 0xff), Inner = Color.white, Spark = new Color32(0xff, 0xd7, 0x5a, 0xff), Size = 3f, Ring = 4.5f, Sparks = 26 },
         };
 
         [Header("Other colours")]
@@ -151,7 +153,8 @@ namespace KngChak.Effects
         public void ShowBreak(BreakKind kind, RockTypeDefinition rockType, Vector2 position)
         {
             BreakLook look = _breaks[Mathf.Clamp((int)kind, 0, _breaks.Length - 1)];
-            float width = 2f * (rockType != null ? rockType.Size : 1f);
+            // grows slower than the rock, so a big one doesn't hide what is around it
+            float width = Mathf.Sqrt(NormalWidth * 2f * (rockType != null ? rockType.Size : 1f));
             Flash(position, width * look.Size, look.Outer, look.Inner);
             if (look.Ring > 0f) Ring(position, width * look.Ring, look.Spark);
             Sparks(position, Vector2.up, 360f, look.Sparks, 16f + 3f * width, look.Spark);

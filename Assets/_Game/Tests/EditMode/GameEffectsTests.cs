@@ -54,6 +54,20 @@ namespace KngChak.Tests
         }
 
         [Test]
+        public void Biggest_effect_leaves_most_of_the_screen_free()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:RockTypeDefinition"))
+            {
+                var type = AssetDatabase.LoadAssetAtPath<RockTypeDefinition>(AssetDatabase.GUIDToAssetPath(guid));
+                _effects.Clear();
+                GameEvents.RockBroken(BreakKind.Perfect, type, Vector2.zero);
+                var ring = new ParticleSystem.Particle[1];
+                System("Rings").GetParticles(ring);
+                Assert.LessOrEqual(ring[0].startSize, 70f / 4f, type.name); // the screen is 70 units high
+            }
+        }
+
+        [Test]
         public void Clang_shows()
         {
             GameEvents.RockTooCold(new Vector2(4f, 20f));

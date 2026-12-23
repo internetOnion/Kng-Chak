@@ -29277,8 +29277,8 @@ MonoBehaviour:
   - Outer: {r: 1, g: 0.24705882, b: 0.76862746, a: 1}
     Inner: {r: 1, g: 1, b: 1, a: 1}
     Spark: {r: 1, g: 0.84313726, b: 0.3529412, a: 1}
-    Size: 3.6
-    Ring: 5.5
+    Size: 3
+    Ring: 4.5
     Sparks: 26
   _boost: {r: 1, g: 0.8784314, b: 0.5411765, a: 1}
   _slingshot: {r: 0.37254903, g: 0.72156864, b: 1, a: 1}
