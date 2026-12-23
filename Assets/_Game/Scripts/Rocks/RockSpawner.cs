@@ -11,6 +11,7 @@ namespace KngChak.Rocks
     /// never more than MaxInFlight at once. WaveDirector tells it which wave to play. It
     /// raises GameEvents.WaveStarted, and GameEvents.WaveCleared once every rock is spawned and gone.
     /// A rock that splits (cluster) leaves its pieces in the same wave, so they have to go too.
+    /// So does the wave's bonus rock (golden), which comes on top of its rock count.
     /// The radar and threat chevron read ActiveRocks and SoonestImpact.
     /// </summary>
     public class RockSpawner : MonoBehaviour
@@ -25,6 +26,7 @@ namespace KngChak.Rocks
         private int _waveNumber;
         private float _timer;
         private int _spawned;      // rocks spawned so far in this wave
+        private int _bonusIndex;   // the bonus rock comes together with this rock of the wave; -1: none
         private float _heading;    // degrees; where the first side of the section playing now is
         private bool _running;     // true from WaveStarted until WaveCleared or game over
         private PlanetHealth _planet;
@@ -49,6 +51,7 @@ namespace KngChak.Rocks
 
         /// <summary>
         /// The rock that will hit the planet first, or null when no rock is going to hit.
+        /// A golden rock never counts: it does no damage.
         /// It can change from frame to frame, because rock types fall at different speeds.
         /// </summary>
         public Rock SoonestImpact
@@ -59,6 +62,7 @@ namespace KngChak.Rocks
                 float soonestTime = float.PositiveInfinity;
                 foreach (Rock rock in ActiveRocks)
                 {
+                    if (rock.RockType != null && rock.RockType.PerfectOnly) continue;
                     float time = rock.TimeToImpact;
                     if (time >= soonestTime) continue;
                     soonest = rock;
@@ -147,6 +151,7 @@ namespace KngChak.Rocks
             _rockInFlight.Clear();
 
             _spawned = 0;
+            _bonusIndex = wave.RollBonusIndex();
             _timer = 0f;   // first rock right away
             _running = true;
             GameEvents.WaveHint(wave.Hint);
@@ -170,12 +175,17 @@ namespace KngChak.Rocks
 
         private void spawnRock()
         {
-            float angle = NextAngle() * Mathf.Deg2Rad;
-            Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
-            Vector2 position = Center + direction * SpawnRadius;
-
-            AddRock(_wave.TypeFor(_spawned), position);
+            AddRock(_wave.TypeFor(_spawned), EdgePoint(NextAngle()));
+            // on top of the wave's own rocks, so it may go over MaxInFlight like a cluster's pieces
+            if (_spawned == _bonusIndex) AddRock(_wave.BonusRock, EdgePoint(Random.Range(0f, 360f)));
             _spawned++;
+        }
+
+        // The spawn point at this angle around the planet
+        private Vector2 EdgePoint(float degrees)
+        {
+            float angle = degrees * Mathf.Deg2Rad;
+            return Center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * SpawnRadius;
         }
 
         // Degrees around the planet for the next rock. Each section picks a new heading, so its sides can't be learned.
