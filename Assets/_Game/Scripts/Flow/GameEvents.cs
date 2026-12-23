@@ -156,11 +156,14 @@ namespace KngChak.Flow
         /// <summary>
         /// Fired when the player keeps going after a win: the same run carries on with endless waves.
         /// Ignored until the last wave of the run is cleared.
-        /// Producers: the win screen's Keep going button, through GameFlow (#75, not raised yet)
+        /// Producers: GameFlow (the win screen's Keep going button)
         /// Consumers: WaveDirector
         /// </summary>
         public static event Action OnEndlessRequested;
         public static void EndlessRequested() => OnEndlessRequested?.Invoke();
+
+        /// <summary>True when something (WaveDirector) can carry the run on into endless. Without it, the win screen doesn't offer it.</summary>
+        public static bool HasEndless => OnEndlessRequested != null;
 
         /// <summary>
         /// Fired when planet HP reaches zero. Game is lost.
