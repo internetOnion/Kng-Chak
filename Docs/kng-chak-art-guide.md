@@ -73,7 +73,7 @@ Anything whose colour changes in play is drawn **white or greyscale** and tinted
 **Phase 1: style tile.** One mock at real phone size: the Ember planet, the ship, all 5 rock types and the flame. Check it on a phone before making the rest. See [Docs/style-tile](style-tile/README.md).
 
 **Phase 2: Ember gameplay**
-- [ ] Dragon ship: the model and its cruise and dash roll animation are done. Still to do: put it in the game (deferred), with a cue for when the spear is out
+- [x] Dragon ship: cruise and dash roll, in the game as rendered frames
 - [x] Rocks: shard, rock, comet (+ tail), iron, cluster, 3 shape variants each, a prime mask, 2–4 break pieces
 - [x] Ember planet: surface, clouds, buildings, shadow, atmosphere, shield ring
 - [x] Backdrop: Ember nebula, 2 star layers
