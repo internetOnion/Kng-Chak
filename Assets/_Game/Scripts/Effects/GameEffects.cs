@@ -20,6 +20,7 @@ namespace KngChak.Effects
         public const string PrefabPath = "GameEffects"; // in a Resources folder
 
         private const float NormalWidth = 2.8f; // of a plain rock, in world units
+        private const float MaxWidth = 3.8f;    // a break never looks bigger than on a rock this wide, not even the Inferno's core
 
         /// <summary>How one kind of break looks.</summary>
         [Serializable]
@@ -154,7 +155,8 @@ namespace KngChak.Effects
         {
             BreakLook look = _breaks[Mathf.Clamp((int)kind, 0, _breaks.Length - 1)];
             // grows slower than the rock, so a big one doesn't hide what is around it
-            float width = Mathf.Sqrt(NormalWidth * 2f * (rockType != null ? rockType.Size : 1f));
+            float rockWidth = 2f * (rockType != null ? rockType.Size : 1f);
+            float width = Mathf.Min(Mathf.Sqrt(NormalWidth * rockWidth), MaxWidth);
             Flash(position, width * look.Size, look.Outer, look.Inner);
             if (look.Ring > 0f) Ring(position, width * look.Ring, look.Spark);
             Sparks(position, Vector2.up, 360f, look.Sparks, 16f + 3f * width, look.Spark);
