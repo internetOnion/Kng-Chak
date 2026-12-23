@@ -36,13 +36,16 @@ Everything we make lives in `Assets/_Game/`. Don't put files directly in `Assets
 | Folder            | What goes in it                                                             |
 | ----------------- | --------------------------------------------------------------------------- |
 | `Art/`            | Sprites, split into `Backgrounds`, `Planets`, `Rocks`, `Ships`, `UI`, `VFX` |
-| `Data/`           | Data assets: `ArenaConfig`, `Rocks/`, `Waves/`, the ship controls (`Ship`)  |
+| `Audio/`          | Music, sound effects and the audio mixer                                    |
+| `Data/`           | Data assets: `ArenaConfig`, `CombatConfig`, `ShipConfig`, `Rocks/`, `Waves/`, and the ship controls (`Ship`) |
 | `Fonts/`          | Font files and TextMeshPro font assets                                      |
 | `Prefabs/`        | Every object in the game is a prefab (Planet, Ship, rocks, …)               |
+| `Resources/`      | Assets the code loads by itself: `Backdrop`, `SoundBank`, `UiArt`            |
 | `_Scenes/`        | `Arena` (the shared game scene) and `Sandbox/` (one test scene per person)  |
 | `Scripts/`        | All C# code (`KngChak.Runtime` assembly), split by area: `Arena`, `Data`, … |
 | `Scripts/Editor/` | Editor-only tools (`KngChak.Editor` assembly, never in the phone build)     |
-| `Shaders/`        | Shader Graphs and materials for effects (flame, rings, glow)                |
+| `Shaders/`        | Shaders for effects (the flame)                                             |
+| `Tests/`          | EditMode tests; run them in Unity's Test Runner                             |
 
 Outside `_Game`: `Assets/Settings/` holds the URP and Input System settings (don't move it), and `Docs/` at the repo root holds the team docs.
 
@@ -50,6 +53,8 @@ Outside `_Game`: `Assets/Settings/` holds the URP and Input System settings (don
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): setup, workflow and team rules. **Read it before your first commit.**
 - [Art guide](Docs/kng-chak-art-guide.md): style, palette, sizes, file names, sorting layers
+- [Game design document](Docs/kng-chak-gdd.html): the game in a few pages. Open it in a browser from your copy of the repo
+- [Upgrade cards spec](Docs/upgrade-cards-spec.md): on hold for now
 - [Design doc (Google Doc)](https://docs.google.com/document/d/1-vzbE6LcHQEDjmcx1szRkzakfpakmHI4E8A8iBscnC0/edit): the full game design
 - [Web prototype](https://claude.ai/artifact/Lw1S4YxvqTmsVDobWLrnEz): play the design before we build it in Unity
 

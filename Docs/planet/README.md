@@ -8,8 +8,8 @@ The surface spins flat in the game, like a wheel, so ice caps at the top and bot
 
 To try the layers and the shield amount, open `preview.html` in a browser from your copy of the repo.
 
-## Flat or smooth?
-The art guide asks for flat shapes in 2 or 3 tones. This planet is smooth and more realistic, closer to the dragon ship (#80). Both planets with the same dragon and rocks:
+## Why it's smooth
+Most of the game's art is flat shapes in 2 or 3 tones. This planet is smooth and more realistic, closer to the dragon ship (#80). Both versions with the same dragon and rocks:
 
 ![The flat and the smooth planet side by side](preview_compare.png)
 

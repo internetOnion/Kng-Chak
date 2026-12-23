@@ -339,5 +339,5 @@
 <text x="1060" y="2222" class="t" font-size="18" text-anchor="start">ice #dfeef5</text>
 <rect x="1260" y="2104" width="180" height="90" fill="#4fd8e8" stroke="#2c3563" stroke-width="2"/>
 <text x="1260" y="2222" class="t" font-size="18" text-anchor="start">atmosphere #4fd8e8</text>
-<text x="60" y="2280" class="t" font-size="20" text-anchor="start">Planet land and ocean shown in colour here; they're exported greyscale and tinted per district (#42).</text>
+<text x="60" y="2280" class="t" font-size="20" text-anchor="start">Planet land and ocean are exported in colour and not tinted in Unity: there's only one planet.</text>
 </svg>

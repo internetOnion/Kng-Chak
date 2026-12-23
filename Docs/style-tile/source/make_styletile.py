@@ -417,7 +417,7 @@ def tile(font_dir):
         x = px0 + i * 200
         o.append(f'<rect x="{x}" y="{py0 + 24}" width="180" height="90" fill="{c}" stroke="#2c3563" stroke-width="2"/>')
         o.append(text(x, py0 + 142, "t", 18, f"{n} {c}"))
-    o.append(text(px0, py0 + 200, "t", 20, "Planet land and ocean shown in colour here; they're exported greyscale and tinted per district (#42)."))
+    o.append(text(px0, py0 + 200, "t", 20, "Planet land and ocean are exported in colour and not tinted in Unity: there's only one planet."))
     o.append("</svg>")
     return "\n".join(o)
 
