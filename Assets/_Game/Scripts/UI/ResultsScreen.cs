@@ -15,6 +15,8 @@ namespace KngChak.UI
     public class ResultsScreen : MonoBehaviour
     {
         private const float TapDelay = 0.5f;   // seconds, like GameFlow's
+        private const float WinDelay = 1.9f;   // the Inferno blows up first (InfernoBlast)
+        private const float FadeSeconds = 0.4f;
 
         [SerializeField] private GameFlow _flow;
         [Tooltip("Atomic Age (the .ttf): the headline. Empty or missing = Unity's built-in font.")]
@@ -27,6 +29,7 @@ namespace KngChak.UI
         private string _unlocked = "";
         private bool _finished;   // the player chose Finish on the win screen
         private float _tapsAt;    // unscaled time; the buttons ignore taps before this
+        private float _appearAt;  // unscaled time; the screen fades in from here
 
         private GameObject _root;
         private Text _headline;
@@ -72,7 +75,9 @@ namespace KngChak.UI
         // The buttons wait a moment, so a boost tap that lands just as the run ends doesn't press one
         private void Update()
         {
-            if (IsShowing) _group.blocksRaycasts = Time.unscaledTime >= _tapsAt;
+            if (!IsShowing) return;
+            _group.blocksRaycasts = Time.unscaledTime >= _tapsAt;
+            _group.alpha = Mathf.Clamp01((Time.unscaledTime - _appearAt) / FadeSeconds);
         }
 
         public void Show(GameFlow.State state)
@@ -92,7 +97,10 @@ namespace KngChak.UI
                 _finished = false;
                 return;
             }
-            HoldTaps();
+            float delay = state == GameFlow.State.WaveCleared ? WinDelay : 0f;
+            _appearAt = Time.unscaledTime + delay;
+            _group.alpha = 0f;
+            HoldTaps(delay);
             ShowButtons();
 
             if (!_recorded)
@@ -116,9 +124,9 @@ namespace KngChak.UI
             ShowButtons();
         }
 
-        private void HoldTaps()
+        private void HoldTaps(float extra = 0f)
         {
-            _tapsAt = Time.unscaledTime + TapDelay;
+            _tapsAt = Time.unscaledTime + extra + TapDelay;
             _group.blocksRaycasts = false;
         }
 

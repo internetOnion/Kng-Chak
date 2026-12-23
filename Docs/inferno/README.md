@@ -35,8 +35,14 @@ In the game, at 1920 x 1080 (a mock-up made from the sprites, not a Unity screen
 ## Sizes
 The body is about 8 units in radius (the planet is 10), and the plate spikes reach 11.5. The core is about 3.8. The flames reach about 15 in front and up to 24 behind, and are only decoration. In the game the boss hits the planet when its 8-unit body touches it, a plate's hit circle is 3 units and the core's 3.8. These are in `Data/InfernoConfig`.
 
-## Not here yet
-Break pieces and bursts for the plates and the core belong to the effects in #85.
+## How it breaks
+![The planet hit, plates breaking, the core opening, and the boss blowing up](preview_breaking.png)
+
+- **Plates and core:** each plate breaks into 3 chunks, and each of the first two cracks in the core throws off 3 chips. `RockArt` launches them, as it does for the rocks.
+- **The end** (`InfernoBlast`, on the `GameEffects` prefab): the boss shakes and draws in its fire for 0.3 seconds, blows apart in 8 chunks, and two smaller blasts follow. The last one breaks the core. The times match `kc_sfx_inferno_explode`.
+- The run is already won at that point and time is frozen, so the blast runs on unscaled time. The win screen fades in after 1.9 seconds.
+- **On the planet:** an impact shows where the boss touches it, with a ring round the whole planet.
+- `source/cut_pieces.py` cuts the pieces from the finished sprites. `sprites/inferno_pieces.json` has the place of each one.
 
 ## Files
 - `prototype/kc_inferno.blend` has the three phases side by side, with 3D fire all round each one. Press Space to see it burn. Its flames differ a little from the sprites, which are drawn flat for the view from above.

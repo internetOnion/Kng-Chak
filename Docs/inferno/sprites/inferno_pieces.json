@@ -1,0 +1,163 @@
+{
+ "kc_inferno_plate_1": [
+  {
+   "sprite": "kc_inferno_plate_1_piece1",
+   "x": 1.625,
+   "y": 1.156
+  },
+  {
+   "sprite": "kc_inferno_plate_1_piece2",
+   "x": 0.609,
+   "y": -1.656
+  },
+  {
+   "sprite": "kc_inferno_plate_1_piece3",
+   "x": -1.938,
+   "y": 0.094
+  }
+ ],
+ "kc_inferno_plate_2": [
+  {
+   "sprite": "kc_inferno_plate_2_piece1",
+   "x": -0.969,
+   "y": -1.375
+  },
+  {
+   "sprite": "kc_inferno_plate_2_piece2",
+   "x": -0.5,
+   "y": 1.75
+  },
+  {
+   "sprite": "kc_inferno_plate_2_piece3",
+   "x": 1.625,
+   "y": -0.438
+  }
+ ],
+ "kc_inferno_plate_3": [
+  {
+   "sprite": "kc_inferno_plate_3_piece1",
+   "x": -1.688,
+   "y": -0.438
+  },
+  {
+   "sprite": "kc_inferno_plate_3_piece2",
+   "x": -0.188,
+   "y": 1.75
+  },
+  {
+   "sprite": "kc_inferno_plate_3_piece3",
+   "x": 1.609,
+   "y": -1.203
+  }
+ ],
+ "kc_inferno_plate_4": [
+  {
+   "sprite": "kc_inferno_plate_4_piece1",
+   "x": -1.094,
+   "y": 1.547
+  },
+  {
+   "sprite": "kc_inferno_plate_4_piece2",
+   "x": 1.953,
+   "y": 0.531
+  },
+  {
+   "sprite": "kc_inferno_plate_4_piece3",
+   "x": -1.266,
+   "y": -1.625
+  }
+ ],
+ "kc_inferno_plate_5": [
+  {
+   "sprite": "kc_inferno_plate_5_piece1",
+   "x": -1.672,
+   "y": 0.484
+  },
+  {
+   "sprite": "kc_inferno_plate_5_piece2",
+   "x": 1.078,
+   "y": 1.359
+  },
+  {
+   "sprite": "kc_inferno_plate_5_piece3",
+   "x": 0.531,
+   "y": -1.859
+  }
+ ],
+ "kc_inferno_plate_6": [
+  {
+   "sprite": "kc_inferno_plate_6_piece1",
+   "x": -0.719,
+   "y": 1.766
+  },
+  {
+   "sprite": "kc_inferno_plate_6_piece2",
+   "x": 1.703,
+   "y": -0.656
+  },
+  {
+   "sprite": "kc_inferno_plate_6_piece3",
+   "x": -0.969,
+   "y": -1.453
+  }
+ ],
+ "kc_inferno_core": [
+  {
+   "sprite": "kc_inferno_core_piece1",
+   "x": 0.978,
+   "y": 1.797
+  },
+  {
+   "sprite": "kc_inferno_core_piece2",
+   "x": 0.978,
+   "y": -1.757
+  },
+  {
+   "sprite": "kc_inferno_core_piece3",
+   "x": -1.72,
+   "y": 0.04
+  }
+ ],
+ "kc_inferno_body": [
+  {
+   "sprite": "kc_inferno_body_piece1",
+   "x": 3.078,
+   "y": -4.906
+  },
+  {
+   "sprite": "kc_inferno_body_piece2",
+   "x": -3.25,
+   "y": -4.891
+  },
+  {
+   "sprite": "kc_inferno_body_piece3",
+   "x": -5.047,
+   "y": -1.469
+  },
+  {
+   "sprite": "kc_inferno_body_piece4",
+   "x": -4.375,
+   "y": 3.984
+  },
+  {
+   "sprite": "kc_inferno_body_piece5",
+   "x": 0.25,
+   "y": 5.188
+  },
+  {
+   "sprite": "kc_inferno_body_piece6",
+   "x": 4.594,
+   "y": 3.781
+  },
+  {
+   "sprite": "kc_inferno_body_piece7",
+   "x": 5.297,
+   "y": -1.562
+  },
+  {
+   "sprite": "kc_inferno_body_piece8",
+   "x": 0.047,
+   "y": -0.266
+  }
+ ]
+}
