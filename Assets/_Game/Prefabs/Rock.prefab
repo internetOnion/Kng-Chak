@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3661968769928408587}
   - component: {fileID: 7995428138884740248}
   - component: {fileID: 2492367290121980541}
+  - component: {fileID: 5183920174406617283}
   m_Layer: 0
   m_Name: Rock
   m_TagString: Untagged
@@ -171,3 +172,18 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &5183920174406617283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8878233311510404428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7c7c2e85c9a524bacccfe3f071c61ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.Rocks.RockArt
+  _pieceSpeed: 7
+  _pieceSpinDeg: 240
+  _pieceSeconds: 0.8
