@@ -1,0 +1,2457 @@
+fileFormatVersion: 2
+guid: 7dfef2b868ce2cd429c5d8b30b172471
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2676555326099930893
+    second: kc_vfx_sheet_0
+  - first:
+      213: -8048849065548360608
+    second: kc_vfx_sheet_1
+  - first:
+      213: 6615456270093497516
+    second: kc_vfx_sheet_2
+  - first:
+      213: -985873836154380557
+    second: kc_vfx_sheet_3
+  - first:
+      213: -106640375531548416
+    second: kc_vfx_sheet_4
+  - first:
+      213: -2076236707795120870
+    second: kc_vfx_sheet_5
+  - first:
+      213: -8141609449879035589
+    second: kc_vfx_sheet_6
+  - first:
+      213: 8062359332765508176
+    second: kc_vfx_sheet_7
+  - first:
+      213: 7694613970218028381
+    second: kc_vfx_sheet_8
+  - first:
+      213: 343917376012722099
+    second: kc_vfx_sheet_9
+  - first:
+      213: 4837597421537774496
+    second: kc_vfx_sheet_10
+  - first:
+      213: 3136590629618346679
+    second: kc_vfx_sheet_11
+  - first:
+      213: -3915325589945995197
+    second: kc_vfx_sheet_12
+  - first:
+      213: 1893099872950357844
+    second: kc_vfx_sheet_13
+  - first:
+      213: 9154584502035587034
+    second: kc_vfx_sheet_14
+  - first:
+      213: 1339212453315962611
+    second: kc_vfx_sheet_15
+  - first:
+      213: 9122311624781480222
+    second: kc_vfx_sheet_16
+  - first:
+      213: 4212555048019293933
+    second: kc_vfx_sheet_17
+  - first:
+      213: -6917983130689891465
+    second: kc_vfx_sheet_18
+  - first:
+      213: 5394869283906131241
+    second: kc_vfx_sheet_19
+  - first:
+      213: -6638212505403017286
+    second: kc_vfx_sheet_20
+  - first:
+      213: -2233736857790761811
+    second: kc_vfx_sheet_21
+  - first:
+      213: -3720327589372089964
+    second: kc_vfx_sheet_22
+  - first:
+      213: 4388255729906504062
+    second: kc_vfx_sheet_23
+  - first:
+      213: 2160017325790073446
+    second: kc_vfx_sheet_24
+  - first:
+      213: -1155609721336488792
+    second: kc_vfx_sheet_25
+  - first:
+      213: 3476446331534168752
+    second: kc_vfx_sheet_26
+  - first:
+      213: -4368879117174774195
+    second: kc_vfx_sheet_27
+  - first:
+      213: -5614404439549757411
+    second: kc_vfx_sheet_28
+  - first:
+      213: 6904104967989886265
+    second: kc_vfx_sheet_29
+  - first:
+      213: -8999824907358048988
+    second: kc_vfx_sheet_30
+  - first:
+      213: -7850168442418472791
+    second: kc_vfx_sheet_31
+  - first:
+      213: 3022267447251438503
+    second: kc_vfx_sheet_32
+  - first:
+      213: -759022967235209333
+    second: kc_vfx_sheet_33
+  - first:
+      213: -934152989780735649
+    second: kc_vfx_sheet_34
+  - first:
+      213: -6074401962673522293
+    second: kc_vfx_sheet_35
+  - first:
+      213: 5414149149410055165
+    second: kc_vfx_sheet_36
+  - first:
+      213: 7087212026696405855
+    second: kc_vfx_sheet_37
+  - first:
+      213: 7331903594805117720
+    second: kc_vfx_sheet_38
+  - first:
+      213: 4534227132952970183
+    second: kc_vfx_sheet_39
+  - first:
+      213: 6601138583770595391
+    second: kc_vfx_sheet_40
+  - first:
+      213: 2398438374773740349
+    second: kc_vfx_sheet_41
+  - first:
+      213: 6866164878907721471
+    second: kc_vfx_sheet_42
+  - first:
+      213: -6560491698887792674
+    second: kc_vfx_sheet_43
+  - first:
+      213: -5664784280255139032
+    second: kc_vfx_sheet_44
+  - first:
+      213: -7827956661800851743
+    second: kc_vfx_sheet_45
+  - first:
+      213: 2774903047067750475
+    second: kc_vfx_sheet_46
+  - first:
+      213: 2342004662230350504
+    second: kc_vfx_sheet_47
+  - first:
+      213: -8076210119977067996
+    second: kc_vfx_sheet_48
+  - first:
+      213: 8748813615482926361
+    second: kc_vfx_sheet_49
+  - first:
+      213: 6051035654620274575
+    second: kc_vfx_sheet_50
+  - first:
+      213: 1667220856676179348
+    second: kc_vfx_sheet_51
+  - first:
+      213: -2841275075966671719
+    second: kc_vfx_sheet_52
+  - first:
+      213: 4119958936327370562
+    second: kc_vfx_sheet_53
+  - first:
+      213: -5861507687053108295
+    second: kc_vfx_sheet_54
+  - first:
+      213: -6587210665328149306
+    second: kc_vfx_sheet_55
+  - first:
+      213: -5262624432793845012
+    second: kc_vfx_sheet_56
+  - first:
+      213: -6701635182946626523
+    second: kc_vfx_sheet_57
+  - first:
+      213: 3986953722807742157
+    second: kc_vfx_sheet_58
+  - first:
+      213: -7632819179767782231
+    second: kc_vfx_sheet_59
+  - first:
+      213: 896762471952623571
+    second: kc_vfx_sheet_60
+  - first:
+      213: 6982117711579216131
+    second: kc_vfx_sheet_61
+  - first:
+      213: -3999545653982091028
+    second: kc_vfx_sheet_62
+  - first:
+      213: -8560005279206927854
+    second: kc_vfx_sheet_63
+  - first:
+      213: -3801614518938239053
+    second: kc_vfx_sheet_64
+  - first:
+      213: 8806820806935498845
+    second: kc_vfx_sheet_65
+  - first:
+      213: 7264021005197075014
+    second: kc_vfx_sheet_66
+  - first:
+      213: -1889926294178944613
+    second: kc_vfx_sheet_67
+  - first:
+      213: 7764369150538324194
+    second: kc_vfx_sheet_68
+  - first:
+      213: -3162762630292005796
+    second: kc_vfx_sheet_69
+  - first:
+      213: 7120912229192368340
+    second: kc_vfx_sheet_70
+  - first:
+      213: 5543256836818845827
+    second: kc_vfx_sheet_71
+  - first:
+      213: 248605060789062462
+    second: kc_vfx_sheet_72
+  - first:
+      213: 6569018895853070921
+    second: kc_vfx_sheet_73
+  - first:
+      213: -540128525226514521
+    second: kc_vfx_sheet_74
+  - first:
+      213: -5550713667665097786
+    second: kc_vfx_sheet_75
+  - first:
+      213: 2092950428274642605
+    second: kc_vfx_sheet_76
+  - first:
+      213: -7307729127432318307
+    second: kc_vfx_sheet_77
+  - first:
+      213: -153437144721444942
+    second: kc_vfx_sheet_78
+  - first:
+      213: 737598707657710752
+    second: kc_vfx_sheet_79
+  - first:
+      213: 8644555381885026759
+    second: kc_vfx_sheet_80
+  - first:
+      213: -6369098543219788214
+    second: kc_vfx_sheet_81
+  - first:
+      213: 2024347965987037762
+    second: kc_vfx_sheet_82
+  - first:
+      213: -8394174793958860591
+    second: kc_vfx_sheet_83
+  - first:
+      213: -8478817969869129870
+    second: kc_vfx_sheet_84
+  - first:
+      213: 4206797101420098253
+    second: kc_vfx_sheet_85
+  - first:
+      213: 5406458294718329701
+    second: kc_vfx_sheet_86
+  - first:
+      213: -7873644963231905077
+    second: kc_vfx_sheet_87
+  - first:
+      213: -5843877502195145104
+    second: kc_vfx_sheet_88
+  - first:
+      213: 7216938984464672095
+    second: kc_vfx_sheet_89
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: kc_vfx_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 823
+        width: 152
+        height: 151
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f04226ac17fadad0800000000000000
+      internalID: -2676555326099930893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 810
+        width: 182
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06451456b6ebc4090800000000000000
+      internalID: -8048849065548360608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 801
+        width: 201
+        height: 197
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca4bd0e6d62decb50800000000000000
+      internalID: 6615456270093497516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 795
+        width: 213
+        height: 209
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fe9aaa28f87152f0800000000000000
+      internalID: -985873836154380557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 792
+        width: 218
+        height: 215
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0015ab9b423258ef0800000000000000
+      internalID: -106640375531548416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 863
+        width: 131
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1dce32f6b9bf23e0800000000000000
+      internalID: -2076236707795120870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 1703
+        y: 941
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b312ff76751330f80800000000000000
+      internalID: -8141609449879035589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 1869
+        y: 961
+        width: 36
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0522b01d81143ef60800000000000000
+      internalID: 8062359332765508176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 1916
+        y: 967
+        width: 26
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5d8a9a53a2c8ca60800000000000000
+      internalID: 7694613970218028381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 1966
+        y: 950
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf92550807d5c400800000000000000
+      internalID: 343917376012722099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 842
+        width: 113
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0abca156939922340800000000000000
+      internalID: 4837597421537774496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 1613
+        y: 791
+        width: 166
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ba683c2f88678b20800000000000000
+      internalID: 3136590629618346679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 1842
+        y: 932
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 340b547ce18f9a9c0800000000000000
+      internalID: -3915325589945995197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 1814
+        y: 897
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45f0b8bed44a54a10800000000000000
+      internalID: 1893099872950357844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 1996
+        y: 878
+        width: 39
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adf902ef91e9b0f70800000000000000
+      internalID: 9154584502035587034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 1591
+        y: 837
+        width: 22
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f66dae71a6d59210800000000000000
+      internalID: 1339212453315962611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 1827
+        y: 867
+        width: 19
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1144853716f89e70800000000000000
+      internalID: 9122311624781480222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 1989
+        y: 866
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de6f7f14f70067a30800000000000000
+      internalID: 4212555048019293933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_18
+      rect:
+        serializedVersion: 2
+        x: 1846
+        y: 839
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7739515eef26eff90800000000000000
+      internalID: -6917983130689891465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_19
+      rect:
+        serializedVersion: 2
+        x: 1958
+        y: 791
+        width: 28
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92514ecc70d6eda40800000000000000
+      internalID: 5394869283906131241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_20
+      rect:
+        serializedVersion: 2
+        x: 1993
+        y: 830
+        width: 33
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab7b5e7a5e450e3a0800000000000000
+      internalID: -6638212505403017286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_21
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 795
+        width: 34
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da43fa5a92c2001e0800000000000000
+      internalID: -2233736857790761811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_22
+      rect:
+        serializedVersion: 2
+        x: 1914
+        y: 794
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4992463c4cdbe5cc0800000000000000
+      internalID: -3720327589372089964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_23
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 716
+        width: 98
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7156ac165736ec30800000000000000
+      internalID: 4388255729906504062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_24
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 709
+        width: 50
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6621864405ce9fd10800000000000000
+      internalID: 2160017325790073446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_25
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 730
+        width: 89
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ac10c4c41376ffe0800000000000000
+      internalID: -1155609721336488792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_26
+      rect:
+        serializedVersion: 2
+        x: 1447
+        y: 722
+        width: 38
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b2ddcff481de3030800000000000000
+      internalID: 3476446331534168752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_27
+      rect:
+        serializedVersion: 2
+        x: 1604
+        y: 740
+        width: 75
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d46ec2a179f9e53c0800000000000000
+      internalID: -4368879117174774195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_28
+      rect:
+        serializedVersion: 2
+        x: 1714
+        y: 733
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d18b24b98e0a512b0800000000000000
+      internalID: -5614404439549757411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_29
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 747
+        width: 58
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93dfb0d83ee40df50800000000000000
+      internalID: 6904104967989886265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_30
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 575
+        width: 130
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42de53c0ee23a1380800000000000000
+      internalID: -8999824907358048988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_31
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 555
+        width: 170
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a85aa2c4699e0390800000000000000
+      internalID: -7850168442418472791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_32
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 539
+        width: 202
+        height: 202
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ab06a90b3041f920800000000000000
+      internalID: 3022267447251438503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_33
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 661
+        width: 47
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87159df1a86775f0800000000000000
+      internalID: -759022967235209333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_34
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 648
+        width: 42
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f59004e1ec83903f0800000000000000
+      internalID: -934152989780735649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_35
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 672
+        width: 39
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b89b8e7399363bba0800000000000000
+      internalID: -6074401962673522293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_36
+      rect:
+        serializedVersion: 2
+        x: 1492
+        y: 658
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df3d19b47fbe22b40800000000000000
+      internalID: 5414149149410055165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_37
+      rect:
+        serializedVersion: 2
+        x: 1549
+        y: 682
+        width: 29
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f539d13e9c5da5260800000000000000
+      internalID: 7087212026696405855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_38
+      rect:
+        serializedVersion: 2
+        x: 1758
+        y: 668
+        width: 26
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 813c4cf297720c560800000000000000
+      internalID: 7331903594805117720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_39
+      rect:
+        serializedVersion: 2
+        x: 1808
+        y: 691
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c38996dd8fccee30800000000000000
+      internalID: 4534227132952970183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_40
+      rect:
+        serializedVersion: 2
+        x: 2022
+        y: 677
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3085ce4194fb9b50800000000000000
+      internalID: 6601138583770595391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_41
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 600
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d33dd009ef6f84120800000000000000
+      internalID: 2398438374773740349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_42
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 607
+        width: 21
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff6ce803494894f50800000000000000
+      internalID: 6866164878907721471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_43
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 569
+        width: 39
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed7e4ef0f8374f4a0800000000000000
+      internalID: -6560491698887792674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_44
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 613
+        width: 15
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 823fc2ed5b4a261b0800000000000000
+      internalID: -5664784280255139032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_45
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 571
+        width: 32
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e62530f3e28d5390800000000000000
+      internalID: -7827956661800851743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_46
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 622
+        width: 12
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b405f968e9f628620800000000000000
+      internalID: 2774903047067750475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_47
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 576
+        width: 26
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aa7c82f4d8708020800000000000000
+      internalID: 2342004662230350504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_48
+      rect:
+        serializedVersion: 2
+        x: 2025
+        y: 583
+        width: 19
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42a1a5b7fa98bef80800000000000000
+      internalID: -8076210119977067996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_49
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 546
+        width: 54
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 915f5fc41a70a6970800000000000000
+      internalID: 8748813615482926361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_50
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 527
+        width: 80
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8f5ddc3ed899f350800000000000000
+      internalID: 6051035654620274575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_51
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 531
+        width: 61
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49d5e4c2988232710800000000000000
+      internalID: 1667220856676179348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_52
+      rect:
+        serializedVersion: 2
+        x: 1298
+        y: 545
+        width: 45
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 994e5d34f53c198d0800000000000000
+      internalID: -2841275075966671719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_53
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 526
+        width: 50
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2473df8f2d80d2930800000000000000
+      internalID: 4119958936327370562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_54
+      rect:
+        serializedVersion: 2
+        x: 1554
+        y: 548
+        width: 34
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bb5af070ddb7aea0800000000000000
+      internalID: -5861507687053108295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_55
+      rect:
+        serializedVersion: 2
+        x: 1814
+        y: 553
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cc7378ecc68594a0800000000000000
+      internalID: -6587210665328149306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_56
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 520
+        width: 69
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce2080106f667f6b0800000000000000
+      internalID: -5262624432793845012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_57
+      rect:
+        serializedVersion: 2
+        x: 1617
+        y: 515
+        width: 54
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 524d432de420ff2a0800000000000000
+      internalID: -6701635182946626523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_58
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 525
+        width: 36
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce60ef7941845730800000000000000
+      internalID: 3986953722807742157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_59
+      rect:
+        serializedVersion: 2
+        x: 1881
+        y: 514
+        width: 37
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a4272b7567c21690800000000000000
+      internalID: -7632819179767782231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_60
+      rect:
+        serializedVersion: 2
+        x: 1972
+        y: 528
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d723ac87b0f17c00800000000000000
+      internalID: 896762471952623571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_61
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 323
+        width: 113
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30974aad01775e060800000000000000
+      internalID: 6982117711579216131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_62
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 310
+        width: 142
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce8a07f0b62ce78c0800000000000000
+      internalID: -3999545653982091028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_63
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 301
+        width: 164
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21217692d80c43980800000000000000
+      internalID: -8560005279206927854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_64
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 295
+        width: 181
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bff7b1acb3fd3bc0800000000000000
+      internalID: -3801614518938239053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_65
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 292
+        width: 191
+        height: 189
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d50d8e50ddc183a70800000000000000
+      internalID: 8806820806935498845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_66
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 416
+        width: 138
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6426fb72e9cfec460800000000000000
+      internalID: 7264021005197075014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_67
+      rect:
+        serializedVersion: 2
+        x: 1601
+        y: 436
+        width: 36
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b992bc77c02a5c5e0800000000000000
+      internalID: -1889926294178944613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_68
+      rect:
+        serializedVersion: 2
+        x: 1641
+        y: 431
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e896d2ea9490cb60800000000000000
+      internalID: 7764369150538324194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_69
+      rect:
+        serializedVersion: 2
+        x: 1693
+        y: 427
+        width: 36
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5c9090152c9b14d0800000000000000
+      internalID: -3162762630292005796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_70
+      rect:
+        serializedVersion: 2
+        x: 1865
+        y: 447
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d00fb9b1ff82d260800000000000000
+      internalID: 7120912229192368340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_71
+      rect:
+        serializedVersion: 2
+        x: 1908
+        y: 444
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 380c75149ba9dec40800000000000000
+      internalID: 5543256836818845827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_72
+      rect:
+        serializedVersion: 2
+        x: 1959
+        y: 438
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3b42b15cf8337300800000000000000
+      internalID: 248605060789062462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_73
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 372
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94aa622b1e7d92b50800000000000000
+      internalID: 6569018895853070921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_74
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 372
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a761d0d7f31188f0800000000000000
+      internalID: -540128525226514521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_75
+      rect:
+        serializedVersion: 2
+        x: 1585
+        y: 380
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cb8ae40457e7f2b0800000000000000
+      internalID: -5550713667665097786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_76
+      rect:
+        serializedVersion: 2
+        x: 1731
+        y: 379
+        width: 34
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daecfc95357ab0d10800000000000000
+      internalID: 2092950428274642605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_77
+      rect:
+        serializedVersion: 2
+        x: 1848
+        y: 389
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d921f9c931bb59a90800000000000000
+      internalID: -7307729127432318307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_78
+      rect:
+        serializedVersion: 2
+        x: 1998
+        y: 387
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bf2785dab1eeddf0800000000000000
+      internalID: -153437144721444942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_79
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 293
+        width: 114
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ac99bcdd1a7c3a00800000000000000
+      internalID: 737598707657710752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_80
+      rect:
+        serializedVersion: 2
+        x: 1426
+        y: 316
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c1c27aa151a7f770800000000000000
+      internalID: 8644555381885026759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_81
+      rect:
+        serializedVersion: 2
+        x: 1576
+        y: 328
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a463defae9a6c97a0800000000000000
+      internalID: -6369098543219788214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_82
+      rect:
+        serializedVersion: 2
+        x: 1610
+        y: 297
+        width: 69
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2422176efbde71c10800000000000000
+      internalID: 2024347965987037762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_83
+      rect:
+        serializedVersion: 2
+        x: 1691
+        y: 320
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d85b87cf76e18b80800000000000000
+      internalID: -8394174793958860591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_84
+      rect:
+        serializedVersion: 2
+        x: 1838
+        y: 335
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27770c6aaff255a80800000000000000
+      internalID: -8478817969869129870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_85
+      rect:
+        serializedVersion: 2
+        x: 1957
+        y: 328
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc2b948dcab816a30800000000000000
+      internalID: 4206797101420098253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_86
+      rect:
+        serializedVersion: 2
+        x: 1874
+        y: 309
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56376a5ac29970b40800000000000000
+      internalID: 5406458294718329701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_87
+      rect:
+        serializedVersion: 2
+        x: 1905
+        y: 305
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcac40f4f913bb290800000000000000
+      internalID: -7873644963231905077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_88
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 2
+        width: 251
+        height: 251
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 076e2cabf5066eea0800000000000000
+      internalID: -5843877502195145104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_vfx_sheet_89
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 57
+        width: 184
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f556fa6f4c7b72460800000000000000
+      internalID: 7216938984464672095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      kc_vfx_sheet_0: -2676555326099930893
+      kc_vfx_sheet_1: -8048849065548360608
+      kc_vfx_sheet_10: 4837597421537774496
+      kc_vfx_sheet_11: 3136590629618346679
+      kc_vfx_sheet_12: -3915325589945995197
+      kc_vfx_sheet_13: 1893099872950357844
+      kc_vfx_sheet_14: 9154584502035587034
+      kc_vfx_sheet_15: 1339212453315962611
+      kc_vfx_sheet_16: 9122311624781480222
+      kc_vfx_sheet_17: 4212555048019293933
+      kc_vfx_sheet_18: -6917983130689891465
+      kc_vfx_sheet_19: 5394869283906131241
+      kc_vfx_sheet_2: 6615456270093497516
+      kc_vfx_sheet_20: -6638212505403017286
+      kc_vfx_sheet_21: -2233736857790761811
+      kc_vfx_sheet_22: -3720327589372089964
+      kc_vfx_sheet_23: 4388255729906504062
+      kc_vfx_sheet_24: 2160017325790073446
+      kc_vfx_sheet_25: -1155609721336488792
+      kc_vfx_sheet_26: 3476446331534168752
+      kc_vfx_sheet_27: -4368879117174774195
+      kc_vfx_sheet_28: -5614404439549757411
+      kc_vfx_sheet_29: 6904104967989886265
+      kc_vfx_sheet_3: -985873836154380557
+      kc_vfx_sheet_30: -8999824907358048988
+      kc_vfx_sheet_31: -7850168442418472791
+      kc_vfx_sheet_32: 3022267447251438503
+      kc_vfx_sheet_33: -759022967235209333
+      kc_vfx_sheet_34: -934152989780735649
+      kc_vfx_sheet_35: -6074401962673522293
+      kc_vfx_sheet_36: 5414149149410055165
+      kc_vfx_sheet_37: 7087212026696405855
+      kc_vfx_sheet_38: 7331903594805117720
+      kc_vfx_sheet_39: 4534227132952970183
+      kc_vfx_sheet_4: -106640375531548416
+      kc_vfx_sheet_40: 6601138583770595391
+      kc_vfx_sheet_41: 2398438374773740349
+      kc_vfx_sheet_42: 6866164878907721471
+      kc_vfx_sheet_43: -6560491698887792674
+      kc_vfx_sheet_44: -5664784280255139032
+      kc_vfx_sheet_45: -7827956661800851743
+      kc_vfx_sheet_46: 2774903047067750475
+      kc_vfx_sheet_47: 2342004662230350504
+      kc_vfx_sheet_48: -8076210119977067996
+      kc_vfx_sheet_49: 8748813615482926361
+      kc_vfx_sheet_5: -2076236707795120870
+      kc_vfx_sheet_50: 6051035654620274575
+      kc_vfx_sheet_51: 1667220856676179348
+      kc_vfx_sheet_52: -2841275075966671719
+      kc_vfx_sheet_53: 4119958936327370562
+      kc_vfx_sheet_54: -5861507687053108295
+      kc_vfx_sheet_55: -6587210665328149306
+      kc_vfx_sheet_56: -5262624432793845012
+      kc_vfx_sheet_57: -6701635182946626523
+      kc_vfx_sheet_58: 3986953722807742157
+      kc_vfx_sheet_59: -7632819179767782231
+      kc_vfx_sheet_6: -8141609449879035589
+      kc_vfx_sheet_60: 896762471952623571
+      kc_vfx_sheet_61: 6982117711579216131
+      kc_vfx_sheet_62: -3999545653982091028
+      kc_vfx_sheet_63: -8560005279206927854
+      kc_vfx_sheet_64: -3801614518938239053
+      kc_vfx_sheet_65: 8806820806935498845
+      kc_vfx_sheet_66: 7264021005197075014
+      kc_vfx_sheet_67: -1889926294178944613
+      kc_vfx_sheet_68: 7764369150538324194
+      kc_vfx_sheet_69: -3162762630292005796
+      kc_vfx_sheet_7: 8062359332765508176
+      kc_vfx_sheet_70: 7120912229192368340
+      kc_vfx_sheet_71: 5543256836818845827
+      kc_vfx_sheet_72: 248605060789062462
+      kc_vfx_sheet_73: 6569018895853070921
+      kc_vfx_sheet_74: -540128525226514521
+      kc_vfx_sheet_75: -5550713667665097786
+      kc_vfx_sheet_76: 2092950428274642605
+      kc_vfx_sheet_77: -7307729127432318307
+      kc_vfx_sheet_78: -153437144721444942
+      kc_vfx_sheet_79: 737598707657710752
+      kc_vfx_sheet_8: 7694613970218028381
+      kc_vfx_sheet_80: 8644555381885026759
+      kc_vfx_sheet_81: -6369098543219788214
+      kc_vfx_sheet_82: 2024347965987037762
+      kc_vfx_sheet_83: -8394174793958860591
+      kc_vfx_sheet_84: -8478817969869129870
+      kc_vfx_sheet_85: 4206797101420098253
+      kc_vfx_sheet_86: 5406458294718329701
+      kc_vfx_sheet_87: -7873644963231905077
+      kc_vfx_sheet_88: -5843877502195145104
+      kc_vfx_sheet_89: 7216938984464672095
+      kc_vfx_sheet_9: 343917376012722099
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
