@@ -47,7 +47,7 @@ namespace KngChak.Flow
         public static void RockLanded() => OnRockLanded?.Invoke();
 
         /// <summary>
-        /// Fired when the ship rams an iron rock without breaking it and bounces off.
+        /// Fired when the ship rams an iron rock without breaking it.
         /// Producers: ShipRam (#60, not raised yet)
         /// Consumers: Haptics, Audio
         /// </summary>

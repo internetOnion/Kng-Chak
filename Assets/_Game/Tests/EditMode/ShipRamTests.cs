@@ -13,6 +13,10 @@ namespace KngChak.Tests
 {
     public class ShipRamTests
     {
+        private const float BlinkTime = 0.8f;
+        private const float MaxSpeed = 22f;
+        private static readonly Vector2 Flying = new Vector2(3f, 22f); // the ship's speed before a hit
+
         private readonly List<Object> _made = new List<Object>();
         private ShipController _ship;
         private ShipRam _ram;
@@ -28,11 +32,10 @@ namespace KngChak.Tests
 
             var combat = Make(ScriptableObject.CreateInstance<CombatConfig>());
             SetField(combat, "<RamScore>k__BackingField", 1);
-            SetField(combat, "<RamBumpStrength>k__BackingField", 10f);
+            SetField(combat, "<HitBlinkTime>k__BackingField", BlinkTime);
             SetField(combat, "<SpearWindow>k__BackingField", 0.6f);
             SetField(combat, "<RockBumpSpeed>k__BackingField", 12f);
             SetField(combat, "<RockBumpTime>k__BackingField", 0.25f);
-            SetField(combat, "<ClangBumpStrength>k__BackingField", 20f);
             SetField(combat, "<ClangStunTime>k__BackingField", 0.6f);
             SetField(combat, "<AimAssistConeDeg>k__BackingField", 30f);
             SetField(combat, "<AimAssistRange>k__BackingField", 10f);
@@ -43,6 +46,10 @@ namespace KngChak.Tests
             _ship = go.AddComponent<ShipController>(); // faces +Y (transform.up)
             _ram = go.AddComponent<ShipRam>();
             SetField(_ram, "_config", combat);
+            var shipConfig = Make(ScriptableObject.CreateInstance<ShipConfig>());
+            SetField(shipConfig, "<MaxSpeed>k__BackingField", MaxSpeed);
+            SetField(_ship, "_config", shipConfig);
+            SetField(_ship, "_arena", Make(ScriptableObject.CreateInstance<ArenaConfig>()));
         }
 
         [TearDown]
@@ -209,34 +216,37 @@ namespace KngChak.Tests
         }
 
         [Test]
-        public void Rock_behind_the_ship_bumps_it_away_and_survives()
+        public void Rock_behind_the_ship_makes_it_blink_and_survives()
         {
             StartBoost();
+            SetShip(nameof(ShipController.Velocity), Flying);
             var rock = MakeRock(new Vector2(0f, -1f));
 
             _ram.Ram(rock);
 
             Assert.IsFalse(rock.IsBroken);
-            Assert.That(_ship.Velocity.x, Is.EqualTo(0f).Within(1e-4f));
-            Assert.That(_ship.Velocity.y, Is.EqualTo(10f).Within(1e-4f)); // pushed forward, away from the rock, by RamBumpStrength
+            AssertFliesOnBlinking();
+            Assert.IsTrue(_ship.IsBoosting); // the hit doesn't cut the boost
         }
 
         [Test]
-        public void Unprimed_armored_rock_in_front_bumps_the_ship_back()
+        public void Unprimed_armored_rock_in_front_makes_the_ship_blink()
         {
             StartBoost();
+            SetShip(nameof(ShipController.Velocity), Flying);
             var rock = MakeRock(new Vector2(0f, 1f), needsPrime: true);
 
             _ram.Ram(rock);
 
             Assert.IsFalse(rock.IsBroken);
-            Assert.That(_ship.Velocity.y, Is.EqualTo(-10f).Within(1e-4f)); // pushed backward, away from the rock
+            AssertFliesOnBlinking();
         }
 
         [Test]
-        public void Spearing_unprimed_iron_clangs_bounces_hard_and_stuns()
+        public void Spearing_unprimed_iron_clangs_blinks_and_stuns()
         {
             StartBoost();
+            SetShip(nameof(ShipController.Velocity), Vector2.up * 46f);
             var rock = MakeRock(new Vector2(0f, 1f), needsPrime: true, clangs: true);
             int clangs = CountClangs(() => _ram.Ram(rock));
 
@@ -244,22 +254,25 @@ namespace KngChak.Tests
             Assert.AreEqual(1, clangs);
             Assert.IsTrue(_ship.IsStunned);
             Assert.IsFalse(_ram.IsSpearOut); // the clang blunts the spear
-            Assert.That(_ship.Velocity.y, Is.EqualTo(-20f).Within(1e-4f)); // ClangBumpStrength, not RamBumpStrength
+            Assert.IsTrue(_ship.IsBlinking);
+            Assert.IsFalse(_ship.IsBoosting); // the stun cuts the boost
+            Assert.That(_ship.Velocity.y, Is.EqualTo(MaxSpeed).Within(1e-4f)); // drifts on at cruise speed, not thrown back
             var slide = (Vector2)typeof(Rock).GetMethod("FlingStep", BindingFlags.Instance | BindingFlags.NonPublic)
                 .Invoke(rock, new object[] { 0.1f });
             Assert.AreEqual(Vector2.zero, slide); // the iron doesn't move: only the soft nose knocks rocks away
         }
 
         [Test]
-        public void Spearing_unprimed_comet_only_bumps()
+        public void Spearing_unprimed_comet_only_blinks()
         {
             StartBoost();
+            SetShip(nameof(ShipController.Velocity), Flying);
             var rock = MakeRock(new Vector2(0f, 1f), needsPrime: true); // needs prime but doesn't clang
             int clangs = CountClangs(() => _ram.Ram(rock));
 
             Assert.AreEqual(0, clangs);
             Assert.IsFalse(_ship.IsStunned);
-            Assert.That(_ship.Velocity.y, Is.EqualTo(-10f).Within(1e-4f));
+            AssertFliesOnBlinking();
         }
 
         [Test]
@@ -286,15 +299,16 @@ namespace KngChak.Tests
         }
 
         [Test]
-        public void New_run_clears_the_stun()
+        public void New_run_clears_the_stun_and_the_blink()
         {
             _ship.Stun(0.6f);
-            SetField(_ship, "_config", Make(ScriptableObject.CreateInstance<ShipConfig>())); // the reset refills fuel from it
+            _ship.Blink(BlinkTime);
 
             // OnEnable doesn't run in edit-mode tests, so call the RunStarted handler directly
             typeof(ShipController).GetMethod("ResetForRun", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_ship, null);
 
             Assert.IsFalse(_ship.IsStunned);
+            Assert.IsFalse(_ship.IsBlinking);
         }
 
         [Test]
@@ -427,29 +441,86 @@ namespace KngChak.Tests
 
         [TestCase(false)]
         [TestCase(true)]
-        public void Soft_nose_bumps_ship_and_rock_apart(bool primed)
+        public void Soft_nose_knocks_the_rock_away_and_blinks(bool primed)
         {
+            SetShip(nameof(ShipController.Velocity), Flying);
             var rock = MakeRock(new Vector2(0f, 1f));
             if (primed) rock.Prime();
 
             _ram.Ram(rock);
 
             Assert.IsFalse(rock.IsBroken);
-            Assert.That(_ship.Velocity.y, Is.EqualTo(-10f).Within(1e-4f));
+            AssertFliesOnBlinking();
             var slide = (Vector2)typeof(Rock).GetMethod("FlingStep", BindingFlags.Instance | BindingFlags.NonPublic)
                 .Invoke(rock, new object[] { 0.1f });
             Assert.That(slide.y, Is.EqualTo(1.2f).Within(1e-4f)); // away from the ship at RockBumpSpeed
         }
 
         [Test]
-        public void Fast_ship_bounces_back_instead_of_sliding_through()
+        public void Soft_nose_does_nothing_while_the_ship_blinks()
         {
-            SetShip(nameof(ShipController.Velocity), new Vector2(3f, 22f));
-
             _ram.Ram(MakeRock(new Vector2(0f, 1f)));
+            var second = MakeRock(new Vector2(0f, 1f));
 
-            Assert.That(_ship.Velocity.x, Is.EqualTo(3f).Within(1e-4f)); // sideways speed is kept
-            Assert.That(_ship.Velocity.y, Is.EqualTo(-10f).Within(1e-4f));
+            _ram.Ram(second);
+
+            var slide = (Vector2)typeof(Rock).GetMethod("FlingStep", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(second, new object[] { 0.1f });
+            Assert.AreEqual(Vector2.zero, slide);
+        }
+
+        [Test]
+        public void Spear_still_breaks_rocks_while_the_ship_blinks()
+        {
+            _ram.Ram(MakeRock(new Vector2(0f, 1f)));
+            Assert.IsTrue(_ship.IsBlinking);
+            StartBoost();
+            var rock = MakeRock(new Vector2(0f, 1f));
+
+            _ram.Ram(rock);
+
+            Assert.IsTrue(rock.IsBroken);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void Boosting_while_still_on_a_rock_breaks_it_unless_it_is_armored(bool armored)
+        {
+            var rock = MakeRock(new Vector2(0f, 1f), needsPrime: armored, clangs: armored);
+            var hitCircle = rock.gameObject.AddComponent<CircleCollider2D>();
+            _ram.Ram(rock); // the soft touch
+            StayOn(hitCircle);
+            Assert.IsFalse(rock.IsBroken);
+
+            StartBoost();
+            int clangs = CountClangs(() => StayOn(hitCircle));
+
+            Assert.AreEqual(!armored, rock.IsBroken);
+            Assert.AreEqual(0, clangs);
+        }
+
+        [Test]
+        public void Blink_hides_and_shows_the_ship_then_leaves_it_shown()
+        {
+            var sprite = _ship.gameObject.AddComponent<SpriteRenderer>();
+            typeof(ShipController).GetField("_sprite", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(_ship, sprite);
+            _ship.transform.position = new Vector2(0f, 20f); // clear of the planet
+
+            _ship.Blink(BlinkTime);
+            Assert.IsFalse(sprite.enabled); // the hit shows at once
+
+            int changes = 0;
+            bool shown = false;
+            for (int frame = 0; frame < 60; frame++) // 1 s, a bit past the blink
+            {
+                _ship.Step(false, Vector2.zero, 0f, false, false, 1f / 60f);
+                if (sprite.enabled != shown) changes++;
+                shown = sprite.enabled;
+            }
+
+            Assert.AreEqual(7, changes); // 4 times hidden in 0.8 s
+            Assert.IsFalse(_ship.IsBlinking);
+            Assert.IsTrue(sprite.enabled);
         }
 
         [Test]
@@ -472,16 +543,15 @@ namespace KngChak.Tests
         }
 
         [Test]
-        public void Boost_right_after_a_bump_restarts_the_window()
+        public void A_hit_does_not_restart_the_window()
         {
             StartBoost();
             _ram.TickSpear(0.5f);
-            _ram.Ram(MakeRock(new Vector2(0f, -1f))); // back hit ends the boost
+            _ram.Ram(MakeRock(new Vector2(0f, -1f))); // back hit; the boost goes on
 
-            StartBoost();
-            _ram.TickSpear(0.5f);
+            _ram.TickSpear(0.2f);
 
-            Assert.IsTrue(_ram.IsSpearOut);
+            Assert.IsFalse(_ram.IsSpearOut);
         }
 
         [Test]
@@ -502,6 +572,18 @@ namespace KngChak.Tests
             SetShip(nameof(ShipController.IsBoosting), true);
             _ram.TickSpear(0f);
         }
+
+        // the hit left the ship's speed alone and only made it blink
+        private void AssertFliesOnBlinking()
+        {
+            Assert.AreEqual(Flying, _ship.Velocity);
+            Assert.IsTrue(_ship.IsBlinking);
+        }
+
+        // physics doesn't run in edit-mode tests, so call the trigger handler directly
+        private void StayOn(Collider2D rock) =>
+            typeof(ShipRam).GetMethod("OnTriggerStay2D", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(_ram, new object[] { rock });
 
         // these have private setters
         private void SetShip(string property, object value) =>
