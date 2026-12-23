@@ -105,7 +105,7 @@ namespace KngChak.UI
 
             if (!_recorded)
             {
-                _unlocked = UnlockText(Cosmetics.RecordRun(cleared, _stats.Perfects, _stats.PlanetHits));
+                _unlocked = UnlockText(Cosmetics.RecordRun(_stats.Perfects));
                 _recorded = true;
             }
             _headline.text = cleared ? "PLANET SAVED" : "PLANET LOST";
@@ -139,7 +139,7 @@ namespace KngChak.UI
             _home.SetActive(!ask);
         }
 
-        /// <summary>"NEW SKIN: GOLD NOSE", or "" when nothing is new.</summary>
+        /// <summary>"NEW SKIN: MAGENTA FLAME", or "" when nothing is new.</summary>
         public static string UnlockText(List<string> skins)
         {
             if (skins.Count == 0) return "";
