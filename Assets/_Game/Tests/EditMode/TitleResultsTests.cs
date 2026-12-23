@@ -246,11 +246,12 @@ namespace KngChak.Tests
             _flow.Play();
             Assert.IsFalse(_title.IsShowing);
             Assert.IsFalse(_results.IsShowing);
+            _results.Stats.RockBroken(BreakKind.Perfect, null, Vector2.zero);
 
             Call("HandleAllWavesCleared");
             Assert.IsTrue(_results.IsShowing);
             Assert.AreEqual("PLANET SAVED", _results.Headline);
-            const string line = "NEW SKIN: GOLD NOSE";   // no planet hits: flawless
+            const string line = "NEW SKIN: MAGENTA FLAME";
             Assert.AreEqual(line, _results.UnlockLine);
 
             _results.Show(_flow.Current);   // shown again (e.g. re-enabled): still earned once

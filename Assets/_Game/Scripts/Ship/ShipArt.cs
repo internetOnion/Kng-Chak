@@ -3,8 +3,8 @@ using UnityEngine;
 namespace KngChak.Ship
 {
     /// <summary>
-    /// The dragon's looks (#80), on the Ship prefab: it flaps in cruise, rolls with folded wings in a boost and
-    /// opens them again after it. FlameView draws its flame, and ShipController greys it while it's stunned.
+    /// The dragon's looks (#80), on the Ship prefab: it flaps in cruise, rolls with folded wings and a golden head in
+    /// a boost, and opens them again after it. FlameView draws its flame, and ShipController greys it while it's stunned.
     /// </summary>
     [DefaultExecutionOrder(50)] // after the ship has updated
     [RequireComponent(typeof(ShipController))]
@@ -14,7 +14,7 @@ namespace KngChak.Ship
 
         [Header("Frames")]
         [SerializeField] private Sprite[] _cruise;
-        [SerializeField] private Sprite[] _roll;   // the boost; holds its last frame until the boost ends
+        [SerializeField] private Sprite[] _roll;   // the boost, with a golden head; holds its last frame until the boost ends
         [SerializeField] private Sprite[] _unfold; // after the boost
         [SerializeField, Min(1f)] private float _cruiseFps = 15f;
         [SerializeField, Min(1f)] private float _rollFps = 30f;

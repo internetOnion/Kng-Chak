@@ -45,22 +45,15 @@ namespace KngChak.Tests
         [Test]
         public void A_first_perfect_earns_the_magenta_flame_once()
         {
-            CollectionAssert.AreEqual(new[] { "MAGENTA FLAME" }, Cosmetics.RecordRun(false, perfects: 1, planetHits: 3));
+            CollectionAssert.AreEqual(new[] { "MAGENTA FLAME" }, Cosmetics.RecordRun(perfects: 1));
             Assert.IsTrue(Cosmetics.IsUnlocked("flame_magenta"));
-            Assert.IsEmpty(Cosmetics.RecordRun(false, perfects: 2, planetHits: 0));
+            Assert.IsEmpty(Cosmetics.RecordRun(perfects: 2));
         }
 
         [Test]
-        public void A_flawless_clear_earns_the_gold_nose()
+        public void A_run_without_a_perfect_earns_nothing()
         {
-            CollectionAssert.AreEqual(new[] { "GOLD NOSE" }, Cosmetics.RecordRun(true, perfects: 0, planetHits: 0));
-        }
-
-        [Test]
-        public void A_clear_with_hits_or_a_failed_run_earns_no_flawless_skin()
-        {
-            Assert.IsEmpty(Cosmetics.RecordRun(true, 0, planetHits: 1));
-            Assert.IsEmpty(Cosmetics.RecordRun(false, 0, planetHits: 0));
+            Assert.IsEmpty(Cosmetics.RecordRun(perfects: 0));
         }
 
         [Test]
@@ -92,9 +85,9 @@ namespace KngChak.Tests
         public void Results_line_lists_new_skins()
         {
             Assert.AreEqual("", ResultsScreen.UnlockText(new List<string>()));
-            Assert.AreEqual("NEW SKIN: GOLD NOSE", ResultsScreen.UnlockText(new List<string> { "GOLD NOSE" }));
-            Assert.AreEqual("NEW SKINS: GOLD NOSE, MAGENTA FLAME",
-                ResultsScreen.UnlockText(new List<string> { "GOLD NOSE", "MAGENTA FLAME" }));
+            Assert.AreEqual("NEW SKIN: MAGENTA FLAME", ResultsScreen.UnlockText(new List<string> { "MAGENTA FLAME" }));
+            Assert.AreEqual("NEW SKINS: ONE, TWO",
+                ResultsScreen.UnlockText(new List<string> { "ONE", "TWO" }));
         }
     }
 }
