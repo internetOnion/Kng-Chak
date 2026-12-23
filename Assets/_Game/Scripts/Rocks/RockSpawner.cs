@@ -156,6 +156,18 @@ namespace KngChak.Rocks
             GameEvents.WaveStarted(_waveNumber);
         }
 
+        /// <summary>
+        /// Drops one more rock at <paramref name="position"/>, outside any wave: the Inferno sheds these.
+        /// It counts like any other rock in play and splits if its type does.
+        /// </summary>
+        public Rock Shed(RockTypeDefinition type, Vector2 position) => AddRock(type, position);
+
+        /// <summary>
+        /// Lists a rock made somewhere else (the Inferno's plates and core) in ActiveRocks, so the radar and the aim assist see it.
+        /// Whoever made it moves and removes it, but a game over clears it with the rest.
+        /// </summary>
+        public void Track(Rock rock) => _rockInFlight.Add(rock);
+
         // Game over: stop the wave and clear rocks still falling, so they don't sit behind the game-over screen.
         // Doesn't disable the spawner: WaveDirector starts it again on the restart.
         private void StopWave()
@@ -212,7 +224,8 @@ namespace KngChak.Rocks
         private void Split(Rock rock)
         {
             RockTypeDefinition type = rock.RockType;
-            if (!_running || type == null || type.SplitInto == null) return;
+            // after a game over the list is empty: a rock still touched in that frame leaves no pieces
+            if (!_rockInFlight.Contains(rock) || type == null || type.SplitInto == null) return;
 
             float startAngle = Random.Range(0f, Mathf.PI * 2f);
             float offset = Mathf.Max(0f, type.Size - type.SplitInto.Size); // pieces start inside the old rock's outline
