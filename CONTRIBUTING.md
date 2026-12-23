@@ -125,10 +125,10 @@ Keep PRs small, about one task each. A small PR gets reviewed today; a huge one 
 
 The full rules are in the [art guide](Docs/kng-chak-art-guide.md). The short version:
 
-- **Style:** flat vector + glow. Only energy glows (flame, heat stripes, primed rocks).
+- **Style:** flat vector + glow. Only energy glows (flame, primed rocks, orbit band). The dragon ship and the planet are more realistic.
 - **File names:** `kc_<group>_<name>_<variant>.png`, e.g. `kc_rock_iron_a.png`, `kc_planet_ember_surface.png`.
-- **Import:** Sprite Mode **Single**, **32 pixels per unit** (planets 64).
-- **Colours that change in play** (heat stripes, primed rocks, planet palettes) are drawn in greyscale and tinted in code.
+- **Import:** Sprite Mode **Single**, **32 pixels per unit** (planet surface, clouds and buildings 64, UI 200).
+- **Colours that change in play** (rocks, their primed cracks, the HP bar) are drawn in greyscale and tinted in code. The planet keeps its own colours.
 - **Sorting layers**, back to front: `Backdrop`, `Stars`, `ArenaFX`, `Planet`, `Rocks`, `Ship`, `VFX`, `WorldUI`. Use a layer for categories and **Order in Layer** for parts of one object.
 
 ## Areas and owners
@@ -140,7 +140,7 @@ Each area owns its folders, namespace and prefabs. Ask the owner before changing
 | 1. Ship, orbit & camera + lead | Nou Reaksmey (`internetOnion`)       | `Scripts/Ship`, `Scripts/Arena`, `Data/` · `KngChak.Ship`, `KngChak.Arena`                                              | Flying, touch controls, orbit, slingshot, camera, arena edge, `Arena.unity`, tuning data, reviews |
 | 2. Rocks & waves               | Leu Leaphour (`Reedsaltty`)          | `Scripts/Rocks` · `KngChak.Rocks`                                                                                       | Spawning, falling, wave director                                                                  |
 | 3. Combat & combos             | Rith Sereyrathanak (`Sereyrathanak`) | `Scripts/Combat` · `KngChak.Combat`                                                                                     | Flame push, prime and break, planet HP, combos, heals                                             |
-| 4. UI, art & audio             | Chum Kimhak (`Dilusion-al`)          | `Scripts/UI`, `Scripts/Flow`, `Scripts/Upgrades`, `Art/`, `Shaders/` · `KngChak.UI`, `KngChak.Flow`, `KngChak.Upgrades` | HUD, radar, menus, the 3-wave run, upgrades, sprites, effects, sound                             |
+| 4. UI, art & audio             | Chum Kimhak (`Dilusion-al`)          | `Scripts/UI`, `Scripts/Flow`, `Scripts/Audio`, `Scripts/Upgrades` (on hold), `Art/`, `Audio/`, `Shaders/` · `KngChak.UI`, `KngChak.Flow`, `KngChak.Audio`, `KngChak.Upgrades` | HUD, radar, menus, the 3-wave run, upgrades, sprites, effects, sound                             |
 
 ## Getting help
 

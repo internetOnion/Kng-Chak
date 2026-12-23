@@ -30,7 +30,7 @@ In the game, at 1920 x 1080 (a mock-up made from the sprites, not a Unity screen
 - The fire is 32 px per unit. Everything else is 64.
 - Fire, body and core all sit on the boss's middle. `sprites/inferno_plates.json` has each plate's place, in units from that middle (x right, y up).
 - **Turn only the fire.** It burns all the way round and trails upward in the sprite, so turn it to point away from the planet. The body, plates and core have the top-left light drawn in, so they stay upright.
-- The fire is a loop of 6 pictures at about 11 per second. It's a stand-in until the flame shader (#81).
+- The fire is a loop of 6 pictures at about 11 per second. The ship's flame is now a shader (`CelFlame.shader`, #81), which could replace it.
 
 ## Sizes to check with #54
 The body is about 8 units in radius (the planet is 10), and the plate spikes reach 11.5. The core is about 3.8. The flames reach about 15 in front and up to 24 behind, and are only decoration. All of it can be scaled together.
