@@ -162,7 +162,11 @@ namespace KngChak.Combat
             _fireMaterial.SetFloat(TonguesId, _flame.ConeDeg / 50f);
         }
 
-        private Color[] ColorsFor(Look look)
+        /// <summary>The CelFlame shader. For UI that draws the same fire.</summary>
+        public Shader Shader => _shader;
+
+        /// <summary>The flame's outer, middle and core colours for this look.</summary>
+        public Color[] ColorsFor(Look look)
         {
             switch (look)
             {

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace KngChak.UI
 {
     /// <summary>
-    /// The title screen: the logo, Play and Settings.
+    /// The title screen: the logo, Play, How to Play and Settings.
     /// Shows while GameFlow is on Start, and turns off GameFlow's tap-anywhere start so only Play begins a run.
     /// Builds its own canvas from code, so the prefab only needs this component and the fonts.
     /// </summary>
@@ -76,6 +76,9 @@ namespace KngChak.UI
             UiBuild.Place((RectTransform)play.transform, new Vector2(0.5f, 0.17f), new Vector2(300f, 130f));
             var icon = play.transform.Find("Icon");
             if (icon != null) ((RectTransform)icon).anchoredPosition = new Vector2(3f, 0f);   // a triangle looks centred a little to the right
+
+            var howTo = UiBuild.Button(root, "HowToPlay", "HOW TO PLAY", _uiFont, 42, HowToPlayPanel.OpenInScene);
+            UiBuild.Place((RectTransform)howTo.transform, new Vector2(0.5f, 0.17f), new Vector2(360f, 110f)).anchoredPosition = new Vector2(370f, 0f);
 
             // settings: top-right, out of the way of the thumbs, as big as the pause button
             var settings = UiBuild.IconButton(root, "Settings", art.Settings, "SET", _uiFont, 36, SettingsPanel.OpenInScene);

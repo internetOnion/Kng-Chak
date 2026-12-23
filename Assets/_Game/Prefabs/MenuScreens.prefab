@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6120934471802215502}
   - component: {fileID: 6120934471802215503}
   - component: {fileID: 6120934471802215504}
+  - component: {fileID: 6120934471802215505}
   m_Layer: 5
   m_Name: MenuScreens
   m_TagString: Untagged
@@ -63,3 +64,29 @@ MonoBehaviour:
   _flow: {fileID: 0}
   _displayFont: {fileID: 12800000, guid: d2789a4381664562805f671a2fec5caa, type: 3}
   _uiFont: {fileID: 12800000, guid: f22aabec9992c43cdb58cc0c342ea965, type: 3}
+--- !u!114 &6120934471802215505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6120934471802215501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5eeb761a5bfb4b71b699514e56b514be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _displayFont: {fileID: 12800000, guid: d2789a4381664562805f671a2fec5caa, type: 3}
+  _uiFont: {fileID: 12800000, guid: f22aabec9992c43cdb58cc0c342ea965, type: 3}
+  _combat: {fileID: 11400000, guid: 143aed6a689f8408baed8e896335bc07, type: 2}
+  _shipConfig: {fileID: 11400000, guid: 5d8d6611281604a51af2fb1edd1fdde1, type: 2}
+  _rocks:
+  - {fileID: 11400000, guid: 503e8600f9eaa473193b4113d544f112, type: 2}
+  - {fileID: 11400000, guid: 9d2c6627affe14574b727e0500795f58, type: 2}
+  - {fileID: 11400000, guid: 635aee839aab74a27847d2b17cea6390, type: 2}
+  - {fileID: 11400000, guid: c29aa2810b99448d387bdf69dad8f40c, type: 2}
+  - {fileID: 11400000, guid: 00c7ecea88edc4a66a3b54a6690d1962, type: 2}
+  _dragon: {fileID: 21300000, guid: f5edf6a9f6ce46209c1a6f41ccc361e6, type: 3}
+  _dragonBoost: {fileID: 21300000, guid: ded7d88c204d4444b9f37262bb95f856, type: 3}
+  _flame: {fileID: 3846120957731264458, guid: 9b4fa7d9607424c7f9cd533158bdafe8, type: 3}
+  _planet: {fileID: 5297478779029857833, guid: 28cce3b12cb2d404dbe32f3742cf3190, type: 3}

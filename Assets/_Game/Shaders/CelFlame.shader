@@ -12,6 +12,10 @@ Shader "Kng Chak/Cel Flame"
         _Bend ("Bend at the tip, in radians", Float) = 0
         _Start ("Where the fire starts, 0-1 of the reach", Range(0, 0.95)) = 0.17
         _Tongues ("Tongue count, 1 = a 50 degree cone", Float) = 1
+        [Header(For UiFlame)]
+        _Shaped ("1 = the mesh already has the cone shape", Float) = 0
+        _ExtraTime ("Seconds to add to the clock, which stops while the game is paused", Float) = 0
+        [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest ("Depth test", Float) = 4
     }
     SubShader
     {
@@ -19,6 +23,7 @@ Shader "Kng Chak/Cel Flame"
         Blend SrcAlpha OneMinusSrcAlpha
         Cull Off
         ZWrite Off
+        ZTest [_ZTest]
 
         Pass
         {
@@ -29,7 +34,7 @@ Shader "Kng Chak/Cel Flame"
             #include "UnityCG.cginc"
 
             float4 _Outer, _Middle, _Core;
-            float _HalfCone, _Bend, _Start, _Tongues;
+            float _HalfCone, _Bend, _Start, _Tongues, _Shaped, _ExtraTime;
 
             struct appdata
             {
@@ -47,7 +52,8 @@ Shader "Kng Chak/Cel Flame"
             {
                 v2f o;
                 float angle = v.uv.x * _HalfCone + _Bend * v.uv.y * v.uv.y; // the tip lags the most
-                o.pos = UnityObjectToClipPos(float4(sin(angle) * v.uv.y, -cos(angle) * v.uv.y, 0, 1));
+                float3 cone = float3(sin(angle) * v.uv.y, -cos(angle) * v.uv.y, 0);
+                o.pos = UnityObjectToClipPos(float4(_Shaped > 0.5 ? v.vertex.xyz : cone, 1));
                 o.uv = v.uv;
                 return o;
             }
@@ -86,7 +92,7 @@ Shader "Kng Chak/Cel Flame"
 
             float4 frag(v2f i) : SV_Target
             {
-                float r = i.uv.y, time = fmod(_Time.y, 200);
+                float r = i.uv.y, time = fmod(_Time.y + _ExtraTime, 200);
                 float t = saturate((r - _Start) / (1 - _Start));
                 float across = i.uv.x + (noise(float2(i.uv.x * 5 + 3, r * 5 - time * 5)) - 0.5) * 0.12 * t;
 

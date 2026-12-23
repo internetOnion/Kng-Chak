@@ -27,6 +27,7 @@ All in `sprites/`, at twice the UI size: 2 px = 1 unit of the 1920 x 1080 canvas
 | `kc_ui_hp_shield` | Over the fill. Image Type **Tiled**, border 6 px left and right |
 | `kc_ui_hp_marks` | Over both: a mark at each quarter |
 | `kc_ui_radar_frame` | Over the edge of the 300-unit radar |
+| `kc_ui_mouse`, `kc_ui_phone` | The How to Play controls page. The left mouse button is orange for boost, the right one blue for brake. The game adds the lines, labels, thumbs and pause button |
 | `kc_ui_icon_app` | The app icon, 1024 px |
 | `kc_ui_icon_android_front`, `_back` | The same in two layers, for Android's adaptive icon |
 
@@ -36,6 +37,7 @@ All in `sprites/`, at twice the UI size: 2 px = 1 unit of the 1920 x 1080 canvas
 - **Pause:** the top left of the button.
 - **Play, Settings, plus and minus icons:** the middle of their button, with Play 3 units to the right so it looks centred.
 - **Radar:** the middle of the radar.
+- **Mouse and phone:** the top left of the body (the cable goes up from there).
 
 ## In the game
 ![The title, game, pause and settings screens in Unity](preview_in_unity.png)
