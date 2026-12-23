@@ -147,6 +147,7 @@
   <li>After a win, the player chooses <strong>Keep going</strong> or finishes the run.</li>
   <li>Keep going carries on the same run: planet HP, score and the wave number stay as they are.</li>
   <li>Endless waves have no end and no boss. Each one is a bit harder than the last (more rocks, faster spawning, a tougher mix), up to a limit on how many rocks are in flight at once.</li>
+  <li>Wave 4 is wave 3 with 10% more rocks, spawning 7% faster and with 1 more in flight; each later wave adds the same step again. Spawning stops at 0.6 seconds and in flight at 24. Endless waves don't heal the planet.</li>
   <li>It ends when the planet's HP reaches 0. The result is the final score and the wave reached.</li>
 </ul>
 
@@ -206,7 +207,7 @@
   <li><code>ShipController</code>, <code>ShipInput</code>: flight, boost fuel, brake, orbit and slingshot, and the controls for them</li>
   <li><code>FlamePush</code>, <code>ShipRam</code>, <code>ComboChain</code>: pushing and heating rocks, breaking them, and the combo</li>
   <li><code>Rock</code>, <code>RockSpawner</code>: rock types, prime and break, spawning each wave's sections, and the heal for clearing a wave</li>
-  <li><code>WaveDirector</code>: runs the 3 waves from <code>RunDefinition</code> and <code>WaveDefinition</code> data (boss and endless waves planned)</li>
+  <li><code>WaveDirector</code>: runs the 3 waves from <code>RunDefinition</code> and <code>WaveDefinition</code> data, hands over to the Inferno, and makes the endless waves from <code>EndlessConfig</code> (their Keep going button is planned)</li>
   <li><code>PlanetHealth</code>: planet HP, damage, healing and shield</li>
   <li><code>Inferno</code>: the boss after wave 3; its phases, plates and core are tuned in <code>InfernoConfig</code></li>
   <li><code>GameFlow</code>, <code>GameEvents</code>: the run's states (start, playing, paused, cleared, game over) and game-wide events</li>

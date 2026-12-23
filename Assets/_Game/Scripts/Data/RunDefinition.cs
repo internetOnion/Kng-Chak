@@ -11,5 +11,6 @@ namespace KngChak.Data
     public class RunDefinition : ScriptableObject
     {
         [field: SerializeField] public WaveDefinition[] Waves { get; private set; } = new WaveDefinition[0];
+        [field: SerializeField] public EndlessConfig Endless { get; private set; } // the waves after a win, when the player keeps going; empty: the run has none
     }
 }
