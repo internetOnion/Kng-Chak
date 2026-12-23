@@ -1,6 +1,6 @@
 # Upgrade cards: implementation spec
 
-> **Deferred.** Upgrade cards are on hold for now: a run has no upgrade picks, and each wave leads straight into the next. The card values below were balanced for 12 waves (11 picks), so rebalance them before picking this up again. With 3 waves there are only 2 picks.
+> **Deferred.** Upgrade cards are on hold for now: a run has no upgrade picks, and each wave leads straight into the next. The card values below were balanced for 12 waves (11 picks), so rebalance them before picking this up again. With 3 waves there are only 2 picks. Healing has changed since too: a PERFECT now heals 4% (it was 6%), so Firebreak's +2 counts for more, and clearing a wave already heals 10%.
 >
 > **What exists already:** `GameFlow` has the `UpgradePick` state, and opens the card screen through `IUpgradePick` once one is registered. The upgrade system and the card screen are in open PRs (#108 and #122), not on `main`. The mechanics in #19, #47, #59 and #61 are finished without their cards, so those cards still need to be added.
 
