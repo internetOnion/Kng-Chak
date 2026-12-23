@@ -1,8 +1,6 @@
 using System.Linq;
 using System.Reflection;
-using KngChak.Flow;
 using KngChak.Ship;
-using KngChak.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -14,27 +12,17 @@ namespace KngChak.Tests
     {
         private GameObject _go;
         private ShipArt _art;
-        private string _savedPrefix;
         private string Shown => _go.GetComponent<SpriteRenderer>().sprite.name;
 
         [SetUp]
         public void SetUp()
         {
-            // never touch the player's real save
-            _savedPrefix = Cosmetics.KeyPrefix;
-            Cosmetics.KeyPrefix = "kc.test.";
-            Cosmetics.Clear();
             _go = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Prefabs/Ship.prefab"));
             _art = _go.GetComponent<ShipArt>();
         }
 
         [TearDown]
-        public void TearDown()
-        {
-            Object.DestroyImmediate(_go);
-            Cosmetics.Clear();
-            Cosmetics.KeyPrefix = _savedPrefix;
-        }
+        public void TearDown() => Object.DestroyImmediate(_go);
 
         [Test]
         public void Flaps_in_cruise_and_loops()
@@ -87,50 +75,6 @@ namespace KngChak.Tests
 
         private Sprite[] Frames(string field) =>
             (Sprite[])typeof(ShipArt).GetField(field, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(_art);
-
-        // ── The skins screen ────────────────────────────────────────
-
-        [Test]
-        public void Skins_screen_locks_wears_and_takes_off()
-        {
-            var go = new GameObject("Skins");
-            int changes = 0;
-            System.Action count = () => changes++;
-            Cosmetics.Changed += count;
-            try
-            {
-                var panel = go.AddComponent<SkinsPanel>();
-                panel.Build(null, null);
-                panel.Open();
-                Assert.AreEqual("Break a rock with a PERFECT", panel.CardText(Cosmetics.MagentaFlame));
-
-                Skin magenta = System.Array.Find(Cosmetics.Catalogue, s => s.Id == Cosmetics.MagentaFlame);
-                panel.Press(magenta); // locked: refused
-                Assert.IsFalse(Cosmetics.IsWorn(magenta));
-                Assert.AreEqual(0, changes);
-
-                Cosmetics.Earn(Milestone.FirstPerfect);
-                panel.Open();
-                Assert.AreEqual("WEAR", panel.CardText(Cosmetics.MagentaFlame));
-                panel.Press(magenta);
-                Assert.IsTrue(Cosmetics.IsWorn(magenta));
-                Assert.AreEqual("TAKE OFF", panel.CardText(Cosmetics.MagentaFlame));
-                panel.Press(magenta);
-                Assert.AreEqual(Cosmetics.Default, Cosmetics.Equipped(ShipPart.Flame));
-                Assert.AreEqual(2, changes);
-            }
-            finally
-            {
-                Cosmetics.Changed -= count;
-                Object.DestroyImmediate(go);
-            }
-        }
-
-        [Test]
-        public void Every_skin_says_how_to_earn_it()
-        {
-            foreach (Skin skin in Cosmetics.Catalogue) Assert.IsNotEmpty(Cosmetics.HowToEarn(skin.EarnedBy), skin.Name);
-        }
 
         private void SetBoosting(bool on) => Set(_go.GetComponent<ShipController>(), "<IsBoosting>k__BackingField", on);
 

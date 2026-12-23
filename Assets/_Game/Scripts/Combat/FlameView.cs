@@ -83,14 +83,14 @@ namespace KngChak.Combat
         private void OnEnable()
         {
             GameEvents.OnRockClanged += FlashClank;
-            Cosmetics.Changed += WearSkin;
+            GameEvents.OnRunStarted += WearSkin;
             WearSkin();
         }
 
         private void OnDisable()
         {
             GameEvents.OnRockClanged -= FlashClank;
-            Cosmetics.Changed -= WearSkin;
+            GameEvents.OnRunStarted -= WearSkin;
         }
 
         private void FlashClank() => _clankLeft = ClankSeconds;
@@ -165,10 +165,6 @@ namespace KngChak.Combat
         /// <summary>The CelFlame shader. For UI that draws the same fire.</summary>
         public Shader Shader => _shader;
 
-        /// <summary>The soft flame's own colours and the MAGENTA FLAME skin's, whichever is worn. For the skins screen.</summary>
-        public Color[] SoftColors => _soft;
-        public Color[] MagentaColors => _magenta;
-
         /// <summary>The flame's outer, middle and core colours for this look.</summary>
         public Color[] ColorsFor(Look look)
         {
@@ -182,7 +178,7 @@ namespace KngChak.Combat
             }
         }
 
-        private void WearSkin() => _wearsMagenta = Cosmetics.Equipped(ShipPart.Flame) == Cosmetics.MagentaFlame;
+        private void WearSkin() => _wearsMagenta = Cosmetics.Equipped(ShipPart.Flame) == "flame_magenta";
 
         private void Build()
         {

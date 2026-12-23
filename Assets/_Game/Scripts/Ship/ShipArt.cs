@@ -24,11 +24,6 @@ namespace KngChak.Ship
         private float _boostStart;
         private float _boostEnd = float.NegativeInfinity;
 
-        private const int PortraitFrame = 12; // wings evenly spread
-
-        /// <summary>The dragon with its wings spread, nose up. For the skins screen.</summary>
-        public Sprite Portrait => _cruise[PortraitFrame];
-
         private void LateUpdate() => Refresh(Time.time);
 
         /// <summary>Shows the right frame at <paramref name="now"/> seconds.</summary>

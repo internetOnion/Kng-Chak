@@ -15,13 +15,7 @@ The ship is a dragon whose tail burns into the flame. `kc_dragon_realistic.blend
 - **Golden head:** the head turns gold for as long as a boost or slingshot lasts, then goes back to blue as the wings open. Those frames are in `kc_ship_dragon_dash_gold`. `make_gold_head.py` paints them onto the normal dash sheet, so run it again if the frames change.
 - The horns keep the same swept-back shape all the time.
 
-## Skins
-
-![In Unity: cruise, the golden head in a boost, wings opening again, and the skins screen](preview_skins.png)
-
-- **MAGENTA FLAME:** colours on `FlameView`, no extra art.
-- Players choose it in **Settings → Ship skins** (`SkinsPanel`). `Cosmetics` saves what is earned and worn.
-- **A new skin** needs a line in `Cosmetics.Catalogue` and its `HowToEarn` text, its look in `FlameView` (or `ShipArt` for the dragon itself), and its picture in `SkinsPanel.BuildCard`.
+![In Unity: cruise, the golden head in a boost, wings opening again, and cruise](preview_gold_head.png)
 
 ## Rebuild
 
