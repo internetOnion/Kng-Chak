@@ -171,6 +171,15 @@ namespace KngChak.Flow
         public static void RunStarted() => OnRunStarted?.Invoke();
 
         /// <summary>
+        /// Fired when the game goes back to the title, from the pause menu or the results.
+        /// Whatever the last run left in the arena is cleared here, so the title shows a clean planet.
+        /// Producers: GameFlow
+        /// Consumers: PlanetHealth, ShipController, RockSpawner, RockPiece, EdgeRipple
+        /// </summary>
+        public static event Action OnReturnedToTitle;
+        public static void ReturnedToTitle() => OnReturnedToTitle?.Invoke();
+
+        /// <summary>
         /// Fired whenever planet HP changes: damage, heal or reset.
         /// Parameter: the new HP, in percent (0–100).
         /// Producers: PlanetHealth

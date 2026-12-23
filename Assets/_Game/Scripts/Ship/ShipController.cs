@@ -141,12 +141,14 @@ namespace KngChak.Ship
         private void OnEnable()
         {
             GameEvents.OnRunStarted += ResetForRun;
+            GameEvents.OnReturnedToTitle += ResetForRun;
             GameEvents.OnRockBroken += RefuelOnPrimedBreak;
         }
 
         private void OnDisable()
         {
             GameEvents.OnRunStarted -= ResetForRun;
+            GameEvents.OnReturnedToTitle -= ResetForRun;
             GameEvents.OnRockBroken -= RefuelOnPrimedBreak;
         }
 
@@ -404,7 +406,8 @@ namespace KngChak.Ship
             Fuel = Mathf.Min(MaxFuel, Fuel + _config.PrimedBreakFuel);
         }
 
-        // A new run: back to the start spot, full tank, standing still. Called on GameEvents.RunStarted.
+        // A new run: back to the start spot, full tank, standing still.
+        // Called on GameEvents.RunStarted, and on ReturnedToTitle so the camera is back on the planet.
         private void ResetForRun()
         {
             transform.SetPositionAndRotation(_startPosition, _startRotation);

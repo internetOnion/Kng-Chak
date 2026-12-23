@@ -124,6 +124,39 @@ namespace KngChak.Tests
         }
 
         [Test]
+        public void Title_buttons_mirror_each_other_around_play()
+        {
+            Transform root = _go.transform.Find("TitleCanvas/Title");
+            var play = (RectTransform)root.Find("Play");
+            var left = (RectTransform)root.Find("HowToPlay");
+            var right = (RectTransform)root.Find("Settings");
+            Assert.AreEqual(0f, play.anchoredPosition.x);
+            Assert.AreEqual(-left.anchoredPosition.x, right.anchoredPosition.x);
+            Assert.AreEqual(left.sizeDelta, right.sizeDelta);
+        }
+
+        [Test]
+        public void Going_back_to_the_title_clears_the_last_run()
+        {
+            int cleared = 0;
+            System.Action count = () => cleared++;
+            GameEvents.OnReturnedToTitle += count;
+            try
+            {
+                _flow.Play();
+                _flow.Pause();
+                _flow.QuitToTitle();
+                Assert.AreEqual(1, cleared);
+
+                _flow.Play();
+                Call("HandleGameOver");
+                _flow.ToTitle();
+                Assert.AreEqual(2, cleared);
+            }
+            finally { GameEvents.OnReturnedToTitle -= count; }
+        }
+
+        [Test]
         public void Title_run_results_title_loop()
         {
             _flow.Play();

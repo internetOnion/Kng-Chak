@@ -91,11 +91,13 @@ namespace KngChak.Rocks
         private void OnEnable()
         {
             GameEvents.OnGameOver += StopWave;
+            GameEvents.OnReturnedToTitle += StopWave;
         }
 
         private void OnDisable()
         {
             GameEvents.OnGameOver -= StopWave;
+            GameEvents.OnReturnedToTitle -= StopWave;
         }
 
         // Update is called once per frame
@@ -151,7 +153,7 @@ namespace KngChak.Rocks
             GameEvents.WaveStarted(_waveNumber);
         }
 
-        // Game over: stop the wave and clear rocks still falling, so they don't sit behind the game-over screen.
+        // Game over, or back to the title: stop the wave and clear rocks still falling, so they don't sit behind the screen.
         // Doesn't disable the spawner: WaveDirector starts it again on the restart.
         private void StopWave()
         {

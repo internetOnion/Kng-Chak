@@ -55,6 +55,30 @@ namespace KngChak.Tests
         }
 
         [Test]
+        public void Buttons_are_centred_on_every_page_and_next_stays_put()
+        {
+            _panel.Open(touch: true);
+            Transform root = _go.transform.Find("HowToPlayCanvas/HowToPlay");
+            var next = (RectTransform)root.Find("Next");
+            float firstNext = next.anchoredPosition.x;
+            for (int page = 0; page < _panel.PageCount; page++)
+            {
+                float left = float.PositiveInfinity, right = float.NegativeInfinity;
+                foreach (string name in new[] { "Previous", "Close", "Next" })
+                {
+                    var button = (RectTransform)root.Find(name);
+                    if (!button.gameObject.activeSelf) continue;
+                    left = Mathf.Min(left, button.anchoredPosition.x - button.sizeDelta.x * 0.5f);
+                    right = Mathf.Max(right, button.anchoredPosition.x + button.sizeDelta.x * 0.5f);
+                }
+                Assert.AreEqual(0f, left + right, 0.01f, "page " + page);
+                // a tap in the middle of page 1's Next hits Next on the later pages too
+                if (next.gameObject.activeSelf) Assert.Less(Mathf.Abs(firstNext - next.anchoredPosition.x), next.sizeDelta.x * 0.5f, "page " + page);
+                _panel.NextPage();
+            }
+        }
+
+        [Test]
         public void Controls_match_the_device()
         {
             _panel.Open(touch: true);

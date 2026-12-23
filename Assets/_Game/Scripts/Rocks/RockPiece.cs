@@ -1,3 +1,4 @@
+using KngChak.Flow;
 using UnityEngine;
 
 namespace KngChak.Rocks
@@ -11,6 +12,11 @@ namespace KngChak.Rocks
         private float _spinDeg; // per second
         private float _seconds;
         private float _left;
+
+        // time is frozen on the title, so a piece still flying would hang there
+        private void OnEnable() => GameEvents.OnReturnedToTitle += Remove;
+        private void OnDisable() => GameEvents.OnReturnedToTitle -= Remove;
+        private void Remove() => Destroy(gameObject);
 
         public void Launch(Vector2 velocity, float spinDeg, float seconds)
         {

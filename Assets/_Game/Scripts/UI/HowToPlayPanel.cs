@@ -34,7 +34,8 @@ namespace KngChak.UI
         private static readonly Vector2 Middle = new Vector2(0.5f, 0.5f);
         private static readonly Color HotGlow = new Color(1f, 0.2f, 0.8f);   // PrimeGlow's magenta
         private const float ContentY = -12f;   // the middle of the space between the title and the buttons
-        private const float ButtonGap = 440f;
+        private const float FootWidth = 960f;  // the row of buttons, on every page
+        private const float FootGap = 60f;
         private const float TailStart = 55f;   // where the flame starts, from the ship's centre: under the tail
         private const float FlareStart = 12f;  // the same in orbit, where it leaves from the back
 
@@ -46,6 +47,7 @@ namespace KngChak.UI
         private Text _title;
         private Text _counter;
         private Button _previous;
+        private Button _close;
         private Button _next;
         private GameObject _touchControls;
         private GameObject _mouseControls;
@@ -117,6 +119,19 @@ namespace KngChak.UI
             _counter.text = $"HOW TO PLAY   {Page + 1} / {_pages.Length}";
             _previous.gameObject.SetActive(Page > 0);
             _next.gameObject.SetActive(Page < _pages.Length - 1);
+            PlaceFoot();
+        }
+
+        // The buttons this page has share one centred row. Its width never changes, so Next stays under a finger that keeps tapping it
+        private void PlaceFoot()
+        {
+            var shown = Array.FindAll(new[] { _previous, _close, _next }, b => b.gameObject.activeSelf);
+            float width = (FootWidth - FootGap * (shown.Length - 1)) / shown.Length;
+            for (int i = 0; i < shown.Length; i++)
+            {
+                float x = (i - (shown.Length - 1) * 0.5f) * (width + FootGap);
+                UiBuild.Place((RectTransform)shown[i].transform, new Vector2(0.5f, 0f), new Vector2(width, 110f)).anchoredPosition = new Vector2(x, 85f);
+            }
         }
 
         // ── Building the UI ─────────────────────────────────────────
@@ -127,7 +142,7 @@ namespace KngChak.UI
             if (_root != null) return;
             if (Instance == null) Instance = this;
             var canvas = UiBuild.Canvas(transform, "HowToPlayCanvas", 110);   // over the pause menu (100)
-            var dim = UiBuild.Image(canvas, "HowToPlay", new Color(UiBuild.Space.r, UiBuild.Space.g, UiBuild.Space.b, 0.97f));
+            var dim = UiBuild.Image(canvas, "HowToPlay", UiBuild.Space);
             UiBuild.Stretch(dim.rectTransform);
             _root = dim.gameObject;
             var root = dim.rectTransform;
@@ -137,9 +152,9 @@ namespace KngChak.UI
             _counter = UiBuild.Text(root, "Counter", "", _uiFont, 32, UiBuild.Muted);
             UiBuild.Place(_counter.rectTransform, new Vector2(0.5f, 1f), new Vector2(800f, 44f)).anchoredPosition = new Vector2(0f, -140f);
 
-            _previous = FootButton(root, "Previous", "PREVIOUS", -ButtonGap, PreviousPage);
-            FootButton(root, "Close", "CLOSE", 0f, Close);   // not BACK: next to PREVIOUS it reads as the same thing
-            _next = FootButton(root, "Next", "NEXT", ButtonGap, NextPage, main: true);
+            _previous = UiBuild.Button(root, "Previous", "PREVIOUS", _uiFont, 46, PreviousPage);
+            _close = UiBuild.Button(root, "Close", "CLOSE", _uiFont, 46, Close);   // not BACK: next to PREVIOUS it reads as the same thing
+            _next = UiBuild.Button(root, "Next", "NEXT", _uiFont, 46, NextPage, main: true);
 
             _pages = new[]
             {
@@ -152,13 +167,6 @@ namespace KngChak.UI
             };
             ShowPage(0);
             _root.SetActive(false);
-        }
-
-        private Button FootButton(RectTransform root, string name, string label, float x, UnityEngine.Events.UnityAction onClick, bool main = false)
-        {
-            var button = UiBuild.Button(root, name, label, _uiFont, 46, onClick, main);
-            UiBuild.Place((RectTransform)button.transform, new Vector2(0.5f, 0f), new Vector2(380f, 110f)).anchoredPosition = new Vector2(x, 85f);
-            return button;
         }
 
         private static (string, GameObject) AddPage(RectTransform root, string title, Action<RectTransform> build)
