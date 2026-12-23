@@ -198,6 +198,62 @@ namespace KngChak.Tests
             Assert.AreEqual(GameFlow.State.WaveCleared, _flow.Current);
         }
 
+        [Test]
+        public void Keep_going_carries_the_same_run_on_into_endless()
+        {
+            int endless = 0, runs = 0;
+            Action countEndless = () => endless++;
+            Action countRuns = () => runs++;
+            GameEvents.OnEndlessRequested += countEndless;
+            GameEvents.OnRunStarted += countRuns;
+            try
+            {
+                _flow.KeepGoing();   // still in wave 3: ignored
+                Assert.AreEqual(0, endless);
+
+                Call("HandleAllWavesCleared");
+                Assert.IsTrue(_flow.CanKeepGoing);
+                _flow.KeepGoing();
+                _flow.KeepGoing();   // a second tap does nothing
+
+                Assert.AreEqual(1, endless);
+                Assert.AreEqual(0, runs);   // nothing resets: HP and score stay
+                Assert.IsTrue(_flow.Endless);
+                Assert.AreEqual(GameFlow.State.Playing, _flow.Current);
+                Assert.AreEqual(1f, Time.timeScale);
+
+                Call("HandleGameOver");
+                Assert.IsTrue(_flow.Endless);   // so the results can show the win
+                _flow.Play();
+                Assert.IsFalse(_flow.Endless);
+            }
+            finally
+            {
+                GameEvents.OnEndlessRequested -= countEndless;
+                GameEvents.OnRunStarted -= countRuns;
+            }
+        }
+
+        [Test]
+        public void Endless_waves_follow_on_without_a_pick()
+        {
+            Action listener = () => { };
+            GameEvents.OnEndlessRequested += listener;
+            try
+            {
+                Call("HandleAllWavesCleared");
+                _flow.KeepGoing();
+                _pick.LastPickWave = 99;
+
+                Call("HandleWaveCleared", 4);
+
+                Assert.AreEqual(0, _pick.Opened);
+                Assert.AreEqual(1, _nextWaveRequests);
+                Assert.AreEqual(GameFlow.State.Playing, _flow.Current);
+            }
+            finally { GameEvents.OnEndlessRequested -= listener; }
+        }
+
         private void Call(string handler, params object[] args)
         {
             var m = typeof(GameFlow).GetMethod(handler, BindingFlags.NonPublic | BindingFlags.Instance);

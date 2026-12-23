@@ -15,8 +15,7 @@ namespace KngChak.Flow
     /// <summary>Something the player can do once to earn a skin.</summary>
     public enum Milestone
     {
-        FirstPerfect = 0,    // break a rock with a PERFECT
-        FlawlessClear = 1    // clear a run without the planet being hit
+        FirstPerfect = 0    // break a rock with a PERFECT
     }
 
     /// <summary>One ship skin and the milestone that earns it.</summary>
@@ -38,7 +37,7 @@ namespace KngChak.Flow
 
     /// <summary>
     /// Ship skins earned through milestones, saved between sessions. Cosmetic only: never power.
-    /// Every part starts on "default". The skin art and showing it on the ship come with the ship art (#80).
+    /// Every part starts on "default". FlameView shows the flame skin. Nothing in the game puts a skin on yet.
     /// </summary>
     public static class Cosmetics
     {
@@ -47,7 +46,6 @@ namespace KngChak.Flow
         public static readonly Skin[] Catalogue =
         {
             new Skin("flame_magenta", ShipPart.Flame, "MAGENTA FLAME", Milestone.FirstPerfect),
-            new Skin("nose_gold", ShipPart.Nose, "GOLD NOSE", Milestone.FlawlessClear),
         };
 
         /// <summary>Prefix for the saved keys. Tests change it so they never touch the player's save.</summary>
@@ -79,7 +77,7 @@ namespace KngChak.Flow
         /// Checks a finished run for milestones. Call once per run, from the results screen.
         /// </summary>
         /// <returns>The names of the skins this run earned. Empty if none.</returns>
-        public static List<string> RecordRun(bool cleared, int perfects, int planetHits)
+        public static List<string> RecordRun(int perfects)
         {
             var earned = new List<string>();
             void Add(Milestone m)
@@ -88,7 +86,6 @@ namespace KngChak.Flow
                 if (name != null) earned.Add(name);
             }
             if (perfects > 0) Add(Milestone.FirstPerfect);
-            if (cleared && planetHits == 0) Add(Milestone.FlawlessClear);
             return earned;
         }
 

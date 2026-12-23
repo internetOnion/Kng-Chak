@@ -26,6 +26,7 @@ namespace KngChak.Tests
             _flow = _go.AddComponent<GameFlow>();   // EditMode: Awake, OnEnable and Start don't run
             _title = _go.AddComponent<TitleScreen>();
             _results = _go.AddComponent<ResultsScreen>();
+            typeof(ResultsScreen).GetField("_flow", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(_results, _flow);   // Awake's job
             _title.Build();
             _results.Build();
             _flow.StateChanged += _title.Show;
@@ -118,9 +119,92 @@ namespace KngChak.Tests
         [Test]
         public void Results_offer_play_again_and_home()
         {
-            var labels = System.Array.ConvertAll(_go.transform.Find("ResultsCanvas").GetComponentsInChildren<UnityEngine.UI.Button>(true),
+            _flow.Play();
+            Call("HandleGameOver");
+
+            CollectionAssert.AreEqual(new[] { "PLAY AGAIN", "HOME" }, Buttons());
+        }
+
+        private string[] Buttons()
+        {
+            return System.Array.ConvertAll(_go.transform.Find("ResultsCanvas").GetComponentsInChildren<UnityEngine.UI.Button>(),
                 b => b.GetComponentInChildren<UnityEngine.UI.Text>(true).text);
-            CollectionAssert.AreEqual(new[] { "PLAY AGAIN", "HOME" }, labels);
+        }
+
+        [Test]
+        public void A_win_asks_to_keep_going_and_finish_shows_the_results_buttons()
+        {
+            WithEndless(() =>
+            {
+                Win();
+                Assert.IsTrue(_results.AsksToKeepGoing);
+                CollectionAssert.AreEqual(new[] { "KEEP GOING", "FINISH" }, Buttons());
+
+                Press("FINISH");
+
+                Assert.AreEqual(GameFlow.State.WaveCleared, _flow.Current);
+                Assert.AreEqual("PLANET SAVED", _results.Headline);
+                CollectionAssert.AreEqual(new[] { "PLAY AGAIN", "HOME" }, Buttons());
+
+                Press("PLAY AGAIN");
+                Win();
+                Assert.IsTrue(_results.AsksToKeepGoing);   // the next win asks again
+            });
+        }
+
+        [Test]
+        public void A_run_lost_in_endless_still_shows_the_win()
+        {
+            WithEndless(() =>
+            {
+                Win();
+                _results.Stats.ScoreAdded(100);
+                Press("KEEP GOING");
+                Assert.IsFalse(_results.IsShowing);
+                Assert.AreEqual(GameFlow.State.Playing, _flow.Current);
+
+                _results.Stats.WaveStarted(6);
+                _results.Stats.ScoreAdded(50);
+                Call("HandleGameOver");
+
+                Assert.AreEqual("PLANET SAVED", _results.Headline);
+                Assert.AreEqual("WAVE 6 · ENDLESS", _results.WaveLine);
+                Assert.AreEqual("SCORE 150", _results.ScoreLine);
+                CollectionAssert.AreEqual(new[] { "PLAY AGAIN", "HOME" }, Buttons());
+
+                Press("PLAY AGAIN");
+                Call("HandleGameOver");
+                Assert.AreEqual("PLANET LOST", _results.Headline);   // the next run is not won yet
+            });
+        }
+
+        [Test]
+        public void A_win_without_endless_goes_straight_to_the_results_buttons()
+        {
+            Assume.That(GameEvents.HasEndless, Is.False);
+            Win();
+            CollectionAssert.AreEqual(new[] { "PLAY AGAIN", "HOME" }, Buttons());
+        }
+
+        private void Win()
+        {
+            _flow.Play();   // ignored when a run is already on
+            Call("HandleAllWavesCleared");
+        }
+
+        private void Press(string label)
+        {
+            foreach (var b in _go.transform.Find("ResultsCanvas").GetComponentsInChildren<UnityEngine.UI.Button>())
+                if (b.GetComponentInChildren<UnityEngine.UI.Text>().text == label) { b.onClick.Invoke(); return; }
+            Assert.Fail("no button " + label);
+        }
+
+        private static void WithEndless(System.Action test)
+        {
+            System.Action listener = () => { };   // stands in for WaveDirector
+            GameEvents.OnEndlessRequested += listener;
+            try { test(); }
+            finally { GameEvents.OnEndlessRequested -= listener; }
         }
 
         [Test]
@@ -162,11 +246,12 @@ namespace KngChak.Tests
             _flow.Play();
             Assert.IsFalse(_title.IsShowing);
             Assert.IsFalse(_results.IsShowing);
+            _results.Stats.RockBroken(BreakKind.Perfect, null, Vector2.zero);
 
             Call("HandleAllWavesCleared");
             Assert.IsTrue(_results.IsShowing);
             Assert.AreEqual("PLANET SAVED", _results.Headline);
-            const string line = "NEW SKIN: GOLD NOSE";   // no planet hits: flawless
+            const string line = "NEW SKIN: MAGENTA FLAME";
             Assert.AreEqual(line, _results.UnlockLine);
 
             _results.Show(_flow.Current);   // shown again (e.g. re-enabled): still earned once

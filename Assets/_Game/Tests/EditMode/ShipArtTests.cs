@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Reflection;
 using KngChak.Ship;
 using NUnit.Framework;
@@ -41,11 +42,11 @@ namespace KngChak.Tests
         {
             SetBoosting(true);
             _art.Refresh(10f);
-            Assert.AreEqual("kc_ship_dragon_dash_0", Shown);
+            Assert.AreEqual("kc_ship_dragon_dash_gold_0", Shown);
             _art.Refresh(10.21f);
-            Assert.AreEqual("kc_ship_dragon_dash_6", Shown);
+            Assert.AreEqual("kc_ship_dragon_dash_gold_6", Shown);
             _art.Refresh(13f); // a long dive holds the last frame
-            Assert.AreEqual("kc_ship_dragon_dash_14", Shown);
+            Assert.AreEqual("kc_ship_dragon_dash_gold_14", Shown);
 
             SetBoosting(false);
             _art.Refresh(14f);
@@ -53,6 +54,27 @@ namespace KngChak.Tests
             _art.Refresh(15f);
             StringAssert.StartsWith("kc_ship_dragon_cruise_", Shown);
         }
+
+        [Test]
+        public void Head_is_gold_only_in_a_boost()
+        {
+            foreach (string set in new[] { "_cruise", "_unfold" })
+                foreach (Sprite frame in Frames(set)) StringAssert.DoesNotContain("gold", frame.name);
+
+            Sprite[] plain = AssetDatabase.LoadAllAssetsAtPath("Assets/_Game/Art/Ships/kc_ship_dragon_dash.png").OfType<Sprite>().ToArray();
+            Sprite[] roll = Frames("_roll");
+            for (int i = 0; i < roll.Length; i++)
+            {
+                Assert.AreEqual($"kc_ship_dragon_dash_gold_{i}", roll[i].name);
+                Sprite twin = plain.Single(p => p.name == $"kc_ship_dragon_dash_{i}"); // the same frame without gold, so nothing jumps
+                Assert.AreEqual(twin.rect, roll[i].rect);
+                Assert.AreEqual(twin.pivot, roll[i].pivot);
+                Assert.AreEqual(twin.pixelsPerUnit, roll[i].pixelsPerUnit);
+            }
+        }
+
+        private Sprite[] Frames(string field) =>
+            (Sprite[])typeof(ShipArt).GetField(field, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(_art);
 
         private void SetBoosting(bool on) => Set(_go.GetComponent<ShipController>(), "<IsBoosting>k__BackingField", on);
 
