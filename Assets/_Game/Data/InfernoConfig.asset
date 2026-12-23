@@ -1,0 +1,154 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-2535693432782880758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53a35bb9f19d04d799d1d66d76eadb3d, type: 3}
+  m_Name: InfernoCore
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.Data.RockTypeDefinition
+  <DisplayName>k__BackingField: Inferno core
+  <Size>k__BackingField: 3.8
+  <FallSpeed>k__BackingField: 0
+  <PrimedSpeedFactor>k__BackingField: 1
+  <DamagePercent>k__BackingField: 0
+  <Score>k__BackingField: 500
+  <PushMass>k__BackingField: 0
+  <NeedsPrime>k__BackingField: 1
+  <Clangs>k__BackingField: 1
+  <PerfectOnly>k__BackingField: 1
+  <BreakHeal>k__BackingField: 0
+  <Tint>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+  <Sprites>k__BackingField:
+  - {fileID: 21300000, guid: ba6482b233854cb8ad7ee2fa6f220955, type: 3}
+  - {fileID: 21300000, guid: a1d1218bafc646e2986af6fc5431b840, type: 3}
+  - {fileID: 21300000, guid: e79834aeb97a41369440e9358f60ddc9, type: 3}
+  <SplitInto>k__BackingField: {fileID: 0}
+  <SplitCount>k__BackingField: 0
+  <SplitSpeed>k__BackingField: 0
+  <SplitTime>k__BackingField: 0
+  <SplitSafeTime>k__BackingField: 0
+  <Looks>k__BackingField:
+  - <Prime>k__BackingField: {fileID: 21300000, guid: f9b58eb42b6f4def81ec3c465edbff0d, type: 3}
+    <Pieces>k__BackingField: []
+    <PieceOffsets>k__BackingField: []
+  - <Prime>k__BackingField: {fileID: 21300000, guid: aa120064973147cb98160979dd797286, type: 3}
+    <Pieces>k__BackingField: []
+    <PieceOffsets>k__BackingField: []
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 5940b209e4d74ff8882cef52bb32ec34, type: 3}
+    <Pieces>k__BackingField: []
+    <PieceOffsets>k__BackingField: []
+  <Tail>k__BackingField: {fileID: 0}
+  <TailTint>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+  <TailOffset>k__BackingField: 0
+--- !u!114 &-2322970925930961426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53a35bb9f19d04d799d1d66d76eadb3d, type: 3}
+  m_Name: InfernoPlate
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.Data.RockTypeDefinition
+  <DisplayName>k__BackingField: Inferno plate
+  <Size>k__BackingField: 3
+  <FallSpeed>k__BackingField: 0
+  <PrimedSpeedFactor>k__BackingField: 1
+  <DamagePercent>k__BackingField: 0
+  <Score>k__BackingField: 200
+  <PushMass>k__BackingField: 0
+  <NeedsPrime>k__BackingField: 1
+  <Clangs>k__BackingField: 1
+  <PerfectOnly>k__BackingField: 0
+  <BreakHeal>k__BackingField: 0
+  <Tint>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+  <Sprites>k__BackingField:
+  - {fileID: 21300000, guid: 7bc087c7a9fe42a99bed06733809d012, type: 3}
+  - {fileID: 21300000, guid: 47679a8461824387980075907d963739, type: 3}
+  - {fileID: 21300000, guid: 95743b6545914fb0903452e95f0de017, type: 3}
+  - {fileID: 21300000, guid: 327b89e800cb402d9506c54ff482f39a, type: 3}
+  - {fileID: 21300000, guid: 643f25fef4a3467d921d728b1b3315a3, type: 3}
+  - {fileID: 21300000, guid: 53cd6681a20b4653bef04e5fb4a8487a, type: 3}
+  <SplitInto>k__BackingField: {fileID: 0}
+  <SplitCount>k__BackingField: 0
+  <SplitSpeed>k__BackingField: 0
+  <SplitTime>k__BackingField: 0
+  <SplitSafeTime>k__BackingField: 0
+  <Looks>k__BackingField:
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 0fefd9e1ef39478795efdd73c3b0efbb, type: 3}
+    <Pieces>k__BackingField: []
+    <PieceOffsets>k__BackingField: []
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 0d57f4160e764bcc87409048d1c96ea6, type: 3}
+    <Pieces>k__BackingField: []
+    <PieceOffsets>k__BackingField: []
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 111fab6847b24cdc8de131bad56fdc33, type: 3}
+    <Pieces>k__BackingField: []
+    <PieceOffsets>k__BackingField: []
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 36c2d16586a749e69cdf09085bd783a7, type: 3}
+    <Pieces>k__BackingField: []
+    <PieceOffsets>k__BackingField: []
+  - <Prime>k__BackingField: {fileID: 21300000, guid: dd0fef7b126d4429be88eb5952c93583, type: 3}
+    <Pieces>k__BackingField: []
+    <PieceOffsets>k__BackingField: []
+  - <Prime>k__BackingField: {fileID: 21300000, guid: 7f0d2dc36c4249aa84e5794f99f9f0ac, type: 3}
+    <Pieces>k__BackingField: []
+    <PieceOffsets>k__BackingField: []
+  <Tail>k__BackingField: {fileID: 0}
+  <TailTint>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+  <TailOffset>k__BackingField: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c94593378b9b4c759b8119f5ce6374d, type: 3}
+  m_Name: InfernoConfig
+  m_EditorClassIdentifier: KngChak.Runtime::KngChak.Data.InfernoConfig
+  <ArmourSeconds>k__BackingField: 90
+  <BurnOffSeconds>k__BackingField: 60
+  <CoreSeconds>k__BackingField: 40
+  <BodyRadius>k__BackingField: 8
+  <ImpactDamage>k__BackingField: 40
+  <BounceSeconds>k__BackingField: 2
+  <Plate>k__BackingField: {fileID: -2322970925930961426}
+  <PlateOffsets>k__BackingField:
+  - {x: -0.0625, y: 8.1953}
+  - {x: -6.5859, y: 4}
+  - {x: -6.5547, y: -3.9609}
+  - {x: -0.0078, y: -8.1797}
+  - {x: 6.6016, y: -3.8906}
+  - {x: 6.5781, y: 3.9453}
+  <BurnOffPlates>k__BackingField: 3
+  <ShedInterval>k__BackingField: 4
+  <ShedArcDeg>k__BackingField: 120
+  <ShedTypes>k__BackingField:
+  - {fileID: 11400000, guid: 635aee839aab74a27847d2b17cea6390, type: 2}
+  - {fileID: 11400000, guid: 00c7ecea88edc4a66a3b54a6690d1962, type: 2}
+  <Core>k__BackingField: {fileID: -2535693432782880758}
+  <CoreDistance>k__BackingField: 22
+  <CoreMoveSeconds>k__BackingField: 2
+  <CoreSafeSeconds>k__BackingField: 1
+  <Bodies>k__BackingField:
+  - {fileID: 21300000, guid: 194f8bc791bc480fa0b9aa5ebc1c57f0, type: 3}
+  - {fileID: 21300000, guid: bfa29eb3327e4d09be8b066bb3e1595f, type: 3}
+  - {fileID: 21300000, guid: e31943a93d724c868385a69e6d88e330, type: 3}
+  <Fire>k__BackingField:
+  - {fileID: 21300000, guid: b624140bc30342f8be0d0bbbc6c31eb1, type: 3}
+  - {fileID: 21300000, guid: 87590013460e4bd5b05725dc82871cea, type: 3}
+  - {fileID: 21300000, guid: 66ba1c35de48451390e2652021095457, type: 3}
+  - {fileID: 21300000, guid: 9470f5bf9d1b41629c73883604c66292, type: 3}
+  - {fileID: 21300000, guid: e4cd46fb1fa54a189116e2baa553fb9e, type: 3}
+  - {fileID: 21300000, guid: 7d23825134364cd0a765a916b93e4730, type: 3}
+  <FireFps>k__BackingField: 11
