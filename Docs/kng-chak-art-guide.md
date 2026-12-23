@@ -78,7 +78,7 @@ Anything whose colour changes in play is drawn **white or greyscale** and tinted
 - [x] Ember planet: surface, clouds, buildings, shadow, atmosphere, shield ring
 - [x] Backdrop: Ember nebula, 2 star layers
 - [x] Flame shader
-- [ ] VFX: sparks, impact burst, ignition ring, PERFECT flash
+- [x] VFX: sparks, impact burst, ignition ring, PERFECT flash. See [Docs/vfx](vfx/README.md)
 - [x] World UI: fuel arc, threat ring, chevron, edge ripple (code)
 
 **Phase 3: UI**
