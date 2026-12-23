@@ -4,7 +4,7 @@ using UnityEngine;
 namespace KngChak.UI
 {
     /// <summary>
-    /// The big "WAVE 3" in the middle of the screen when a wave starts, and a short "WAVE 3 CLEAR" when it ends.
+    /// The "WAVE 3" in the upper part of the screen when a wave starts, and a short "WAVE 3 CLEAR" when it ends.
     /// Fades in with a small punch, holds, then fades out. Runs on game time, so it freezes while paused.
     /// Built by Hud.
     /// </summary>
@@ -75,7 +75,7 @@ namespace KngChak.UI
             }
             _showingClear = false;
             if (string.IsNullOrEmpty(hint)) Show(StartText(wave), StartHold, font, size);
-            else Show($"{StartText(wave)}\n<size=35%>{hint}</size>", HintHold, font, size);
+            else Show($"{StartText(wave)}\n<size=38%>{hint}</size>", HintHold, font, size);
         }
 
         /// <summary>Shows "WAVE n CLEAR", with the planet's heal for it in smaller text under it if there is one.</summary>

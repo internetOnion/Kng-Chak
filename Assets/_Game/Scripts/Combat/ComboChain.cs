@@ -8,6 +8,7 @@ namespace KngChak.Combat
     /// Lives on the Ship. Counts combo breaks in a row (Push Break, Dive Break, PERFECT) and raises
     /// GameEvents.ComboChanged. A plain ram, a planet hit, a new run, or ComboWindow seconds
     /// without a combo break puts the chain back to 0. The longer the chain, the higher the score multiplier.
+    /// GameEvents.ComboLost says why the player lost a chain.
     /// The countdown stops when a wave is cleared, until the first combo break of the next one.
     /// </summary>
     public class ComboChain : MonoBehaviour
@@ -20,6 +21,9 @@ namespace KngChak.Combat
 
         /// <summary>Combo breaks in the chain now.</summary>
         public int Count { get; private set; }
+
+        /// <summary>How much of the combo window is left, 0–1. 0 when there is no chain.</summary>
+        public float TimeLeft01 => Count > 0 && _config.ComboWindow > 0f ? Mathf.Clamp01(_timeLeft / _config.ComboWindow) : 0f;
 
         private void OnEnable()
         {
@@ -44,14 +48,14 @@ namespace KngChak.Combat
         {
             if (Count == 0 || _paused) return;
             _timeLeft -= dt;
-            if (_timeLeft <= 0f) ResetChain();
+            if (_timeLeft <= 0f) LoseChain(ComboLoss.TimeUp);
         }
 
         private void HandleRockBroken(BreakKind kind, RockTypeDefinition rockType, Vector2 position)
         {
             if (kind == BreakKind.Ram)
             {
-                ResetChain();
+                LoseChain(ComboLoss.ColdBreak);
                 return;
             }
             _paused = false;
@@ -59,7 +63,7 @@ namespace KngChak.Combat
             SetCount(Count + 1);
         }
 
-        private void HandlePlanetHit(int damage) => ResetChain();
+        private void HandlePlanetHit(int damage) => LoseChain(ComboLoss.PlanetHit);
 
         // A plain ram or a planet hit still ends the chain while the countdown is stopped
         private void PauseCountdown(int waveNumber) => _paused = true;
@@ -67,12 +71,15 @@ namespace KngChak.Combat
         private void ResetForRun()
         {
             _paused = false;
-            ResetChain();
+            if (Count > 0) SetCount(0);
         }
 
-        private void ResetChain()
+        private void LoseChain(ComboLoss reason)
         {
-            if (Count > 0) SetCount(0);
+            if (Count == 0) return;
+            int lost = Count;
+            SetCount(0);
+            GameEvents.ComboLost(lost, reason);
         }
 
         private void SetCount(int count)

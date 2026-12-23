@@ -139,6 +139,45 @@ namespace KngChak.Tests
         }
 
         [Test]
+        public void Losing_the_chain_says_how_long_it_was_and_why()
+        {
+            var lost = new List<(int, ComboLoss)>();
+            System.Action<int, ComboLoss> onLost = (count, reason) => lost.Add((count, reason));
+            GameEvents.OnComboLost += onLost;
+            try
+            {
+                Break(BreakKind.PushBreak);
+                Break(BreakKind.PushBreak);
+                Break(BreakKind.Ram);
+                Break(BreakKind.Ram);          // no chain left to lose
+                Break(BreakKind.PushBreak);
+                GameEvents.PlanetHit(8);
+                Break(BreakKind.PushBreak);
+                _chain.Tick(_window * 1.1f);
+                Break(BreakKind.PushBreak);
+                GameEvents.RunStarted();       // a new run isn't a loss
+            }
+            finally
+            {
+                GameEvents.OnComboLost -= onLost;
+            }
+
+            CollectionAssert.AreEqual(new[] { (2, ComboLoss.ColdBreak), (1, ComboLoss.PlanetHit), (1, ComboLoss.TimeUp) }, lost);
+        }
+
+        [Test]
+        public void Time_left_drains_and_refills()
+        {
+            Assert.AreEqual(0f, _chain.TimeLeft01);
+            Break(BreakKind.PushBreak);
+            Assert.AreEqual(1f, _chain.TimeLeft01, 1e-4f);
+            _chain.Tick(_window * 0.75f);
+            Assert.AreEqual(0.25f, _chain.TimeLeft01, 1e-4f);
+            Break(BreakKind.PushBreak);
+            Assert.AreEqual(1f, _chain.TimeLeft01, 1e-4f);
+        }
+
+        [Test]
         public void No_event_when_there_is_no_chain_to_reset()
         {
             Break(BreakKind.Ram);
