@@ -40,7 +40,7 @@ Agreed 2026-10-24. Reference for drawing assets and building the arena in Unity.
 | Primed rock | gold shifting to magenta |
 
 ## Tint, don't redraw
-Anything whose colour changes in play is drawn **white or greyscale** and tinted in Unity: rocks, their prime overlay, the shield ring, the HP bar. One sprite then covers every state. The planet is drawn in its own colours, because there's only one.
+Anything whose colour changes in play is drawn **white or greyscale** and tinted in Unity: the glow on a primed rock, the shield ring, the HP bar. One sprite then covers every state. The planet and the rocks are drawn in their own colours.
 
 ## Scale and export
 - 1 Unity unit = 1 prototype unit. Planet radius 10, orbit band up to 4.5 above the surface (radius 14.5), arena edge at radius 66.

@@ -30,19 +30,19 @@ MonoBehaviour:
     - {fileID: 21300000, guid: b9edc868c4685164897f809cdd1f2bc3, type: 3}
     - {fileID: 21300000, guid: 8c8991db22e654e0bf48ad7d8b8b4296, type: 3}
     <PieceOffsets>k__BackingField:
-    - {x: -0.031, y: -0.203}
-    - {x: 0.078, y: 0.344}
+    - {x: -0.062, y: -0.234}
+    - {x: 0.094, y: 0.281}
   - <Prime>k__BackingField: {fileID: 21300000, guid: c617884fd05754c3b48f32d9dbf0f188, type: 3}
     <Pieces>k__BackingField:
     - {fileID: 21300000, guid: 6cfca5aa2a185a7ca2a66d0ff89c3398, type: 3}
     - {fileID: 21300000, guid: cf210e173baf54c1b77801e24de0452b, type: 3}
     <PieceOffsets>k__BackingField:
-    - {x: -0.016, y: 0.391}
-    - {x: 0.0, y: -0.203}
+    - {x: 0, y: -0.375}
+    - {x: 0, y: 0.344}
   - <Prime>k__BackingField: {fileID: 21300000, guid: b6603e5750395fbb899d42f641ba66f6, type: 3}
     <Pieces>k__BackingField:
     - {fileID: 21300000, guid: ccae43230566594bae494de4661520ac, type: 3}
     - {fileID: 21300000, guid: 206af1ef0bd85204b0e4bf01c1e7794f, type: 3}
     <PieceOffsets>k__BackingField:
-    - {x: 0.141, y: 0.188}
-    - {x: -0.125, y: -0.172}
+    - {x: -0.266, y: -0.047}
+    - {x: 0.281, y: 0.078}

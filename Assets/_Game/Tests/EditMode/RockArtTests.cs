@@ -50,6 +50,15 @@ namespace KngChak.Tests
             Assert.That(_rock.GetComponent<CircleCollider2D>().radius * scale, Is.EqualTo(_rock.RockType.Size).Within(1e-3f));
         }
 
+        [TestCaseSource(nameof(Types))]
+        public void Final_art_keeps_its_own_colours(string typeName)
+        {
+            Spawn(typeName).Shatter();
+
+            Assert.AreEqual(Color.white, _rock.GetComponent<SpriteRenderer>().color);
+            foreach (RockPiece piece in Pieces()) Assert.AreEqual(Color.white, piece.GetComponent<SpriteRenderer>().color);
+        }
+
         [Test]
         public void Prime_lights_the_cracks_and_leaves_the_stone_alone()
         {
@@ -63,7 +72,7 @@ namespace KngChak.Tests
             Call(glow, "Update");
 
             Assert.IsTrue(art.Cracks.enabled);
-            Assert.AreEqual(_rock.RockType.Tint, body.color);
+            Assert.AreEqual(Color.white, body.color);
 
             _rock.TickPrime(5f);
             Call(glow, "Update");

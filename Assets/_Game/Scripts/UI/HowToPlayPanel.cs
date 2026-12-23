@@ -381,7 +381,7 @@ namespace KngChak.UI
         {
             if (type == null || type.Sprites == null || type.Sprites.Length == 0) return;
             Sprite sprite = type.Sprites[0];
-            Picture(parent, "Rock", sprite, x, y, size, size, type.Tint);
+            Picture(parent, "Rock", sprite, x, y, size, size, type.SpriteColor);
             RockLook look = hot ? type.LookFor(sprite) : null;
             if (look?.Prime != null) Picture(parent, "Cracks", look.Prime, x, y, size, size, HotGlow);
         }
