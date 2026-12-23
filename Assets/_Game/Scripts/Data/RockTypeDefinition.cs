@@ -17,7 +17,7 @@ namespace KngChak.Data
         [field: SerializeField] public bool PerfectOnly { get; private set; }   // only a PERFECT breaks it: primed, then hit by a slingshot
         [field: SerializeField, Min(0)] public int BreakHeal { get; private set; }   // planet heal for breaking it, in percent, instead of the break kind's own heal; 0: use the kind's (see CombatConfig.HealFor)
         [field: SerializeField]
-        public Color Tint { get; private set; } = Color.white;
+        public Color Tint { get; private set; } = Color.white;   // the type's colour on the radar, and on a placeholder sprite
         [field: SerializeField] public Sprite[] Sprites { get; private set; }
 
         [Header("Split when broken")]
@@ -32,6 +32,9 @@ namespace KngChak.Data
         [field: SerializeField] public Sprite Tail { get; private set; }        // empty: no tail. Points up
         [field: SerializeField] public Color TailTint { get; private set; } = Color.white;
         [field: SerializeField] public float TailOffset { get; private set; }   // from the rock's centre to the middle of the tail, in units
+
+        /// <summary>What to colour the rock's sprites. The final art has its own colours, so only placeholders take the Tint.</summary>
+        public Color SpriteColor => Looks != null && Looks.Length > 0 ? Color.white : Tint;
 
         /// <summary>The crack glow and break pieces that go with <paramref name="sprite"/>, or null when it has none.</summary>
         public RockLook LookFor(Sprite sprite)

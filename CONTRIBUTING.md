@@ -125,10 +125,10 @@ Keep PRs small, about one task each. A small PR gets reviewed today; a huge one 
 
 The full rules are in the [art guide](Docs/kng-chak-art-guide.md). The short version:
 
-- **Style:** flat vector + glow. Only energy glows (flame, primed rocks, orbit band). The dragon ship and the planet are more realistic.
+- **Style:** flat vector + glow. Only energy glows (flame, primed rocks, orbit band). The dragon ship, the planet and the rocks are more realistic.
 - **File names:** `kc_<group>_<name>_<variant>.png`, e.g. `kc_rock_iron_a.png`, `kc_planet_ember_surface.png`.
 - **Import:** Sprite Mode **Single**, **32 pixels per unit** (planet surface, clouds and buildings 64, UI 200).
-- **Colours that change in play** (rocks, their primed cracks, the HP bar) are drawn in greyscale and tinted in code. The planet keeps its own colours.
+- **Colours that change in play** (the glow on a primed rock, the HP bar) are drawn in greyscale and tinted in code. The planet and the rocks keep their own colours: colour a rock's sprites with `RockType.SpriteColor`, not `Tint`.
 - **Sorting layers**, back to front: `Backdrop`, `Stars`, `ArenaFX`, `Planet`, `Rocks`, `Ship`, `VFX`, `WorldUI`. Use a layer for categories and **Order in Layer** for parts of one object.
 
 ## Areas and owners

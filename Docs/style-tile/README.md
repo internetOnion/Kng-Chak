@@ -17,7 +17,7 @@ Flat vector, following [the art guide](../kng-chak-art-guide.md): 2–3 cel tone
 - **The rocket hull is lit from its centre line**, not the top left: a light strip down the middle and shadow on both edges. The ship turns all the time, so baked top-left light would flip to the wrong side. Rocks and the planet don't rotate their lighting, so they keep top-left light.
 - **Rocket parts are separate sprites**: helmet nose (soft), halberd nose (hard), body with porthole, fins, engine grille and the stripe mask. Skins (#80) can swap any part.
 - **The comet tail is its own sprite**, so it can point away from the planet while the head spins.
-- **Greyscale export, tinted in Unity**: rocks by `RockType.Tint`, the stripe by heat, and the prime overlay gold → magenta. The planet is exported in colour, because there's only one.
+- **Greyscale export, tinted in Unity**: the stripe by heat, and the prime overlay gold → magenta. The planet and the rocks are exported in colour. (The tile proposed tinting the rocks by `RockType.Tint`; the final ones aren't tinted.)
 - **HUD at real size** (CanvasScaler 1920 × 1080, match 0.5): pause top left, wave and HP top centre, radar top right, and nothing near the bottom corners where the thumbs are.
 
 ## Rebuild

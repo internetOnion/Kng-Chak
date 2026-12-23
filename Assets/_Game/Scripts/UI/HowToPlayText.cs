@@ -64,14 +64,27 @@ namespace KngChak.UI
         /// <summary>What is special about breaking this rock.</summary>
         public static string RockNote(RockTypeDefinition rock)
         {
-            string note = rock.NeedsPrime ? "Heat it first" : "Breaks cold or hot";
+            string note = rock.PerfectOnly ? "PERFECT only" : rock.NeedsPrime ? "Heat it first" : "Breaks cold or hot";
             if (rock.PrimedSpeedFactor < 1f) note += "\nSlows when hot";
             if (rock.Clangs) note += "\nStuns you if cold";
             if (rock.SplitInto != null && rock.SplitCount > 0) note += $"\nSplits into {rock.SplitCount}";
+            if (rock.BreakHeal > 0) note += $"\nHeals {rock.BreakHeal}%";
             return note;
         }
 
-        public static string RockStats(RockTypeDefinition rock) => $"HIT −{rock.DamagePercent}%\nSCORE {rock.Score}";
+        public static string RockStats(RockTypeDefinition rock) => $"HIT {(rock.DamagePercent > 0 ? "−" : "")}{rock.DamagePercent}% · SCORE {rock.Score}";
+
+        /// <summary>What to do in each of the boss's phases, in order.</summary>
+        public static string[] InfernoSteps(InfernoConfig inferno) => new[]
+        {
+            $"Heat its {inferno.PlateOffsets.Length} plates, then boost into them",
+            $"With {inferno.BurnOffPlates} plates left, it also throws rocks",
+            $"Crack the core\nwith {inferno.Core.Sprites.Length} PERFECTs",
+        };
+
+        public static string InfernoNote(InfernoConfig inferno) =>
+            $"If it reaches the planet, it does {inferno.ImpactDamage}% damage and bounces back. What you broke stays broken.\n" +
+            "Boosting into a cold plate or core stuns you.";
 
         public static (string Label, string Text)[] Tips(ShipConfig ship) => new[]
         {

@@ -105,7 +105,7 @@ namespace KngChak.Tests
         }
 
         [Test]
-        public void Prefab_has_its_pictures_and_all_five_rocks()
+        public void Prefab_has_its_pictures_and_all_six_rocks()
         {
             _panel.Open(touch: true);
 
@@ -117,8 +117,96 @@ namespace KngChak.Tests
                 Assert.IsNotNull(flame.GetComponent<CanvasRenderer>(), picture + ": the flame can't be drawn");
             }
             Assert.IsNotNull(Page("HEAT, TURN, BOOST/Step1/Cracks"));
-            Assert.AreEqual(5, Page("ROCKS").childCount);
+            Assert.AreEqual(6, Page("ROCKS").childCount);
             foreach (Transform card in Page("ROCKS")) Assert.IsNotNull(card.Find("Rock"), card.name);
+        }
+
+        [Test]
+        public void Rock_cards_fit_the_page_and_their_text_fits_the_cards()
+        {
+            _panel.Open(touch: true);
+            Vector2 half = ((RectTransform)Page("ROCKS")).sizeDelta * 0.5f;
+            foreach (RectTransform card in Page("ROCKS"))
+            {
+                Assert.LessOrEqual(Mathf.Abs(card.anchoredPosition.x) + card.sizeDelta.x * 0.5f, half.x + 0.01f, card.name);
+                Assert.LessOrEqual(Mathf.Abs(card.anchoredPosition.y) + card.sizeDelta.y * 0.5f, half.y + 0.01f, card.name);
+                foreach (var text in card.GetComponentsInChildren<UnityEngine.UI.Text>())
+                    Assert.LessOrEqual(text.preferredWidth, text.rectTransform.sizeDelta.x, $"{card.name}: {text.text}");
+            }
+        }
+
+        [TestCase(6, false)]
+        [TestCase(9, false)]
+        [TestCase(10, true)]
+        [TestCase(14, true)]
+        public void Rocks_page_scrolls_only_when_they_dont_fit(int count, bool scrolls)
+        {
+            FillRocks(count);
+            _panel.Open(touch: true);
+            var scroll = Page("ROCKS").GetComponentInChildren<UnityEngine.UI.ScrollRect>(true);
+            Assert.AreEqual(scrolls, scroll != null);
+            if (!scrolls)
+            {
+                Assert.AreEqual(count, Page("ROCKS").childCount);
+                return;
+            }
+
+            RectTransform content = scroll.content;
+            Assert.AreEqual(count, content.childCount);
+            Assert.Greater(content.sizeDelta.y, scroll.viewport.sizeDelta.y);
+            float half = content.sizeDelta.y * 0.5f;
+            foreach (RectTransform card in content)
+            {
+                Assert.LessOrEqual(Mathf.Abs(card.anchoredPosition.y) + card.sizeDelta.y * 0.5f, half + 0.01f, "a card can't be scrolled to");
+                foreach (var text in card.GetComponentsInChildren<UnityEngine.UI.Text>())
+                    Assert.LessOrEqual(Mathf.Abs(text.rectTransform.anchoredPosition.y) + text.rectTransform.sizeDelta.y * 0.5f, card.sizeDelta.y * 0.5f, text.text);
+            }
+
+            // opens at the top again after scrolling down
+            content.anchoredPosition = new Vector2(0f, 100f);
+            _panel.Close();
+            _panel.Open(touch: true);
+            Assert.AreEqual(0f, content.anchoredPosition.y);
+        }
+
+        // The game's rocks over and over, up to count
+        private void FillRocks(int count)
+        {
+            var panel = new SerializedObject(_panel);
+            SerializedProperty rocks = panel.FindProperty("_rocks");
+            int real = rocks.arraySize;
+            rocks.arraySize = count;
+            for (int i = real; i < count; i++)
+                rocks.GetArrayElementAtIndex(i).objectReferenceValue = rocks.GetArrayElementAtIndex(i % real).objectReferenceValue;
+            panel.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        [Test]
+        public void Inferno_page_shows_each_phase_with_the_configs_numbers()
+        {
+            _panel.Open(touch: true);
+            var inferno = AssetDatabase.LoadAssetAtPath<InfernoConfig>("Assets/_Game/Data/InfernoConfig.asset");
+            Transform page = Page("THE INFERNO");
+
+            for (int i = 0; i < 3; i++)
+                Assert.AreEqual(inferno.Bodies[i], page.Find($"Step{i + 1}/Body").GetComponent<UnityEngine.UI.Image>().sprite);
+            Assert.AreEqual(inferno.PlateOffsets.Length, Count(page.Find("Step1"), "Plate"));
+            Assert.AreEqual(inferno.BurnOffPlates, Count(page.Find("Step2"), "Plate"));
+            Assert.AreEqual(inferno.ShedTypes.Length, Count(page.Find("Step2"), "Rock"));
+            Assert.IsNotNull(page.Find("Step3/Core"));
+
+            string[] steps = HowToPlayText.InfernoSteps(inferno);
+            StringAssert.Contains(inferno.PlateOffsets.Length + " plates", steps[0]);
+            StringAssert.Contains(inferno.BurnOffPlates + " plates", steps[1]);
+            StringAssert.Contains(inferno.Core.Sprites.Length + " PERFECTs", steps[2]);
+            StringAssert.Contains(inferno.ImpactDamage + "%", HowToPlayText.InfernoNote(inferno));
+        }
+
+        private static int Count(Transform parent, string name)
+        {
+            int count = 0;
+            foreach (Transform child in parent) if (child.name == name) count++;
+            return count;
         }
 
         [Test]
@@ -146,6 +234,10 @@ namespace KngChak.Tests
             StringAssert.Contains("Stuns you if cold", Note("Iron"));
             var cluster = Load("Cluster");
             StringAssert.Contains($"Splits into {cluster.SplitCount}", HowToPlayText.RockNote(cluster));
+
+            var golden = Load("Golden");
+            Assert.AreEqual($"PERFECT only\nHeals {golden.BreakHeal}%", HowToPlayText.RockNote(golden));
+            StringAssert.StartsWith("HIT 0%", HowToPlayText.RockStats(golden));
         }
 
         private static string Note(string rock) => HowToPlayText.RockNote(Load(rock));
