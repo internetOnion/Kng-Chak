@@ -1,12 +1,14 @@
 using KngChak.Flow;
+using KngChak.Ship;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace KngChak.UI
 {
     /// <summary>
-    /// The title screen: the logo, Play, How to Play and Settings.
+    /// The title screen: the logo over the planet, and a row with How to Play, Play and Settings, all on the centre line.
     /// Shows while GameFlow is on Start, and turns off GameFlow's tap-anywhere start so only Play begins a run.
+    /// Hides the ship, which waits right under the logo; the logo has its own dragon.
     /// Builds its own canvas from code, so the prefab only needs this component and the fonts.
     /// </summary>
     public class TitleScreen : MonoBehaviour
@@ -20,11 +22,18 @@ namespace KngChak.UI
         [Tooltip("How fast the logo's blade spins, in degrees per second, clockwise.")]
         [SerializeField] private float _bladeSpin = 100f;
 
-        // reference pixels at 1920×1080, from the top centre: the middle of the blade
-        private static readonly Vector2 LogoCentre = new Vector2(-512f, -204f);
+        private const float LogoScale = 0.85f;   // the name stays clear of the orbit ring on a 20:9 phone
+        private const float LogoY = -180f;       // the middle of the logo, from the top edge
+        private const float LogoMiddle = 470f;   // the middle of the whole logo, right of the blade's middle
+
+        private const float ButtonsY = 0.12f;    // of the screen's height: just under the orbit ring
+        private const float PlayWidth = 300f;
+        private const float SideWidth = 360f;
+        private const float ButtonGap = 40f;
 
         private GameObject _root;
         private RectTransform _blade;   // null without the logo art
+        private ShipController _ship;
 
         public bool IsShowing => _root != null && _root.activeSelf;
 
@@ -32,6 +41,7 @@ namespace KngChak.UI
         {
             if (_flow == null) _flow = FindFirstObjectByType<GameFlow>();
             if (_flow != null) _flow.TapToStart = false;
+            _ship = FindFirstObjectByType<ShipController>();
             UiBuild.EnsureEventSystem();
             Build();
         }
@@ -55,7 +65,11 @@ namespace KngChak.UI
         public void Show(GameFlow.State state)
         {
             Build();
-            _root.SetActive(state == GameFlow.State.Start);
+            bool onTitle = state == GameFlow.State.Start;
+            _root.SetActive(onTitle);
+            if (_ship == null) return;
+            // not the renderers' own on/off switch: the ship uses that to blink
+            foreach (var part in _ship.GetComponentsInChildren<Renderer>(true)) part.forceRenderingOff = onTitle;
         }
 
         // ── Building the UI ─────────────────────────────────────────
@@ -73,17 +87,20 @@ namespace KngChak.UI
 
             var art = UiArt.Current;
             var play = UiBuild.IconButton(root, "Play", art.Play, "PLAY", _uiFont, 64, () => { if (_flow != null) _flow.Play(); }, main: true);
-            UiBuild.Place((RectTransform)play.transform, new Vector2(0.5f, 0.17f), new Vector2(300f, 130f));
+            UiBuild.Place((RectTransform)play.transform, new Vector2(0.5f, ButtonsY), new Vector2(PlayWidth, 130f));
             var icon = play.transform.Find("Icon");
             if (icon != null) ((RectTransform)icon).anchoredPosition = new Vector2(3f, 0f);   // a triangle looks centred a little to the right
 
-            var howTo = UiBuild.Button(root, "HowToPlay", "HOW TO PLAY", _uiFont, 42, HowToPlayPanel.OpenInScene);
-            UiBuild.Place((RectTransform)howTo.transform, new Vector2(0.5f, 0.17f), new Vector2(360f, 110f)).anchoredPosition = new Vector2(370f, 0f);
+            // one on each side of Play, the same size, so the row balances
+            SideButton(root, "HowToPlay", "HOW TO PLAY", -1f, HowToPlayPanel.OpenInScene);
+            SideButton(root, "Settings", "SETTINGS", 1f, SettingsPanel.OpenInScene);
+        }
 
-            // settings: top-right, out of the way of the thumbs, as big as the pause button
-            var settings = UiBuild.IconButton(root, "Settings", art.Settings, "SET", _uiFont, 36, SettingsPanel.OpenInScene);
-            var s = UiBuild.Place((RectTransform)settings.transform, new Vector2(1f, 1f), new Vector2(120f, 120f));
-            s.anchoredPosition = new Vector2(-40f - 60f, -40f - 60f);
+        private void SideButton(RectTransform root, string name, string label, float side, UnityEngine.Events.UnityAction onClick)
+        {
+            var button = UiBuild.Button(root, name, label, _uiFont, 42, onClick);
+            UiBuild.Place((RectTransform)button.transform, new Vector2(0.5f, ButtonsY), new Vector2(SideWidth, 110f))
+                .anchoredPosition = new Vector2(side * ((PlayWidth + SideWidth) * 0.5f + ButtonGap), 0f);
         }
 
         // The dragon circling the kng chak (a spinning blade), with the name beside it. Offsets are from Docs/ui/sprites/ui_layout.json
@@ -98,7 +115,8 @@ namespace KngChak.UI
             }
 
             var logo = UiBuild.Place(UiBuild.Rect(root, "Logo"), new Vector2(0.5f, 1f), Vector2.zero);
-            logo.anchoredPosition = LogoCentre;
+            logo.anchoredPosition = new Vector2(-LogoMiddle * LogoScale, LogoY);
+            logo.localScale = Vector3.one * LogoScale;
             UiBuild.Sprite(logo, "Eye", art.LogoEye);
             _blade = UiBuild.Sprite(logo, "Blade", art.LogoBlade).rectTransform;
             UiBuild.Sprite(logo, "Fire", art.LogoFire, new Vector2(7.5f, -8f));

@@ -40,17 +40,14 @@ namespace KngChak.Tests
         }
 
         [Test]
-        public void Title_shows_the_logo_and_icons_instead_of_words()
+        public void Title_shows_the_logo_and_the_play_icon()
         {
             _go.AddComponent<TitleScreen>().Build();
             Transform title = _go.transform.Find("TitleCanvas/Title");
 
             foreach (string layer in new[] { "Eye", "Blade", "Fire", "Name" }) Assert.IsNotNull(title.Find("Logo/" + layer), layer);
-            foreach (string button in new[] { "Play", "Settings" })
-            {
-                Assert.IsNotNull(title.Find(button + "/Icon"), button);
-                Assert.IsNull(title.Find(button + "/Label"), button);
-            }
+            Assert.IsNotNull(title.Find("Play/Icon"));
+            Assert.IsNull(title.Find("Play/Label"));
         }
 
         [Test]
