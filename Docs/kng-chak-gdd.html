@@ -140,7 +140,7 @@
   <li><strong>Lose:</strong> the planet's HP reaches 0 from rock impacts.</li>
   <li><strong>Healing:</strong> a heated break heals the planet by 3%, a slingshot break 2%, a PERFECT 4% (15% on a Golden rock) and clearing one of waves 1–3 10%. A plain ram heals nothing. Healing past 100% builds a shield of up to 25%.</li>
   <li><strong>Score:</strong> the rock's score × how it was broken (ram 1, heated or slingshot 2, PERFECT 3) × the combo multiplier. A PERFECT on a Comet at ×1.5 is 150 × 3 × 1.5 = 675.</li>
-  <li><strong>Combo:</strong> every heated break, slingshot break or PERFECT in a row adds 1. Every 5 in a row add 0.5 to the multiplier, up to ×3. A plain ram, a planet hit or 6 seconds without a combo break puts it back to 0. The 6 seconds stop when a wave is cleared and start again with the first combo break of the next one.</li>
+  <li><strong>Combo:</strong> every heated break, slingshot break or PERFECT in a row adds 1. Every 5 in a row add 0.5 to the multiplier, up to ×3. A plain ram, a planet hit or 6 seconds without a combo break puts it back to 0. A bar under the counter shows the time left, and COMBO LOST says why a combo ended. The 6 seconds stop when a wave is cleared and start again with the first combo break of the next one.</li>
 </ul>
 <h3>Endless mode</h3>
 <ul>
@@ -211,8 +211,9 @@
   <li><code>Inferno</code>: the boss after wave 3; its phases, plates and core are tuned in <code>InfernoConfig</code></li>
   <li><code>GameFlow</code>, <code>GameEvents</code>: the run's states (start, playing, paused, cleared, game over) and game-wide events</li>
   <li><code>ArenaCamera</code>, <code>ArenaRings</code>, <code>Backdrop</code>: camera follow, orbit band and arena edge, background</li>
-  <li><code>Hud</code>, <code>WaveBanner</code>, <code>BreakCallouts</code>, <code>Radar</code>, <code>FuelArc</code>: planet HP, wave number and score; wave start and clear; combo counter and break labels; off-screen rocks; boost fuel</li>
-  <li><code>TitleScreen</code>, <code>PauseMenu</code>, <code>SettingsPanel</code>, <code>ResultsScreen</code>: the menus</li>
+  <li><code>Hud</code>, <code>WaveBanner</code>, <code>BreakCallouts</code>, <code>Radar</code>, <code>FuelArc</code>: planet HP, wave number and score; wave start and clear; combo counter, its time bar and break labels; off-screen rocks; boost fuel</li>
+  <li><code>TouchControls</code>, <code>PlayTips</code>: the stick and boost ring on a touch screen; short tips that each show once per device</li>
+  <li><code>TitleScreen</code>, <code>PauseMenu</code>, <code>HowToPlayPanel</code>, <code>SettingsPanel</code>, <code>ResultsScreen</code>: the menus</li>
   <li><code>GameSounds</code>, <code>GameMusic</code>: sound effects and music</li>
 </ul>
 

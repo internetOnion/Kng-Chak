@@ -110,22 +110,22 @@ namespace KngChak.UI
             if (_root != null) return;
             if (Instance == null) Instance = this;
             var canvas = UiBuild.Canvas(transform, "SettingsCanvas", 110);   // over the pause menu (100)
-            var dim = UiBuild.Image(canvas, "Settings", new Color(UiBuild.Space.r, UiBuild.Space.g, UiBuild.Space.b, 0.94f));
+            var dim = UiBuild.Image(canvas, "Settings", UiBuild.Space);
             UiBuild.Stretch(dim.rectTransform);
             _root = dim.gameObject;
             var root = dim.rectTransform;
 
             var heading = UiBuild.Text(root, "Heading", "SETTINGS", _displayFont, 96, UiBuild.Ice);
-            UiBuild.Place(heading.rectTransform, new Vector2(0.5f, 0.87f), new Vector2(1200f, 130f));
+            UiBuild.Place(heading.rectTransform, new Vector2(0.5f, 1f), new Vector2(1200f, 130f)).anchoredPosition = new Vector2(0f, -85f);
 
-            float y = 270f;   // first row's offset from the centre, going down
+            float y = 210f;   // first row's offset from the centre, going down; centres the rows between the heading and Back
             _music = StepperRow(root, "MUSIC", y, () => MusicStep(-1), () => MusicStep(1));
             _sfx = StepperRow(root, "SOUND EFFECTS", y -= RowHeight + RowGap, () => SfxStep(-1), () => SfxStep(1));
             _haptics = ToggleRow(root, "HAPTICS", y -= RowHeight + RowGap, ToggleHaptics);
             _aimAssist = ToggleRow(root, "AIM ASSIST", y -= RowHeight + RowGap, ToggleAimAssist);
 
             var back = UiBuild.Button(root, "Back", "BACK", _uiFont, 52, Close);
-            UiBuild.Place((RectTransform)back.transform, new Vector2(0.5f, 0.1f), new Vector2(420f, 120f));
+            UiBuild.Place((RectTransform)back.transform, new Vector2(0.5f, 0f), new Vector2(420f, 110f)).anchoredPosition = new Vector2(0f, 85f);   // level with How to Play's buttons
             _root.SetActive(false);
         }
 

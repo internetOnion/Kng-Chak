@@ -1,4 +1,5 @@
 using KngChak.Data;
+using KngChak.Flow;
 using KngChak.Ship;
 using UnityEngine;
 
@@ -30,6 +31,11 @@ namespace KngChak.Arena
 
         /// <summary>True while ripples are running.</summary>
         public bool IsRippling => _rippleAge < _rippleSeconds;
+
+        // time is frozen on the title, so ripples still running would hang there
+        private void OnEnable() => GameEvents.OnReturnedToTitle += StopRipples;
+        private void OnDisable() => GameEvents.OnReturnedToTitle -= StopRipples;
+        private void StopRipples() => _rippleAge = float.PositiveInfinity;
 
         private void LateUpdate()
         {

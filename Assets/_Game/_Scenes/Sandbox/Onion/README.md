@@ -2,7 +2,7 @@
 
 Puts the finished art from `Docs/` into `Sandbox_Onion`, to test it with the game before it goes into the shared prefabs. Only that scene uses this folder.
 
-The background, planet, rocks, UI and flame are now in the game itself, so only the dragon is still waiting here.
+All of it is now in the game itself, in the shared prefabs and `Arena`.
 
 | Script | Art |
 |---|---|

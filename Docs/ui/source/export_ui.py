@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS, TMP = os.path.dirname(HERE), sys.argv[1]
 OUT = os.path.join(DOCS, "sprites")
 PX, PAD, LOGO = 2, 2, .92                   # pixels per canvas unit, clear border, size of the logo on the title screen
-SHEET = (1900, 1250)
+SHEET = (1900, 1650)
 
 
 def at(x, y, g, k=1):
@@ -42,6 +42,8 @@ CELLS = {
     "hp_fill": (d.hp_fill(), (720, 650), (0, 0, 8, 22), "keep"),
     "hp_shield": (d.hp_shield(), (760, 650), (0, 0, 32, 22), "keep"),
     "radar_frame": (d.radar_frame(), (220, 860), (-200, -200, 400, 400), "trim"),
+    "mouse": (d.mouse(), (60, 1160), (-10, -60, 300, 510), "trim"),
+    "phone": (d.phone(), (500, 1160), (-10, -10, 740, 370), "trim"),
     "MOCK_radar": (d.radar(), (620, 860), (-170, -170, 340, 340), "keep"),
 }
 

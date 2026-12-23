@@ -1,6 +1,6 @@
 # Dragon ship (#80)
 
-The ship is a dragon whose tail burns into the flame. `kc_dragon_realistic.blend` is the look we're going with. It isn't in the game yet, and that step is deferred: `Ship.prefab` still shows the placeholder arrow. Only `Sandbox_Onion` shows the dragon, as rendered frames.
+The ship is a dragon whose tail burns into the flame. `kc_dragon_realistic.blend` is the look we're going with. It's in the game on `Ship.prefab`, as frames rendered from that file: `ShipArt` flaps it in cruise, rolls it in a boost and opens its wings again after it. The sheets are `kc_ship_dragon_cruise` and `kc_ship_dragon_dash` in `Art/Ships`.
 
 | File | What it is |
 |---|---|
@@ -25,12 +25,10 @@ blender -b --factory-startup -P Docs/ship/dragon/build_dragon_realistic.py
 
 Both read materials or the flame from `Docs/ship/source/build_ship.py`.
 
-## Before it goes into the game
+## Still open
 
-- **Spear cue:** nothing on the ship shows that the spear is out (`IsSpearOut`, 0.6 s, longer than the roll).
+- **Spear:** the ship shows no spear, on purpose. The roll and the white-gold flame are the only signs of a boost.
 - **Hitbox:** the wings span 4.4 units and the collider is 1 unit wide. Decide if the wings count.
-- **Flame start:** the push cone starts at the ship's centre, but the flame starts at the tail, about 1.1 units behind it. `FlameView`'s `Jet Start` (0.6) needs to move back to match.
-- **Export:** use rendered frames like `Sandbox_Onion`, or bake the procedural materials to textures and test how the 3D model sorts and shades in the 2D renderer.
 
 ## The flame in Unity (#81)
 
@@ -38,7 +36,7 @@ Both read materials or the flame from `Docs/ship/source/build_ship.py`.
 
 - **`CelFlame.shader`** draws the three bands and the moving tongues. It copies the look of the drawings here, but uses no texture.
 - **`FlameView`** on `Ship.prefab` sets its reach and cone from `FlamePush`, so the fire follows the push area in cruise, boost and the orbit flare. The faint fan under it shows the exact area.
-- **Where it starts:** `Jet Start` on `FlameView`. It fits the current ship in the prefab, and the dragon in `Sandbox_Onion`, which sets its own value (1.7, just inside the tail tip at 2.1).
+- **Where it starts:** `Jet Start` on `FlameView`. It's 1.7, just inside the dragon's tail tip at 2.1.
 - **Bend:** the tip lags up to 12 degrees behind a turn. Only the drawing bends; the push area stays straight.
 - **Colours:** orange when soft, white-gold in a boost, blue in a slingshot, a white flash on a clang, then a short grey sputter while stunned. They're all on `FlameView` in the Inspector. The MAGENTA FLAME skin replaces the orange.
 - **Fallback:** a phone that can't run the shader gets the old jet sprite in the same colours.

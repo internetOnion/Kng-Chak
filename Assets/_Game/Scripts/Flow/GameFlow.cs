@@ -150,9 +150,7 @@ namespace KngChak.Flow
         /// <summary>From the pause menu: ends the run and goes back to the start screen. The next tap starts a new run.</summary>
         public void QuitToTitle()
         {
-            if (Current != State.Paused) return;
-            InfernoActive = false;
-            Enter(State.Start);
+            if (Current == State.Paused) ReturnToTitle();
         }
 
         /// <summary>From the title or results screen: starts a new run at wave 1.</summary>
@@ -164,7 +162,14 @@ namespace KngChak.Flow
         /// <summary>From the results screen: back to the title.</summary>
         public void ToTitle()
         {
-            if (Current == State.GameOver || Current == State.WaveCleared) Enter(State.Start);
+            if (Current == State.GameOver || Current == State.WaveCleared) ReturnToTitle();
+        }
+
+        private void ReturnToTitle()
+        {
+            InfernoActive = false;
+            GameEvents.ReturnedToTitle();
+            Enter(State.Start);
         }
 
         /// <summary>The card screen calls this once the player has picked: the next wave starts.</summary>

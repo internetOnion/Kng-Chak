@@ -25,6 +25,10 @@ namespace KngChak.UI
         [field: SerializeField] public Sprite Pause { get; private set; }
         [field: SerializeField] public Sprite PausePressed { get; private set; }
 
+        [Header("How to Play")]
+        [field: SerializeField] public Sprite Mouse { get; private set; }
+        [field: SerializeField] public Sprite Phone { get; private set; }
+
         [Header("HUD")]
         [field: SerializeField] public Sprite HpFrame { get; private set; }
         [field: SerializeField] public Sprite HpFill { get; private set; }     // greys, tinted by HpBar

@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace KngChak.UI
 {
     /// <summary>
-    /// The pause button (top-left corner, away from the thumbs) and the pause menu: resume, restart, settings, quit to title.
+    /// The pause button (top-left corner, away from the thumbs) and the pause menu: resume, restart, how to play, settings, quit to title.
     /// Builds its own canvas from code, with the art from UiArt, so the prefab only needs this component and the font.
     /// The button shows only while Playing and the menu only while Paused, driven by GameFlow.StateChanged.
     /// The ship ignores presses over UI, so tapping the button never steers or boosts.
@@ -98,7 +98,7 @@ namespace KngChak.UI
             }
             _pauseButton = button;
 
-            // menu: dims the game, a title and three buttons in a column
+            // menu: dims the game, a title and a column of buttons
             var dim = MakeImage(root, "PauseMenu", _dim);   // also blocks taps from reaching the game
             Stretch(dim.rectTransform);
             _menu = dim.gameObject;
@@ -119,6 +119,7 @@ namespace KngChak.UI
 
             AddMenuButton(column, "Resume", "RESUME", () => _flow.Resume(), main: true);
             AddMenuButton(column, "Restart", "RESTART", () => _flow.Restart());
+            AddMenuButton(column, "HowToPlay", "HOW TO PLAY", HowToPlayPanel.OpenInScene);
             AddMenuButton(column, "Settings", "SETTINGS", SettingsPanel.OpenInScene);
             AddMenuButton(column, "Quit", "QUIT", () => _flow.QuitToTitle());
         }
