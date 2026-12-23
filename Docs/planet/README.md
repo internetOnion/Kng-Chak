@@ -36,10 +36,14 @@ The whole screen at 1920 x 1080:
 ## Shield
 The ring has 25 plates because the shield caps at 25% (#63), so one plate can stand for 1%. `kc_planet_shield_plate` is one plate on its own: place copies 12.4 units from the centre, 14.4 degrees apart.
 
-## For the Unity step
+## In Unity
+![Ember in the game with 18% shield](preview_unity.png)
+
+- The layers are children of `Planet.prefab`, and `PlanetArt` turns them and shows the shield. The sprites are in `Assets/_Game/Art/Planets/`.
+- The shield ring is made from copies of `kc_planet_shield_plate`: one plate for each percent, clockwise from the top.
 - The planet's hit circle is radius 10, the edge of the 1280 px sprites (there are 2 px of padding). The buildings reach past it, up to about 1.5 units, and are only decoration.
 - `ArenaRings` already draws the orbit band at radius 14.5, so it has no sprite. The shield sits inside it.
-- The atmosphere sprite is a stand-in until the rim-glow shader in #82.
+- The atmosphere is a sprite, not a 2D light or a shader. A light would also tint the rocks near the planet, and primed cracks have to stay easy to read.
 
 ## Files
 - `prototype/kc_ember_smooth.blend` is the 3D planet that the sprites come from. Press Space to play it.

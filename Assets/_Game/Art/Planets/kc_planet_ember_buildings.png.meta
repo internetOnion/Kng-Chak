@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: f767ca841f085d4783d42637e2f19c88
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1004986964097188958
+    second: kc_planet_ember_buildings_0
+  - first:
+      213: 8714173961696220885
+    second: kc_planet_ember_buildings_1
+  - first:
+      213: -7087009113191944131
+    second: kc_planet_ember_buildings_2
+  - first:
+      213: -5964079725307727508
+    second: kc_planet_ember_buildings_3
+  - first:
+      213: 5202572004376006044
+    second: kc_planet_ember_buildings_4
+  - first:
+      213: -5537135252127625906
+    second: kc_planet_ember_buildings_5
+  - first:
+      213: 5928786692832602775
+    second: kc_planet_ember_buildings_6
+  - first:
+      213: 8460837443448367501
+    second: kc_planet_ember_buildings_7
+  - first:
+      213: -4646428473101899957
+    second: kc_planet_ember_buildings_8
+  - first:
+      213: 7072909598563884540
+    second: kc_planet_ember_buildings_9
+  - first:
+      213: -7737539092240988821
+    second: kc_planet_ember_buildings_10
+  - first:
+      213: -430839924409882708
+    second: kc_planet_ember_buildings_11
+  - first:
+      213: 3240895397397983340
+    second: kc_planet_ember_buildings_12
+  - first:
+      213: -4640231507096694209
+    second: kc_planet_ember_buildings_13
+  - first:
+      213: 7138352852952114876
+    second: kc_planet_ember_buildings_14
+  - first:
+      213: 907525355747505250
+    second: kc_planet_ember_buildings_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_0
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 1400
+        width: 44
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2abb6194ea19d02f0800000000000000
+      internalID: -1004986964097188958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_1
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 1349
+        width: 74
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d69cd96c07fee870800000000000000
+      internalID: 8714173961696220885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_2
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 1272
+        width: 129
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d30fc3892c2e5ad90800000000000000
+      internalID: -7087009113191944131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_3
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 1004
+        width: 159
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c617ce0c6155b3da0800000000000000
+      internalID: -5964079725307727508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_4
+      rect:
+        serializedVersion: 2
+        x: 1313
+        y: 972
+        width: 63
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d493f6caf333840800000000000000
+      internalID: 5202572004376006044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_5
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 1031
+        width: 61
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4dc3af33d42823b0800000000000000
+      internalID: -5537135252127625906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_6
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 951
+        width: 62
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79aa957c518474250800000000000000
+      internalID: 5928786692832602775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_7
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 844
+        width: 57
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d89601fc3deea6570800000000000000
+      internalID: 8460837443448367501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_8
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 863
+        width: 95
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b47208aebe1948fb0800000000000000
+      internalID: -4646428473101899957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_9
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 737
+        width: 61
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfdd9d65ec5082260800000000000000
+      internalID: 7072909598563884540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_10
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 775
+        width: 59
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b65074bd03dbe9490800000000000000
+      internalID: -7737539092240988821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_11
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 570
+        width: 24
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca72e761f59550af0800000000000000
+      internalID: -430839924409882708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_12
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 471
+        width: 41
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c60fa146139f9fc20800000000000000
+      internalID: 3240895397397983340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_13
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 339
+        width: 64
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f321def77069a9fb0800000000000000
+      internalID: -4640231507096694209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_14
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 86
+        width: 78
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb66b916916801360800000000000000
+      internalID: 7138352852952114876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kc_planet_ember_buildings_15
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 139
+        width: 52
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2647df5b08d289c00800000000000000
+      internalID: 907525355747505250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      kc_planet_ember_buildings_0: -1004986964097188958
+      kc_planet_ember_buildings_1: 8714173961696220885
+      kc_planet_ember_buildings_10: -7737539092240988821
+      kc_planet_ember_buildings_11: -430839924409882708
+      kc_planet_ember_buildings_12: 3240895397397983340
+      kc_planet_ember_buildings_13: -4640231507096694209
+      kc_planet_ember_buildings_14: 7138352852952114876
+      kc_planet_ember_buildings_15: 907525355747505250
+      kc_planet_ember_buildings_2: -7087009113191944131
+      kc_planet_ember_buildings_3: -5964079725307727508
+      kc_planet_ember_buildings_4: 5202572004376006044
+      kc_planet_ember_buildings_5: -5537135252127625906
+      kc_planet_ember_buildings_6: 5928786692832602775
+      kc_planet_ember_buildings_7: 8460837443448367501
+      kc_planet_ember_buildings_8: -4646428473101899957
+      kc_planet_ember_buildings_9: 7072909598563884540
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
