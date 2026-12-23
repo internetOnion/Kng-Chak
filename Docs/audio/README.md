@@ -19,6 +19,7 @@ They land in `Assets/_Game/Audio/Sfx/` as 44.1 kHz mono WAV files.
 | `planet_hit`, `low_hp` | the planet is hit, or drops to 25% HP |
 | `combo_up`, `combo_lost` | the combo chain grows or resets (#64) |
 | `wave_start`, `wave_clear` | a wave starts or is cleared |
+| `inferno_explode` | the Inferno is beaten; `victory` follows 1.2 seconds later |
 | `victory`, `game_over` | the run is won or lost |
 | `click` | a menu button is pressed |
 
