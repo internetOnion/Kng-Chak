@@ -1,0 +1,39 @@
+# Publishes the site. The game and the video are too big for this branch, so they come from the release.
+# New build: upload it to a release, then change VERSION here and push.
+name: Site
+on:
+  push:
+    branches: [gh-pages]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+env:
+  VERSION: v1.0
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get the game and the video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$VERSION" -p 'KngChak-*-Web.zip' -p 'KngChak-Demo.mp4' -D "$RUNNER_TEMP"
+          unzip -q "$RUNNER_TEMP"/KngChak-*-Web.zip -d "$RUNNER_TEMP/web"
+          mkdir -p site/play
+          cp -r index.html assets site/
+          cp play/index.html site/play/
+          cp -r "$RUNNER_TEMP"/web/*/Build site/play/
+          cp "$RUNNER_TEMP/KngChak-Demo.mp4" site/assets/demo.mp4
+          du -ah site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

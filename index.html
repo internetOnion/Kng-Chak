@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kng Chak: demo and game</title>
+<meta name="description" content="A 2D arcade game about a space fire brigade. Watch the 2-minute demo, or play it in your browser.">
+<meta property="og:title" content="Kng Chak">
+<meta property="og:description" content="A space fire brigade with one dragon. Watch the 2-minute demo, or play it in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://internetonion.github.io/kng-chak/">
+<meta property="og:image" content="https://internetonion.github.io/kng-chak/assets/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<style>
+@font-face{font-family:Jost;src:url(assets/jost.ttf);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#0e0f22;color:#dfeef5;font:400 18px/1.55 Jost,system-ui,sans-serif}
+main{width:min(1080px,100%);margin:0 auto;padding:28px 20px 48px}
+header{text-align:center}
+h1{margin:0}
+h1 img{display:block;width:min(420px,80%);height:auto;margin:0 auto}
+header p{margin:10px auto 24px;max-width:34em;font-size:20px;text-wrap:balance}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px}
+.go{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:26px 0 8px}
+.go a{padding:14px 34px;font-weight:700;font-size:20px;text-decoration:none;color:#fff;background:#2a3158;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+.go a.play{background:#c8431a}
+.go a:hover{filter:brightness(1.18)}
+.go a:focus-visible{outline:3px solid #0e0f22;outline-offset:-6px}
+.note{text-align:center;margin:0 0 40px;color:#a9b8cc;font-size:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 56px}
+h2{font-size:22px;font-weight:700;margin:0 0 8px;color:#ffb13d}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 0;border-bottom:1px solid #2a3158;vertical-align:top}
+td:first-child{font-weight:600;width:6em}
+section{margin-bottom:28px}
+section p{margin:0 0 10px}
+footer{border-top:1px solid #2a3158;padding-top:18px;font-size:15px;color:#a9b8cc}
+footer a,section a{color:#6fe0ee}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><img src="assets/logo.png" width="1560" height="420" alt="Kng Chak"></h1>
+<p>Rocks are falling on Ember. You fly the fire brigade's dragon. Heat a rock with your tail, turn around, and boost into it.</p>
+</header>
+<video controls playsinline preload="metadata" poster="assets/poster.jpg" src="assets/demo.mp4">
+<a href="assets/demo.mp4">Download the demo video</a>
+</video>
+<div class="go">
+<a class="play" href="play/">Play the game</a>
+<a href="https://github.com/internetOnion/kng-chak/releases/latest">Download for Mac</a>
+</div>
+<p class="note">The game runs in your browser and loads about 50 MB. It plays best on a computer with a mouse.</p>
+<div class="cols">
+<section>
+<h2>Controls</h2>
+<table>
+<tr><td>Steer</td><td>Move the mouse</td></tr>
+<tr><td>Boost</td><td>Left click</td></tr>
+<tr><td>Brake</td><td>Hold right click</td></tr>
+<tr><td>Pause</td><td>Esc</td></tr>
+</table>
+</section>
+<section>
+<h2>Made by</h2>
+<p>Nou Reaksmey, Leu Leaphour, Rith Sereyrathanak and Chum Kimhak</p>
+<h2>Lecturers</h2>
+<p>Va Hongly and Lim Chanvina</p>
+</section>
+</div>
+<footer>Nebula background from <a href="https://sketchfab.com/3d-models/none-5764c31489ad4504a8e49e1cde22ed3a">Space nebula HDRI panorama 360 skydome</a> by Aliaksandr.melas, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped and recoloured. All credits and the source code are <a href="https://github.com/internetOnion/kng-chak#credits">on GitHub</a>.</footer>
+</main>
+</body>
+</html>

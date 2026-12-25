@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Play Kng Chak</title>
+<link rel="icon" href="../assets/icon.png">
+<style>
+@font-face{font-family:Jost;src:url(../assets/jost.ttf);font-weight:100 900;font-display:swap}
+html,body{margin:0;height:100%;overflow:hidden;background:#0e0f22;color:#dfeef5;font:500 18px/1.4 Jost,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0;touch-action:none}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#0e0f22;padding:20px;text-align:center}
+#load img{width:min(420px,80%);height:auto}
+#bar{width:min(320px,80%);height:10px;background:#2a3158;border-radius:5px;overflow:hidden}
+#fill{height:100%;width:0;background:#ff7a2f}
+#turn{display:none}
+@media (orientation:portrait) and (pointer:coarse){#turn{display:block}}
+#load a{color:#6fe0ee}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="load">
+<img src="../assets/logo.png" width="1560" height="420" alt="Kng Chak">
+<div id="bar" role="progressbar" aria-label="Loading"><div id="fill"></div></div>
+<div id="msg">Loading, about 50 MB</div>
+<div id="turn">Turn your phone sideways to play.</div>
+</div>
+<script>
+const load=document.getElementById("load"),fill=document.getElementById("fill"),msg=document.getElementById("msg");
+function fail(m){console.error(m);load.style.display="flex";msg.innerHTML='The game couldn\'t start in this browser. Try Chrome, Edge or Firefox on a computer, or <a href="../">watch the demo</a>.';}
+const s=document.createElement("script");
+s.src="Build/KngChak.loader.js";
+s.onerror=()=>fail("The loader didn't download");
+s.onload=()=>createUnityInstance(document.getElementById("unity-canvas"),{
+  dataUrl:"Build/KngChak.data.unityweb",frameworkUrl:"Build/KngChak.framework.js.unityweb",codeUrl:"Build/KngChak.wasm.unityweb",
+  streamingAssetsUrl:"StreamingAssets",companyName:"DefaultCompany",productName:"Kng Chak",productVersion:"1.0",
+  showBanner:(m,t)=>{t=="error"?fail(m):console.warn(m)}
+},p=>{fill.style.width=100*p+"%"}).then(()=>{load.style.display="none"}).catch(fail);
+document.body.appendChild(s);
+</script>
+</body>
+</html>
