@@ -2,9 +2,9 @@
 
 A 2D mobile arcade game about a **space fire brigade**. Rocks are falling on Ember, your home planet, and you fly the brigade's dragon ship. You never shoot: heat the rocks with the flame from your tail, turn around, and boost into them before they hit.
 
-[![Heating a rock and boosting into it, a PERFECT break, a combo, and the Inferno boss blowing up](Docs/demo/preview.gif)](https://github.com/internetOnion/kng-chak/releases/download/v1.0/KngChak-Demo.mp4)
+[![Heating a rock and boosting into it, a PERFECT break, a combo, and the Inferno boss blowing up](Docs/demo/preview.gif)](https://internetonion.github.io/kng-chak/)
 
-**[▶ Watch the full 2-minute demo](https://github.com/internetOnion/kng-chak/releases/download/v1.0/KngChak-Demo.mp4)** (27 MB, with sound) · **[Download the game](https://github.com/internetOnion/kng-chak/releases/latest)** for Mac or a browser
+**[▶ Watch the 2-minute demo](https://internetonion.github.io/kng-chak/)** · **[Play in your browser](https://internetonion.github.io/kng-chak/play/)** · **[Download for Mac](https://github.com/internetOnion/kng-chak/releases/latest)**
 
 ## Goal
 
